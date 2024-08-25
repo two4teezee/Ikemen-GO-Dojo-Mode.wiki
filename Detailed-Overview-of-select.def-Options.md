@@ -1,4 +1,3 @@
-# [Trials Mode] system.def Options
 For a complete implementation, refer to [readme.md](https://github.com/two4teezee/Ikemen-GO-Trials-Mode/blob/main/README.md). This wiki page provides greater detail on each parameters in that example.
 
 ### resetonsuccess 
