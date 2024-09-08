@@ -14,7 +14,7 @@ Valid options are `"vertical"` and `"horizontal"`. Defaults to "vertical" if not
 
 ## selscreenpalfx
 selscreenpalfx affects the Trials Select Screen. Specifying values here will apply the specified palFX characteristics to character portraits WITHOUT trials files in the trials select screen. Valid subfields pf selscreenpalfx are as follows:
-> selscreenpalfx.color: an integer value from 256 (full color) to 0 (grayscale)
+> **selscreenpalfx.color**: an integer value from 256 (full color) to 0 (grayscale)
 
 > selscreenpalfx.invertall: 
 
