@@ -405,6 +405,10 @@ trialsresetonsuccess = true
 
 This field affects scrolling logic (vertical or line returns conforming to a window parameter defined later) and the manner in which the trials are displayed. More information on the attributes of vertical and horizontal trial layouts can be found below in the section covering trialstep options.
 
+```ini
+trialslayout = vertical
+```
+
 ### selscreenpalfx
 selscreenpalfx affects the Trials Select Screen. Specifying values here will apply the specified palFX characteristics to character portraits for characters WITHOUT a trials definition file. Valid subfields of selscreenpalfx are as follows:
 
@@ -423,11 +427,58 @@ selscreenpalfx affects the Trials Select Screen. Specifying values here will app
 > selscreenpalfx.mul = *mul_r, mul_g, mul_b* (int, int, int)<br>
 > Each add component is added to the appropriate component of the palette, and the result is multiplied by the appropriate mul component divided by 256 (default: 256,256,256, range 0 to 256).
 
+```ini
+selscreenpalfx.color = 0
+selscreenpalfx.invertall = 0
+selscreenpalfx.sinadd = 0, 0, 0, 0
+selscreenpalfx.mul = 100, 100, 100
+selscreenpalfx.add = 0, 0, 0
+```
+
 ### fadein and fadeout
-The `fadein` and `fadeout` parameters set the fade when the characters are being repositioned to center stage; therefore, `fadein` and `fadeout` parameters are only used when `trialsresetonsuccess` is set to `true`. These parameters are consistent with other `fadein` and `fadeout` implementations.
+The `fadein` and `fadeout` parameters set the fade when the characters are being repositioned to center stage; therefore, `fadein` and `fadeout` parameters are only used when `trialsresetonsuccess` is set to `true`. These parameters are consistent with all `fadein` and `fadeout` implementations.
+
+> fadein.time = *duration* (int)
+> *duration* is the length of time (measured in ticks) to fade the screen in, at the start of the scene. Note that fadein.time does not affect the ending time of the scene.
+
+> fadein.col = *r, g, b* (int, int, int)
+> This parameter is paired with fadein.time. *r, g, b* represents the R,G and B values of the starting fade color. Valid values for duration are from 0 (no fade) to the value of end.time. Valid values for the *r, g, b* triplet are 0,0,0 (fade from black) and 255,255,255 (fade from white) only. Other fade colors are currently not supported. If omitted, duration defaults to 40 and *r,g,b* to 0,0,0 (fade from black).
+
+>fadein.anim = *animno* (int)
+> Optionally specify an animation for the fade, instead of a color fade as specified by *fadein.col*.
+
+> fadeout.time = *duration* (int)
+> Similar to the fadein parameters, except this fades the scene out.
+
+> fadeout.col = *r, g, b* (int, int, int)
+> Similar to the fadein parameters, except this fades the scene out.
+
+>fadeout.anim = *animno* (int)
+> Similar to the fadein parameters, except this fades the scene out.
+
+```ini
+fadein.time = 40
+fadein.col = {0, 0, 0}
+fadein.anim = -1
+fadeout.time = 40
+fadeout.col = {0, 0, 0}
+fadeout.anim = -1
+```
 
 ## trialstep Options
-These options are set universally for all trialsteps.
+These options are set universally for all trialsteps. They are set for both vertical and horizontal layouts, and affect placement, spacing, and scrolling of all trial steps as described in the next section.
+
+```ini
+; TRIALSTEPS VERTICAL ------------------------------------------------------
+trialsteps.vertical.pos = 140,150
+trialsteps.vertical.spacing = 0,25
+trialsteps.vertical.window = 100,175, 1180,550
+; TRIALSTEPS HORIZONTAL ----------------------------------------------------
+trialsteps.horizontal.pos = 140,175
+trialsteps.horizontal.spacing = 1,40
+trialsteps.horizontal.window = 100,175, 1180,550
+trialsteps.horizontal.padding = 10
+```
 
 ### trialsteps.layout>.pos
 Sets a local origin from which all trial steps are drawn. Referenced from the top left corner of the window. Other elements have their own origin specifications.
