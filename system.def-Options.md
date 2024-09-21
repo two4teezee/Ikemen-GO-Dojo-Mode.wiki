@@ -391,7 +391,7 @@ For a complete implementation, refer to [readme.md](https://github.com/two4teeze
 
 ### trialsresetonsuccess 
 > trialsresetonsuccess = *resetbool* (string) <br>
-> Specifies whether a fade animation and a reset to center stage is triggered when a trial is completed successfully. Valid options are 'true' or 'false' (default: 'false').
+> Specifies whether a fade animation and a reset to center stage is triggered when a trial is completed successfully. Valid options are 'true' or 'false' (default: false).
 
 When set to `true`, triggers the `fadeout` animation, resets character positions after each trial success (except the final one)., then triggers the `fadein` animation. Can be changed in the pause menu.
 
@@ -401,7 +401,7 @@ trialsresetonsuccess = true
 
 ### trialslayout
 > trialslayout = *layout* (string) <br>
-> Specifies trials layout, valid options are 'vertical' or 'horizontal' (default: 'vertical').
+> Specifies trials layout, valid values for *layout* are 'vertical' or 'horizontal` (default: vertical).
 
 This field affects scrolling logic (vertical or line returns conforming to a window parameter defined later) and the manner in which the trials are displayed. More information on the attributes of vertical and horizontal trial layouts can be found below in the section covering trialstep options.
 
@@ -438,22 +438,22 @@ selscreenpalfx.add = 0, 0, 0
 ### fadein and fadeout
 The `fadein` and `fadeout` parameters set the fade when the characters are being repositioned to center stage; therefore, `fadein` and `fadeout` parameters are only used when `trialsresetonsuccess` is set to `true`. These parameters are consistent with all `fadein` and `fadeout` implementations.
 
-> fadein.time = *duration* (int)
+> fadein.time = *duration* (int)<br>
 > *duration* is the length of time (measured in ticks) to fade the screen in, at the start of the scene. Note that fadein.time does not affect the ending time of the scene.
 
-> fadein.col = *r, g, b* (int, int, int)
+> fadein.col = *r, g, b* (int, int, int)<br>
 > This parameter is paired with fadein.time. *r, g, b* represents the R,G and B values of the starting fade color. Valid values for duration are from 0 (no fade) to the value of end.time. Valid values for the *r, g, b* triplet are 0,0,0 (fade from black) and 255,255,255 (fade from white) only. Other fade colors are currently not supported. If omitted, duration defaults to 40 and *r,g,b* to 0,0,0 (fade from black).
 
->fadein.anim = *animno* (int)
+>fadein.anim = *animno* (int)<br>
 > Optionally specify an animation for the fade, instead of a color fade as specified by *fadein.col*.
 
-> fadeout.time = *duration* (int)
+> fadeout.time = *duration* (int)<br>
 > Similar to the fadein parameters, except this fades the scene out.
 
-> fadeout.col = *r, g, b* (int, int, int)
+> fadeout.col = *r, g, b* (int, int, int) <br>
 > Similar to the fadein parameters, except this fades the scene out.
 
->fadeout.anim = *animno* (int)
+>fadeout.anim = *animno* (int)<br>
 > Similar to the fadein parameters, except this fades the scene out.
 
 ```ini
@@ -469,25 +469,35 @@ fadeout.anim = -1
 These options are set universally for all trialsteps. They are set for both vertical and horizontal layouts, and affect placement, spacing, and scrolling of all trial steps as described in the next section.
 
 ```ini
-; TRIALSTEPS VERTICAL ------------------------------------------------------
+; TRIALSTEPS VERTICAL 
 trialsteps.vertical.pos = 140,150
 trialsteps.vertical.spacing = 0,25
 trialsteps.vertical.window = 100,175, 1180,550
-; TRIALSTEPS HORIZONTAL ----------------------------------------------------
+; TRIALSTEPS HORIZONTAL 
 trialsteps.horizontal.pos = 140,175
 trialsteps.horizontal.spacing = 1,40
 trialsteps.horizontal.window = 100,175, 1180,550
 trialsteps.horizontal.padding = 10
 ```
 
-### trialsteps.layout>.pos
-Sets a local origin from which all trial steps are drawn. Referenced from the top left corner of the window. Other elements have their own origin specifications.
+### pos
+> trialsteps.vertical.pos = *pos_x, pos_y* (int, int) <br>
+> trialsteps.horizontal.pos = *pos_x, pos_y* (int, int) <br>
+> Specifies the origin from which all trial streps are drawn. *pos_x* and *pos_y* are referefenced from the top left corner of the window.
 
-### trialsteps.spacing
-Sets the spacing between trial steps. For horizontal layout, the second argument determines the spacing between rows.
+### spacing
+> trialsteps.vertical.spacing = *space_x, space_y* (int, int) <br>
+> trialsteps.horizontal.spacing = *space_x, space_y* (int, int) <br>
+> Specifies the spacing between trial steps. 
 
-### trialsteps.window
-Sets the display window for trials with reference to the top left corner of the window. This display window will be used to create automated scrolling or line returns, depending on the trial layout of choice.
+For vertical layouts, *space_y* is the vertical spacing between trial steps (setting a non-zero *space_x* will result in a staircase, not recommended). For horizontal layouts, *space_x* is the spacing between the steps horizontally, while *space_y* is the spacing between rows of steps.
+
+### window
+> trialsteps.vertical.pos = *x1, y1, x2, y2* (int, int, int, int) <br>
+> trialsteps.horizontal.pos = *x1, y1, x2, y2* (int, int, int, int) <br>
+> Specifies a window in which trial steps can be drawn, reference from top left corner of the window.
+
+This display window will be used to create automated scrolling or line returns, depending on the trial layout of choice. For vertical layouts, based the size of each trial step is based on *pos_y*. If the number of steps times *pos_y* exceeds the extent of the window, the scrolling logic will be enabled. For horizontal layouts, the width of each step (tail and head elements, glyphs width, padding, etc.) is accumulated until the value would exceed the extent of the window, at which point a new row is created.
 
 ### trialsteps.horizontal.padding
 Used in `horizontal` layouts only. Sets the padding between glyphs and edges of the background element along the x (horizontal) axis.
