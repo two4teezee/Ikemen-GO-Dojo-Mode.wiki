@@ -395,6 +395,10 @@ For a complete implementation, refer to [readme.md](https://github.com/two4teeze
 
 When set to `true`, triggers the `fadeout` animation, resets character positions after each trial success (except the final one)., then triggers the `fadein` animation. Can be changed in the pause menu.
 
+```
+trialsresetonsuccess = true
+```
+
 ### trialslayout
 > trialslayout = *layout* (string) <br>
 > Specifies trials layout, valid options are 'vertical' or 'horizontal' (default: 'vertical').
