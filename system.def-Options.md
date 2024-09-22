@@ -509,7 +509,7 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 > trialtitle.(layout).pos = *pos_x, pos_y* (int, int) <br>
 > Places origin for trial title elements. *pos_x* and *pos_y* are referefenced from the top left corner of the window.
 
-### trialtitle.(layout).text. ...
+### trialtitle.(layout).text Options
 > trialtitle.(layout).text.offset = *offset_x, offset_y* (int, int) <br>
 > trialtitle.(layout).text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
 > trialtitle.(layout).text.text = "Trial: %s"
@@ -518,16 +518,27 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 
 Trial title text options support specifying an offset, a font, a text string to replace the trial name (should it not be provided in the trials definition file), a scale for the font, and a font height.
 
-### trialtitle.(layout).bg. ...
+### trialtitle.(layout).bg Options
 > trialtitle.(layout).bg.offset = *offset_x, offset_y* (int, int) <br>
 > trialtitle.(layout).bg.anim = *anim_no* (int)<br>
 > trialtitle.(layout).bg.spr = *spr_no* (int) <br>
 > trialtitle.(layout).bg.scale = *scale_x, scale_y* (int, int) <br>
+> trialtitle.(layout).bg.facing = *facing* (int) <br>
 > trialtitle.(layout).bg.displaytime = *time* (int)<br>
 
+Trial title background options support all of the usual background options - offsets, animation, sprite, scaling, facing, and displaytime.
 
+### trialtitle.(layout).front Options
+> trialtitle.(layout).front.offset = *offset_x, offset_y* (int, int) <br>
+> trialtitle.(layout).front.anim = *anim_no* (int)<br>
+> trialtitle.(layout).front.spr = *spr_no* (int) <br>
+> trialtitle.(layout).front.scale = *scale_x, scale_y* (int, int) <br>
+> trialtitle.(layout).front.facing = *facing* (int) <br>
+> trialtitle.(layout).front.displaytime = *time* (int)<br>
 
-## trialstep Options
+Trial title front background options support all of the usual background options - offsets, animation, sprite, scaling, and displaytime. Front elements are displayed in front of the background elements.
+
+## trialsteps Options
 These options are set universally for all trialsteps. They are set for both vertical and horizontal layouts, and affect placement, spacing, and scrolling of all trial steps as described in the next section.
 
 ```ini
@@ -567,3 +578,57 @@ This display window will be used to create automated scrolling or line returns, 
 
 Used in `horizontal` layouts only. Sets the padding between glyphs and edges of the background element along the x (horizontal) axis. Can be set to a negative value without resulting in glitches depending on the type of tail and head background element used.
 
+## upcomingstep, currentstep, and completedstep Options
+
+```ini
+; UPCOMINGSTEP, CURRENTSTEP, COMPLETEDSTEP OPTIONS
+(steptype)step.vertical.text.offset = 
+<steptype>step.vertical.text.font = 
+<steptype>step.vertical.text.scale = 
+
+<steptype>step.(layout).bg.offset = 
+<steptype>step.<layout>.bg.anim = 
+<steptype>step.<layout>.bg.spr = 
+<steptype>step.<layout>.bg.scale = 
+<steptype>step.<layout>.bg.facing =
+<steptype>step.<layout>.bg.displaytime = 
+<steptype>step.<layout>.bg.palfx.color = 
+upcomingstep.vertical.bg.palfx.invertall = 
+upcomingstep.vertical.bg.palfx.sinadd = 
+upcomingstep.vertical.bg.palfx.mul = 
+upcomingstep.vertical.bg.palfx.add = 
+upcomingstep.vertical.glyphs.palfx.color = 
+upcomingstep.vertical.glyphs.palfx.invertall = 
+upcomingstep.vertical.glyphs.palfx.sinadd = 
+upcomingstep.vertical.glyphs.palfx.mul = 
+upcomingstep.vertical.glyphs.palfx.add = 
+; UPCOMINGSTEP HORIZONTAL --------------------------------------------------
+(steptype).horizontal.bg.offset =
+(steptype).horizontal.bg.anim = 
+(steptype).horizontal.bg.spr =
+(steptype).horizontal.bg.scale = 
+(steptype).horizontal.bg.facing = 
+(steptype).horizontal.bg.displaytime = 
+(steptype).horizontal.bg.tail.offset = 
+(steptype).horizontal.bg.tail.anim = 
+(steptype).horizontal.bg.tail.spr = 
+(steptype).horizontal.bg.tail.scale = 
+(steptype).horizontal.bg.tail.facing = 
+(steptype).horizontal.bg.tail.displaytime = 
+(steptype).horizontal.bg.head.offset = 
+(steptype).horizontal.bg.head.anim = 
+(steptype).horizontal.bg.head.spr = 
+(steptype).horizontal.bg.head.scale = 
+(steptype).horizontal.bg.head.facing = 
+(steptype).horizontal.bg.head.displaytime = 
+(steptype).horizontal.bg.palfx.color = 
+(steptype).horizontal.bg.palfx.invertall = 
+(steptype).horizontal.bg.palfx.sinadd = 
+(steptype).horizontal.bg.palfx.mul = 
+(steptype).horizontal.bg.palfx.add =
+(steptype).horizontal.glyphs.palfx.color = 
+(steptype).horizontal.glyphs.palfx.invertall = 
+(steptype).horizontal.glyphs.palfx.sinadd =
+(steptype).horizontal.glyphs.palfx.mul =
+(steptype).horizontal.glyphs.palfx.add = 
+```
