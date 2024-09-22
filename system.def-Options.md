@@ -465,6 +465,68 @@ fadeout.col = {0, 0, 0}
 fadeout.anim = -1
 ```
 
+## trialtitle Options
+
+```ini
+; TRIALTITLE VERTICAL 
+trialtitle.vertical.pos = 140,140
+trialtitle.vertical.text.offset = 0,-17
+trialtitle.vertical.text.font = 2,0,1, 255, 200, 100
+; trialtitle.vertical.text.text = "Trial: %s"
+; trialtitle.vertical.text.scale = 
+; trialtitle.vertical.text.font.height =
+; trialtitle.vertical.bg.offset = 
+; trialtitle.vertical.bg.anim = 
+; trialtitle.vertical.bg.scale = 
+; trialtitle.vertical.bg.spr = 
+; trialtitle.vertical.bg.displaytime = 
+; trialtitle.vertical.front.offset = 
+; trialtitle.vertical.front.anim = 
+; trialtitle.vertical.front.scale = 
+; trialtitle.vertical.front.spr = 
+; trialtitle.vertical.front.displaytime = 
+
+; TRIALTITLE HORIZONTAL 
+trialtitle.horizontal.pos = 140,140
+trialtitle.horizontal.text.offset = 0,-17
+trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
+; trialtitle.horizontal.text.text = "Trial: %s"
+; trialtitle.horizontal.text.scale = 
+; trialtitle.horizontal.text.font.height =
+; trialtitle.horizontal.bg.offset =
+; trialtitle.horizontal.bg.anim =
+; trialtitle.horizontal.bg.scale = 
+; trialtitle.horizontal.bg.spr = 
+; trialtitle.horizontal.bg.displaytime = 
+; trialtitle.horizontal.front.offset = 
+; trialtitle.horizontal.front.anim = 
+; trialtitle.horizontal.front.scale = 
+; trialtitle.horizontal.front.spr = 
+; trialtitle.horizontal.front.displaytime = 
+```
+
+### trialtitle.(layout).pos
+> trialtitle.(layout).pos = *pos_x, pos_y* (int, int) <br>
+> Places origin for trial title elements. *pos_x* and *pos_y* are referefenced from the top left corner of the window.
+
+### trialtitle.(layout).text. ...
+> trialtitle.(layout).text.offset = *offset_x, offset_y* (int, int) <br>
+> trialtitle.(layout).text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
+> trialtitle.(layout).text.text = "Trial: %s"
+> trialtitle.(layout).text.scale = *scale_x, scale_y* (int, int) <br>
+> trialtitle.(layout).text.font.height = *font_height* (int)<br>
+
+Trial title text options support specifying an offset, a font, a text string to replace the trial name (should it not be provided in the trials definition file), a scale for the font, and a font height.
+
+### trialtitle.(layout).bg. ...
+> trialtitle.(layout).bg.offset = *offset_x, offset_y* (int, int) <br>
+> trialtitle.(layout).bg.anim = *anim_no* (int)<br>
+> trialtitle.(layout).bg.spr = *spr_no* (int) <br>
+> trialtitle.(layout).bg.scale = *scale_x, scale_y* (int, int) <br>
+> trialtitle.(layout).bg.displaytime = *time* (int)<br>
+
+
+
 ## trialstep Options
 These options are set universally for all trialsteps. They are set for both vertical and horizontal layouts, and affect placement, spacing, and scrolling of all trial steps as described in the next section.
 
@@ -480,19 +542,19 @@ trialsteps.horizontal.window = 100,175, 1180,550
 trialsteps.horizontal.padding = 10
 ```
 
-### pos
+### trialsteps.(layout).pos
 > trialsteps.vertical.pos = *pos_x, pos_y* (int, int) <br>
 > trialsteps.horizontal.pos = *pos_x, pos_y* (int, int) <br>
 > Specifies the origin from which all trial streps are drawn. *pos_x* and *pos_y* are referefenced from the top left corner of the window.
 
-### spacing
+### trialsteps.(layout).spacing
 > trialsteps.vertical.spacing = *space_x, space_y* (int, int) <br>
 > trialsteps.horizontal.spacing = *space_x, space_y* (int, int) <br>
 > Specifies the spacing between trial steps. 
 
 For vertical layouts, *space_y* is the vertical spacing between trial steps (setting a non-zero *space_x* will result in a staircase, not recommended). For horizontal layouts, *space_x* is the spacing between the steps horizontally, while *space_y* is the spacing between rows of steps.
 
-### window
+### trialsteps.(layout).window
 > trialsteps.vertical.pos = *x1, y1, x2, y2* (int, int, int, int) <br>
 > trialsteps.horizontal.pos = *x1, y1, x2, y2* (int, int, int, int) <br>
 > Specifies a window in which trial steps can be drawn, reference from top left corner of the window.
@@ -500,4 +562,8 @@ For vertical layouts, *space_y* is the vertical spacing between trial steps (set
 This display window will be used to create automated scrolling or line returns, depending on the trial layout of choice. For vertical layouts, based the size of each trial step is based on *pos_y*. If the number of steps times *pos_y* exceeds the extent of the window, the scrolling logic will be enabled. For horizontal layouts, the width of each step (tail and head elements, glyphs width, padding, etc.) is accumulated until the value would exceed the extent of the window, at which point a new row is created.
 
 ### trialsteps.horizontal.padding
-Used in `horizontal` layouts only. Sets the padding between glyphs and edges of the background element along the x (horizontal) axis.
+> trialsteps.horizontal.padding = *pad* (int) <br>
+> This value is used in horizontal layouts to create padding between the glyphs for the trial step and the edges of the background elements.
+
+Used in `horizontal` layouts only. Sets the padding between glyphs and edges of the background element along the x (horizontal) axis. Can be set to a negative value without resulting in glitches depending on the type of tail and head background element used.
+
