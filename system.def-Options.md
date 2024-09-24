@@ -468,41 +468,23 @@ fadeout.anim = -1
 ## trialtitle Options
 
 ```ini
-; TRIALTITLE VERTICAL 
-trialtitle.vertical.pos = 140,140
-trialtitle.vertical.text.offset = 0,-17
-trialtitle.vertical.text.font = 2,0,1, 255, 200, 100
-; trialtitle.vertical.text.text = "Trial: %s"
-; trialtitle.vertical.text.scale = 
-; trialtitle.vertical.text.font.height =
-; trialtitle.vertical.bg.offset = 
-; trialtitle.vertical.bg.anim = 
-; trialtitle.vertical.bg.scale = 
-; trialtitle.vertical.bg.spr = 
-; trialtitle.vertical.bg.displaytime = 
-; trialtitle.vertical.front.offset = 
-; trialtitle.vertical.front.anim = 
-; trialtitle.vertical.front.scale = 
-; trialtitle.vertical.front.spr = 
-; trialtitle.vertical.front.displaytime = 
-
-; TRIALTITLE HORIZONTAL 
-trialtitle.horizontal.pos = 140,140
-trialtitle.horizontal.text.offset = 0,-17
-trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
-; trialtitle.horizontal.text.text = "Trial: %s"
-; trialtitle.horizontal.text.scale = 
-; trialtitle.horizontal.text.font.height =
-; trialtitle.horizontal.bg.offset =
-; trialtitle.horizontal.bg.anim =
-; trialtitle.horizontal.bg.scale = 
-; trialtitle.horizontal.bg.spr = 
-; trialtitle.horizontal.bg.displaytime = 
-; trialtitle.horizontal.front.offset = 
-; trialtitle.horizontal.front.anim = 
-; trialtitle.horizontal.front.scale = 
-; trialtitle.horizontal.front.spr = 
-; trialtitle.horizontal.front.displaytime = 
+; TRIALTITLE 
+trialtitle.(layout).pos = 
+trialtitle.(layout).text.offset = 
+trialtitle.(layout).text.font = 
+; trialtitle.(layout).text.text = "Trial: %s"
+trialtitle.(layout).text.scale = 
+trialtitle.(layout).text.font.height =
+trialtitle.(layout).bg.offset = 
+trialtitle.(layout).bg.anim = 
+trialtitle.(layout).bg.scale = 
+trialtitle.(layout).bg.spr = 
+trialtitle.(layout).bg.displaytime = 
+trialtitle.(layout).front.offset = 
+trialtitle.(layout).front.anim = 
+trialtitle.(layout).front.scale = 
+trialtitle.(layout).front.spr = 
+trialtitle.(layout).front.displaytime = 
 ```
 
 ### trialtitle.(layout).pos
@@ -580,35 +562,21 @@ Used in `horizontal` layouts only. Sets the padding between glyphs and edges of 
 
 ## upcomingstep, currentstep, and completedstep Options
 
+Text elements, various background elements, and palfx modifications for those background elements can be specified on a per-step type basis (whether the step is an upcoming step, a current step, or a completed step), and all of those can be defined individually for both vertical and horizontal trial layouts.
+
 ```ini
 ; UPCOMINGSTEP, CURRENTSTEP, COMPLETEDSTEP OPTIONS
-(steptype)step.vertical.text.offset = 
-<steptype>step.vertical.text.font = 
-<steptype>step.vertical.text.scale = 
-
-<steptype>step.(layout).bg.offset = 
-<steptype>step.<layout>.bg.anim = 
-<steptype>step.<layout>.bg.spr = 
-<steptype>step.<layout>.bg.scale = 
-<steptype>step.<layout>.bg.facing =
-<steptype>step.<layout>.bg.displaytime = 
-<steptype>step.<layout>.bg.palfx.color = 
-upcomingstep.vertical.bg.palfx.invertall = 
-upcomingstep.vertical.bg.palfx.sinadd = 
-upcomingstep.vertical.bg.palfx.mul = 
-upcomingstep.vertical.bg.palfx.add = 
-upcomingstep.vertical.glyphs.palfx.color = 
-upcomingstep.vertical.glyphs.palfx.invertall = 
-upcomingstep.vertical.glyphs.palfx.sinadd = 
-upcomingstep.vertical.glyphs.palfx.mul = 
-upcomingstep.vertical.glyphs.palfx.add = 
-; UPCOMINGSTEP HORIZONTAL --------------------------------------------------
-(steptype).horizontal.bg.offset =
-(steptype).horizontal.bg.anim = 
-(steptype).horizontal.bg.spr =
-(steptype).horizontal.bg.scale = 
-(steptype).horizontal.bg.facing = 
-(steptype).horizontal.bg.displaytime = 
+; (steptype) = upcomingstep, currentstep, or completedstep
+; (layout) = vertical or horizontal
+(steptype).vertical.text.offset = 
+(steptype).vertical.text.font = 
+(steptype).vertical.text.scale = 
+(steptype).(layout).bg.offset =
+(steptype).(layout).bg.anim = 
+(steptype).(layout).bg.spr =
+(steptype).(layout).bg.scale = 
+(steptype).(layout).bg.facing = 
+(steptype).(layout).bg.displaytime = 
 (steptype).horizontal.bg.tail.offset = 
 (steptype).horizontal.bg.tail.anim = 
 (steptype).horizontal.bg.tail.spr = 
@@ -621,14 +589,14 @@ upcomingstep.vertical.glyphs.palfx.add =
 (steptype).horizontal.bg.head.scale = 
 (steptype).horizontal.bg.head.facing = 
 (steptype).horizontal.bg.head.displaytime = 
-(steptype).horizontal.bg.palfx.color = 
-(steptype).horizontal.bg.palfx.invertall = 
-(steptype).horizontal.bg.palfx.sinadd = 
-(steptype).horizontal.bg.palfx.mul = 
-(steptype).horizontal.bg.palfx.add =
-(steptype).horizontal.glyphs.palfx.color = 
-(steptype).horizontal.glyphs.palfx.invertall = 
-(steptype).horizontal.glyphs.palfx.sinadd =
-(steptype).horizontal.glyphs.palfx.mul =
-(steptype).horizontal.glyphs.palfx.add = 
+(steptype).(layout).bg.palfx.color = 
+(steptype).(layout).bg.palfx.invertall = 
+(steptype).(layout).bg.palfx.sinadd = 
+(steptype).(layout).bg.palfx.mul = 
+(steptype).(layout).bg.palfx.add =
+(steptype).(layout).glyphs.palfx.color = 
+(steptype).(layout).glyphs.palfx.invertall = 
+(steptype).(layout).glyphs.palfx.sinadd =
+(steptype).(layout).glyphs.palfx.mul =
+(steptype).(layout).glyphs.palfx.add = 
 ```
