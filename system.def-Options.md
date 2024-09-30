@@ -467,56 +467,78 @@ fadeout.anim = -1
 
 ## trialtitle Options
 
+Trial title options can be separately specified for vertical and horizontal layouts. Options between vertical and horizontal layouts are identical.
+
 ```ini
-; TRIALTITLE 
-trialtitle.(layout).pos = 
-trialtitle.(layout).text.offset = 
-trialtitle.(layout).text.font = 
-; trialtitle.(layout).text.text = "Trial: %s"
-trialtitle.(layout).text.scale = 
-trialtitle.(layout).text.font.height =
-trialtitle.(layout).bg.offset = 
-trialtitle.(layout).bg.anim = 
-trialtitle.(layout).bg.scale = 
-trialtitle.(layout).bg.spr = 
-trialtitle.(layout).bg.displaytime = 
-trialtitle.(layout).front.offset = 
-trialtitle.(layout).front.anim = 
-trialtitle.(layout).front.scale = 
-trialtitle.(layout).front.spr = 
-trialtitle.(layout).front.displaytime = 
+; TRIALTITLE VERTICAL
+trialtitle.vertical.pos = 140,140
+trialtitle.vertical.text.offset = 0,-17
+trialtitle.vertical.text.font = 2,0,1, 255, 200, 100
+trialtitle.vertical.text.text = "Trial: %s"
+trialtitle.vertical.text.scale = 1, 1
+; trialtitle.vertical.text.font.height =
+trialtitle.vertical.bg.offset = 0, 0
+trialtitle.vertical.bg.spr = 120, 0
+trialtitle.vertical.bg.anim = -1
+trialtitle.vertical.bg.scale = 1, 1
+trialtitle.vertical.bg.facing = 1
+; trialtitle.vertical.bg.displaytime = 
+trialtitle.vertical.front.offset = 0, 0
+trialtitle.vertical.front.spr = -1
+trialtitle.vertical.front.anim = 1220
+trialtitle.vertical.front.scale = 1, 1
+trialtitle.vertical.front.facing = 1
+; trialtitle.vertical.front.displaytime = 
+
+; TRIALTITLE HORIZONTAL
+trialtitle.horizontal.pos = 
+trialtitle.horizontal.text.offset = 
+trialtitle.horizontal.text.font = 
+; trialtitle.horizontal.text.text = "Trial: %s"
+trialtitle.horizontal.text.scale = 
+trialtitle.horizontal.text.font.height =
+trialtitle.horizontal.bg.offset = 
+trialtitle.horizontal.bg.anim = 
+trialtitle.horizontal.bg.scale = 
+trialtitle.horizontal.bg.spr = 
+trialtitle.horizontal.bg.displaytime = 
+trialtitle.horizontal.front.offset = 
+trialtitle.horizontal.front.anim = 
+trialtitle.horizontal.front.scale = 
+trialtitle.horizontal.front.spr = 
+trialtitle.horizontal.front.displaytime = 
 ```
 
-### trialtitle.(layout).pos
-> trialtitle.(layout).pos = *pos_x, pos_y* (int, int) <br>
+### trialtitle.*(layout)*.pos
+> trialtitle.*(layout)*.pos = *pos_x, pos_y* (int, int) <br>
 > Places origin for trial title elements. *pos_x* and *pos_y* are referefenced from the top left corner of the window.
 
-### trialtitle.(layout).text Options
-> trialtitle.(layout).text.offset = *offset_x, offset_y* (int, int) <br>
-> trialtitle.(layout).text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
-> trialtitle.(layout).text.text = "Trial: %s"
-> trialtitle.(layout).text.scale = *scale_x, scale_y* (int, int) <br>
-> trialtitle.(layout).text.font.height = *font_height* (int)<br>
+### trialtitle.*(layout)*.text Options
+> trialtitle.*(layout)*.text.offset = *offset_x, offset_y* (int, int) <br>
+> trialtitle.*(layout)*.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
+> trialtitle.*(layout)*.text.text = "Trial: %s"
+> trialtitle.*(layout)*.text.scale = *scale_x, scale_y* (int, int) <br>
+> trialtitle.*(layout)*.text.font.height = *font_height* (int)<br>
 
-Trial title text options support specifying an offset, a font, a text string to replace the trial name (should it not be provided in the trials definition file), a scale for the font, and a font height.
+Trial title text options support specifying an offset, a font, a text string to replace the trial name (should it not be provided in the trials definition file), a scale for the font, and a font height. Notably, the `*.text.text` option allows the user to specify a default trial title string in case the trials definition file does not include a trial name.
 
-### trialtitle.(layout).bg Options
-> trialtitle.(layout).bg.offset = *offset_x, offset_y* (int, int) <br>
-> trialtitle.(layout).bg.anim = *anim_no* (int)<br>
-> trialtitle.(layout).bg.spr = *spr_no* (int) <br>
-> trialtitle.(layout).bg.scale = *scale_x, scale_y* (int, int) <br>
-> trialtitle.(layout).bg.facing = *facing* (int) <br>
-> trialtitle.(layout).bg.displaytime = *time* (int)<br>
+### trialtitle.*(layout)*.bg Options
+> trialtitle.*(layout)*.bg.offset = *offset_x, offset_y* (int, int) <br>
+> trialtitle.*(layout)*.bg.anim = *anim_no* (int)<br>
+> trialtitle.*(layout)*.bg.spr = *spr_no* (int) <br>
+> trialtitle.*(layout)*.bg.scale = *scale_x, scale_y* (int, int) <br>
+> trialtitle.*(layout)*.bg.facing = *facing* (int) <br>
+> trialtitle.*(layout)*.bg.displaytime = *time* (int)<br>
 
 Trial title background options support all of the usual background options - offsets, animation, sprite, scaling, facing, and displaytime.
 
-### trialtitle.(layout).front Options
-> trialtitle.(layout).front.offset = *offset_x, offset_y* (int, int) <br>
-> trialtitle.(layout).front.anim = *anim_no* (int)<br>
-> trialtitle.(layout).front.spr = *spr_no* (int) <br>
-> trialtitle.(layout).front.scale = *scale_x, scale_y* (int, int) <br>
-> trialtitle.(layout).front.facing = *facing* (int) <br>
-> trialtitle.(layout).front.displaytime = *time* (int)<br>
+### trialtitle.*(layout)*.front Options
+> trialtitle.*(layout)*.front.offset = *offset_x, offset_y* (int, int) <br>
+> trialtitle.*(layout)*.front.anim = *anim_no* (int)<br>
+> trialtitle.*(layout)*.front.spr = *spr_no* (int) <br>
+> trialtitle.*(layout)*.front.scale = *scale_x, scale_y* (int, int) <br>
+> trialtitle.*(layout)*.front.facing = *facing* (int) <br>
+> trialtitle.*(layout)*.front.displaytime = *time* (int)<br>
 
 Trial title front background options support all of the usual background options - offsets, animation, sprite, scaling, and displaytime. Front elements are displayed in front of the background elements.
 
