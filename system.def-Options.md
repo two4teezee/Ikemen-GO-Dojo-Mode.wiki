@@ -16,7 +16,7 @@ This wiki page provides greater detail on each parameters in that example.
 
 ### trialsresetonsuccess 
 > trialsresetonsuccess = *resetbool* (string) <br>
-> Specifies whether a fade animation and a reset to center stage is triggered when a trial is completed successfully. 
+>> Specifies whether a fade animation and a reset to center stage is triggered when a trial is completed successfully. 
 > Valid options are 'true' or 'false' (default: false).
 
 When set to `true`, triggers the `fadeout` animation, resets character positions after each trial success (except the final one), then triggers the `fadein` animation. Can be changed in the pause menu.
@@ -27,7 +27,7 @@ trialsresetonsuccess = true
 
 ### trialslayout
 > trialslayout = *layout* (string) <br>
-> Specifies trials layout, valid values for *layout* are 'vertical' or 'horizontal` (default: vertical).
+>> Specifies trials layout, valid values for *layout* are 'vertical' or 'horizontal` (default: vertical).
 
 This field affects scrolling logic (vertical or line returns conforming to a window parameter defined later) and the manner in which the trials are displayed. 
 More information on the attributes of vertical and horizontal trial layouts can be found below in the section covering trialstep options.
@@ -40,20 +40,25 @@ trialslayout = vertical
 selscreenpalfx affects the Trials Select Screen. 
 Specifying values here will apply the specified palFX characteristics to character portraits for characters WITHOUT a trials definition file. 
 
+#### selscreenpalfx.color
 > selscreenpalfx.color = *color* (int) <br>
-> This affects the color level of the palette (applied before invertall, add and mul) - if value is 0, the palette will be greyscale; if value is 256, there is no change in palette; values in between will have an intermediate effect (default: 256, range 0 to 256).
+>> This affects the color level of the palette (applied before invertall, add and mul) - if value is 0, the palette will be greyscale; if value is 256, there is no change in palette; values in between will have an intermediate effect (default: 256, range 0 to 256).
 
+#### selscreenpalfx.invertall
 > selscreenpalfx.invertall = *inv* (int)<br>
-> If non-zero, then the colors in the palette will be inverted (applied before effects of add and mul), creating a "film negative" effect (default: 0, range 0 to 256).
+>> If non-zero, then the colors in the palette will be inverted (applied before effects of add and mul), creating a "film negative" effect (default: 0, range 0 to 256).
 
+#### selscreenpalfx.sinadd
 > selscreenpalfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
-> Creates an additional sine-wave palette addition effect (period specifies the period of the sine wave in game ticks, and the amplitude parameters control the amplitude of the sine wave for the respective components) (default: 0,0,0, range 0 to 256).
+>> Creates an additional sine-wave palette addition effect (period specifies the period of the sine wave in game ticks, and the amplitude parameters control the amplitude of the sine wave for the respective components) (default: 0,0,0, range 0 to 256).
 
+#### selscreenpalfx.add
 > selscreenpalfx.add = *add_r, add_g, add_b* (int, int, int)<br>
-> See *mul* explanation below.
+>> See *mul* explanation below.
 
+#### selscreenpalfx.mul
 > selscreenpalfx.mul = *mul_r, mul_g, mul_b* (int, int, int)<br>
-> Each add component is added to the appropriate component of the palette, and the result is multiplied by the appropriate mul component divided by 256 (default: 256,256,256, range 0 to 256).
+>> Each add component is added to the appropriate component of the palette, and the result is multiplied by the appropriate mul component divided by 256 (default: 256,256,256, range 0 to 256).
 
 ```ini
 ; SELSCREENPALFX - defaults shown
@@ -68,26 +73,35 @@ selscreenpalfx.add = 0, 0, 0
 The `fadein` and `fadeout` parameters set the fade when the characters are being repositioned to center stage; therefore, `fadein` and `fadeout` parameters are only used when `trialsresetonsuccess` is set to `true`. 
 These parameters are consistent with all `fadein` and `fadeout` implementations.
 
+#### fadein.time
 > fadein.time = *duration* (int)<br>
-> *duration* is the length of time (measured in ticks) to fade the screen in, at the start of the scene. Note that fadein.time does not affect the ending time of the scene.
+>> *duration* is the length of time (measured in ticks) to fade the screen in, at the start of the scene. 
+> Note that fadein.time does not affect the ending time of the scene.
+> Defaults to `40` when unspecified.
 
+#### fadein.col
 > fadein.col = *r, g, b* (int, int, int)<br>
-> This parameter is paired with fadein.time. *r, g, b* represents the R,G and B values of the starting fade color. 
+>> This parameter is paired with fadein.time. *r, g, b* represents the R,G and B values of the starting fade color. 
 > Valid values for duration are from 0 (no fade) to the value of end.time. 
 > Valid values for the *r, g, b* triplet are 0,0,0 (fade from black) and 255,255,255 (fade from white) only. 
-> Other fade colors are currently not supported. If omitted, duration defaults to 40 and *r,g,b* to 0,0,0 (fade from black).
+> Other fade colors are currently not supported. 
+> Defaults to `0,0,0` (fade from black) when unspecified.
 
+#### fadein.anim
 > fadein.anim = *animno* (int)<br>
-> Optionally specify an animation for the fade, instead of a color fade as specified by *fadein.col*.
+>> Optionally specify an animation for the fade, instead of a color fade as specified by *fadein.col*.
 
+#### fadeout.time
 > fadeout.time = *duration* (int)<br>
-> Similar to the fadein parameters, except this fades the scene out.
+>> Similar to the fadein parameters, except this fades the scene out.
 
+#### fadeout.col
 > fadeout.col = *r, g, b* (int, int, int) <br>
-> Similar to the fadein parameters, except this fades the scene out.
+>> Similar to the fadein parameters, except this fades the scene out.
 
+#### fadeout.anim
 > fadeout.anim = *animno* (int)<br>
-> Similar to the fadein parameters, except this fades the scene out.
+>> Similar to the fadein parameters, except this fades the scene out.
 
 ```ini
 ; FADEIN and FADEOUT - defaults shown
@@ -109,7 +123,8 @@ Options between vertical and horizontal layouts are identical.
 
 ### trialtitle.*layout*.pos
 > trialtitle.*layout*.pos = *pos_x, pos_y* (int, int) <br>
-> Places origin for trial title elements. *pos_x* and *pos_y* are referefenced from the top left corner of the window.
+>> Places origin for trial title elements. *pos_x* and *pos_y* are referefenced from the top left corner of the window.
+> Defaults to `0,0` when unspecified.
 
 ### trialtitle.*layout*.text Options
 > trialtitle.*layout*.text.offset = *offset_x, offset_y* (int, int) <br>
@@ -117,8 +132,7 @@ Options between vertical and horizontal layouts are identical.
 > trialtitle.*layout*.text.text = *string* (string)<br>
 > trialtitle.*layout*.text.scale = *scale_x, scale_y* (int, int) <br>
 > trialtitle.*layout*.text.font.height = *font_height* (int)<br>
-> 
-> Trial title text options support specifying an offset, a font, a text string to replace the trial name (should it not be provided in the trials definition file), a scale for the font, and a font height. 
+>> Trial title text options support specifying an offset, a font, a text string to replace the trial name (should it not be provided in the trials definition file), a scale for the font, and a font height. 
 > Notably, the `*.text.text` option allows the user to specify a default trial title string in case the trials definition file does not include a trial name where `%s` returns the trial number.
 
 ### trialtitle.*layout*.bg Options
@@ -128,8 +142,7 @@ Options between vertical and horizontal layouts are identical.
 > trialtitle.*layout*.bg.scale = *scale_x, scale_y* (int, int) <br>
 > trialtitle.*layout*.bg.facing = *facing* (int) <br>
 > trialtitle.*layout*.bg.displaytime = *time* (int)<br>
-> 
-> Trial title background options support all of the usual background options - offsets, animation, sprite, scaling, facing, and displaytime.
+>> Trial title background options support all of the usual background options - offsets, animation, sprite, scaling, facing, and displaytime.
 
 ### trialtitle.*layout*.front Options
 > trialtitle.*layout*.front.offset = *offset_x, offset_y* (int, int) <br>
@@ -138,8 +151,7 @@ Options between vertical and horizontal layouts are identical.
 > trialtitle.*layout*.front.scale = *scale_x, scale_y* (int, int) <br>
 > trialtitle.*layout*.front.facing = *facing* (int) <br>
 > trialtitle.*layout*.front.displaytime = *time* (int)<br>
-> 
-> Trial title front background options support all of the usual background options - offsets, animation, sprite, scaling, and displaytime.
+>> Trial title front background options support all of the usual background options - offsets, animation, sprite, scaling, and displaytime.
 > Front elements are displayed in front of the background elements.
 
 ```ini
@@ -192,28 +204,31 @@ They are set for both vertical and horizontal layouts, and affect placement, spa
 
 ### trialsteps.*layout*.pos
 > trialsteps.*layout*.pos = *pos_x, pos_y* (int, int) <br>
->> Specifies the origin from which all trial streps are drawn. *pos_x* and *pos_y* are referefenced from the top left corner of the window.
+>> Specifies the origin from which all trial streps are drawn. *pos_x* and *pos_y* are referefenced from the top left corner of the window. 
+> Defaults to `0,0` when unspecified.
 
 ### trialsteps.*layout*.spacing
 > trialsteps.*layout*.spacing = *space_x, space_y* (int, int) <br>
 >> Specifies the spacing between trial steps. 
 > For `vertical` layouts, *space_y* is the vertical spacing between trial steps (setting a non-zero *space_x* will result in a staircase, not recommended). 
 > For `horizontal` layouts, *space_x* is the spacing between the steps horizontally, while *space_y* is the spacing between rows of steps.
+> Defaults to `0,0` when unspecified.
 
 ### trialsteps.*layout*.window
 > trialsteps.*layout*.pos = *x1, y1, x2, y2* (int, int, int, int) <br>
-> Specifies a window in which trial steps can be drawn, reference from top left corner of the window.
+>> Specifies a window in which trial steps can be drawn, reference from top left corner of the window.
 > This display window will be used to create automated scrolling or line returns, depending on the trial layout of choice. 
 > For vertical layouts, based the size of each trial step is based on *pos_y*. 
 > If the number of steps times *pos_y* exceeds the extent of the window, the scrolling logic will be enabled. 
 > For horizontal layouts, the width of each step (tail and head elements, glyphs width, padding, etc.) is accumulated until the value would exceed the extent of the window, at which point a new row is created.
+> Defaults to `0,0,0,0` when unspecified.
 
 ### trialsteps.horizontal.padding
 > trialsteps.horizontal.padding = *pad* (int) <br>
-> This value is used in horizontal layouts to create padding between the glyphs for the trial step and the edges of the background elements.
+>> This value is used in horizontal layouts to create padding between the glyphs for the trial step and the edges of the background elements.
 > Used in `horizontal` layouts only. Sets the padding between glyphs and edges of the background element along the x (horizontal) axis. 
 > Can be set to a negative value without resulting in glitches depending on the type of tail and head background element used.
-
+> Defaults to `0` when unspecified.
 
 ```ini
 ; TRIALSTEPS VERTICAL 
@@ -230,6 +245,60 @@ trialsteps.horizontal.padding = 10
 ## upcomingstep, currentstep, and completedstep Options
 
 Text elements, various background elements, and palfx modifications for those background elements can be specified on a per-step type basis (whether the step is an upcoming step, a current step, or a completed step), and all of those can be defined individually for both vertical and horizontal trial layouts.
+
+> [!NOTE]
+> In all following trialsteps options, *layout* is either *vertical* or *horizontal*.
+> *steptype* is either *upcomingstep*, *currentstep*, or *completedstep*.
+
+### *steptype*.vertical.text Options
+> *steptype*.vertical.text.offset = *pos_x*, *pos_y* (int, int) <br>
+> *steptype*.vertical.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
+> *steptype*.vertical.text.font.height = *font_height* (int)<br>
+> *steptype*.vertical.text.scale = *scale_x, scale_y* (int, int)
+>> Trial step text options support specifying an offset, a font, a text string to replace the trial name (should it not be provided in the trials definition file), a scale for the font, and a font height. 
+> They are only displayed for vertical trial layouts.
+
+### *steptype*.*layout*.bg Options
+> *steptype*.*layout*.bg.offset = *offset_x, offset_y* (int, int) <br>
+> *steptype*.*layout*.bg.anim = *anim_no* (int)<br>
+> *steptype*.*layout*.bg.spr = *spr_no* (int) <br>
+> *steptype*.*layout*.bg.scale = *scale_x, scale_y* (int, int) <br>
+> *steptype*.*layout*.bg.facing = *facing* (int) <br>
+> *steptype*.*layout*.bg.displaytime = *time* (int)<br>
+>> Trial step background options support all of the usual background options - offsets from `trialstep.layout.pos`, animation, sprite, scaling, facing, and displaytime. 
+> In `vertical` trial layouts, text and glyphs are displayed on top of this background element. 
+> For `horizontal` trial layouts, the `bg` element is scaled to match the width of the glyphs for that one step - therefore, you should select a background element that looks good when stretched. 
+> For `horizontal` trial layouts, the `bg` element can be bookended by `bg.tail` and `bg.head` elements, as described below.
+
+### *steptype*.horizontal.bg.tail and *steptype*.horizontal.bg.head Options
+> *steptype*.horizontal.bg.tail.offset = *offset_x, offset_y* (int, int) <br>
+> *steptype*.horizontal.bg.tail.anim = *anim_no* (int)<br>
+> *steptype*.horizontal.bg.tail.spr = *spr_no* (int) <br>
+> *steptype*.horizontal.bg.tail.scale = *scale_x, scale_y* (int, int) <br>
+> *steptype*.horizontal.bg.tail.facing = *facing* (int) <br>
+> *steptype*.horizontal.bg.tail.displaytime = *time* (int)<br>
+> <br>
+> *steptype*.horizontal.bg.head.offset = *offset_x, offset_y* (int, int) <br>
+> *steptype*.horizontal.bg.head.anim = *anim_no* (int)<br>
+> *steptype*.horizontal.bg.head.spr = *spr_no* (int) <br>
+> *steptype*.horizontal.bg.head.scale = *scale_x, scale_y* (int, int) <br>
+> *steptype*.horizontal.bg.head.facing = *facing* (int) <br>
+> *steptype*.horizontal.bg.head.displaytime = *time* (int)<br>
+>> Horizontal trial layouts support `tail` and `head` background elements to augment the `bg` elements displayed under the glyphs. 
+> The `tail` and `head` background elements do not need to be the same size, nor do they need to be be present for `horizontal` trial layouts to display properly, but they enable shapes like arrows that maintain the desired shape.
+
+### *steptype*.*layout*.bg.palfx and *.glyphs.palfx Options
+> *steptype*.*layout*.bg.palfx.color = *color* (int) <br>
+> *steptype*.*layout*.bg.palfx.invertall = *inv* (int)<br>
+> *steptype*.*layout*.bg.palfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
+> *steptype*.*layout*.bg.palfx.mul = *add_r, add_g, add_b* (int, int, int)<br>
+> *steptype*.*layout*.bg.palfx.add = *mul_r, mul_g, mul_b* (int, int, int)<br>
+> *steptype*.*layout*.glyphs.palfx.color = *color* (int) <br>
+> *steptype*.*layout*.glyphs.palfx.invertall = *inv* (int)<br>
+> *steptype*.*layout*.glyphs.palfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
+> *steptype*.*layout*.glyphs.palfx.mul = *add_r, add_g, add_b* (int, int, int)<br>
+> *steptype*.*layout*.glyphs.palfx.add = *mul_r, mul_g, mul_b* (int, int, int)<br>
+>> Both `bg` and `glyphs` for each respective *steptype* can receive `palfx` modifications, allowing for using the same sprites or anims for each *steptype* and simply changing the palette effect. For more detailed descriptions of each options, please refer to the `selscreenpalfx` section.
 
 ```ini
 ; UPCOMINGSTEP, CURRENTSTEP, COMPLETEDSTEP OPTIONS
@@ -286,68 +355,33 @@ upcomingstep.horizontal.glyphs.palfx.mul = 0, 0, 0
 upcomingstep.horizontal.glyphs.palfx.add = 0, 0, 0
 ```
 
-### *(steptype)*.vertical.text Options
-> *(steptype)*.vertical.text.offset = *pos_x*, *pos_y* (int, int) <br>
-> *(steptype)*.vertical.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
-> *(steptype)*.vertical.text.font.height = *font_height* (int)<br>
-> *(steptype)*.vertical.text.scale = *scale_x, scale_y* (int, int) <br>
->> *(steptype)* is either *upcomingstep*, *currentstep*, or *completedstep* <br>
-
-Trial step text options support specifying an offset, a font, a text string to replace the trial name (should it not be provided in the trials definition file), a scale for the font, and a font height. 
-They are only displayed for vertical trial layouts.
-
-### *(steptype)*.*layout*.bg Options
-> *(steptype)*.*layout*.bg.offset = *offset_x, offset_y* (int, int) <br>
-> *(steptype)*.*layout*.bg.anim = *anim_no* (int)<br>
-> *(steptype)*.*layout*.bg.spr = *spr_no* (int) <br>
-> *(steptype)*.*layout*.bg.scale = *scale_x, scale_y* (int, int) <br>
-> *(steptype)*.*layout*.bg.facing = *facing* (int) <br>
-> *(steptype)*.*layout*.bg.displaytime = *time* (int)<br>
->> *(steptype)* is either *upcomingstep*, *currentstep*, or *completedstep* <br>
->> *layout* is either *vertical* or *horizontal* <br>
-
-Trial step background options support all of the usual background options - offsets from `trialstep.layout.pos`, animation, sprite, scaling, facing, and displaytime. 
-In `vertical` trial layouts, text and glyphs are displayed on top of this background element. 
-For `horizontal` trial layouts, the `bg` element is scaled to match the width of the glyphs for that one step - therefore, you should select a background element that looks good when stretched. 
-For `horizontal` trial layouts, the `bg` element can be bookended by `bg.tail` and `bg.head` elements, as described below.
-
-### *(steptype)*.horizontal.bg.tail and *(steptype)*.horizontal.bg.head Options
-> *(steptype)*.horizontal.bg.tail.offset = *offset_x, offset_y* (int, int) <br>
-> *(steptype)*.horizontal.bg.tail.anim = *anim_no* (int)<br>
-> *(steptype)*.horizontal.bg.tail.spr = *spr_no* (int) <br>
-> *(steptype)*.horizontal.bg.tail.scale = *scale_x, scale_y* (int, int) <br>
-> *(steptype)*.horizontal.bg.tail.facing = *facing* (int) <br>
-> *(steptype)*.horizontal.bg.tail.displaytime = *time* (int)<br>
-> <br>
-> *(steptype)*.horizontal.bg.head.offset = *offset_x, offset_y* (int, int) <br>
-> *(steptype)*.horizontal.bg.head.anim = *anim_no* (int)<br>
-> *(steptype)*.horizontal.bg.head.spr = *spr_no* (int) <br>
-> *(steptype)*.horizontal.bg.head.scale = *scale_x, scale_y* (int, int) <br>
-> *(steptype)*.horizontal.bg.head.facing = *facing* (int) <br>
-> *(steptype)*.horizontal.bg.head.displaytime = *time* (int)<br>
->> *(steptype)* is either *upcomingstep*, *currentstep*, or *completedstep* <br>
-
-Horizontal trial layouts support `tail` and `head` background elements to augment the `bg` elements displayed under the glyphs. 
-The `tail` and `head` background elements do not need to be the same size, nor do they need to be be present for `horizontal` trial layouts to display properly, but they enable shapes like arrows that maintain the desired shape.
-
-### *(steptype)*.*layout*.bg.palfx and *.glyphs.palfx Options
-> *(steptype)*.*layout*.bg.palfx.color = *color* (int) <br>
-> *(steptype)*.*layout*.bg.palfx.invertall = *inv* (int)<br>
-> *(steptype)*.*layout*.bg.palfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
-> *(steptype)*.*layout*.bg.palfx.mul = *add_r, add_g, add_b* (int, int, int)<br>
-> *(steptype)*.*layout*.bg.palfx.add = *mul_r, mul_g, mul_b* (int, int, int)<br>
-> <br>
-> *(steptype)*.*layout*.glyphs.palfx.color = *color* (int) <br>
-> *(steptype)*.*layout*.glyphs.palfx.invertall = *inv* (int)<br>
-> *(steptype)*.*layout*.glyphs.palfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
-> *(steptype)*.*layout*.glyphs.palfx.mul = *add_r, add_g, add_b* (int, int, int)<br>
-> *(steptype)*.*layout*.glyphs.palfx.add = *mul_r, mul_g, mul_b* (int, int, int)<br>
->> *(steptype)* is either *upcomingstep*, *currentstep*, or *completedstep* <br>
->> *layout* is either *vertical* or *horizontal* <br>
-
-
-
 ## Glyphs
+
+> [!NOTE]
+> In all following glyphs options, *layout* is either *vertical* or *horizontal*.
+> *steptype* is either *upcomingstep*, *currentstep*, or *completedstep*.
+
+> [!CAUTION]
+> Usage of glyphs in `horizontal` layouts is currently mandatory. Using trials definition files that do not have glyphs specified for each trial step will crash Ikemen if trials mode is initialized in `horizontal` mode.
+
+### glyphs.*layout*.offset
+> glyphs.*layout*.offset = *offset_x, offset_y* (int, int) <br>
+
+### glyphs.*layout*.scale
+> glyphs.*layout*.scale = *scale_x, scale_y* (int, int) <br>
+
+### glyphs.*layout*.spacing
+> glyphs.*layout*.spacing = *space_x, space_y* (int, int) <br>
+
+### glyphs.vertical.align
+> glyphs.vertical.align = *align_val* (int) <br>
+>> Valid *align_val* values are `-1`, `0` and `1` for right, center, and left alignment, respectively.
+> Defaults to `1` if left unspecified.
+> Only specifiable for vertical layouts as glyphs are always centered on the background element in horizontal layouts.
+
+### glyphs.vertical.scalewithtext
+> glyphs.vertical.scalewithtext = *bool* (bool) <br>
+>> The `scalewithtext` option is only available for vertical layouts and lets the trial mode scale the glyphs according to the selected font height. Valid values are `true` or `false` - defaults to `false` when unspecified.
 
 ```ini
 ; GLYPHS VERTICAL
@@ -361,16 +395,6 @@ glyphs.horizontal.offset = 0,-3
 glyphs.horizontal.scale = 0.4, 0.4
 glyphs.horizontal.spacing = 0,0
 ```
-
-### glyphs.*layout*.offset
-
-### glyphs.*layout*.scale
-
-### glyphs.*layout*.spacing
-
-### glyphs.vertical.align
-
-### glyphs.vertical.scalewithtext
 
 ## Trial Background
 
