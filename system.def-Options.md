@@ -76,26 +76,26 @@ selscreenpalfx.add = 0, 0, 0
 > `fadein.time` and `fadeout.time` must be equal to or greater than 2.
 > This issue may be resolved at a later date.
 
-> fadein.time = *duration* (int)<br>
->> *duration* is the length of time (measured in ticks) to fade the screen in, at the start of the scene. 
+fadein.time = *duration* (int)<br>
+> *duration* is the length of time (measured in ticks) to fade the screen in, at the start of the scene. 
 > Note that fadein.time does not affect the ending time of the scene.
 > Defaults to `40` when unspecified.
->
-> fadein.col = *r, g, b* (int, int, int)<br>
->> *r, g, b* represents the R,G and B values of the starting fade color. 
+
+fadein.col = *r, g, b* (int, int, int)<br>
+> *r, g, b* represents the R,G and B values of the starting fade color. 
 > Valid values for duration are from 0 (no fade) to the value of end.time. 
 > Valid values for the *r, g, b* triplet are 0,0,0 (fade from black) and 255,255,255 (fade from white) only. 
 > Other fade colors are currently not supported. 
 > Defaults to `0,0,0` (fade from black) when unspecified.
->
-> fadein.anim = *animno* (int)<br>
+
+fadein.anim = *animno* (int)<br>
 >> *animno* optionally specifies an animation for the fade, instead of a color fade as specified by *fadein.col*.
->
-> fadeout.time = *duration* (int)<br>
-> fadeout.col = *r, g, b* (int, int, int)<br>
-> fadeout.anim = *animno* (int)<br>
->
->> Similar to the fadein parameters, except this fades the scene out.
+
+fadeout.time = *duration* (int)<br>
+fadeout.col = *r, g, b* (int, int, int)<br>
+fadeout.anim = *animno* (int)<br>
+
+> Similar to the fadein parameters, except this fades the scene out.
 
 ```ini
 fadein.time = 40
