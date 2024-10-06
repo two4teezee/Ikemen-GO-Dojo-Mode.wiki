@@ -14,26 +14,27 @@ This wiki page provides greater detail on each parameters in that example.
 
 ## General Trials Mode Options
 
-Example:
-```ini
-trialslayout = vertical
-trialsresetonsuccess = true
-
-```
-
 ### trialslayout 
 > trialslayout = *layout* (string)<br>
 >> Specifies trials layout, valid values for *layout* are 'vertical' or 'horizontal` (default: vertical).
 > This field affects scrolling logic (vertical or line returns conforming to a window parameter defined later) and the manner in which the trials are displayed. 
 >More information on the attributes of vertical and horizontal trial layouts can be found below in the section covering trialstep options.
 
-
+Example:
+```ini
+trialslayout = vertical
+```
 
 ### trialsresetonsuccess
 > trialsresetonsuccess = *resetbool* (bool)<br>
 >> Specifies whether a fade animation and a reset to center stage is triggered when a trial is completed successfully. 
 > Valid options are 'true' or 'false' (default: false).
 > When set to `true`, triggers the `fadeout` animation, resets character positions after each trial success (except the final one), then triggers the `fadein` animation. Can be changed in the pause menu.
+
+Example:
+```ini
+trialsresetonsuccess = true
+```
 
 ### selscreenpalfx
 
