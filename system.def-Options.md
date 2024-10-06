@@ -38,7 +38,10 @@ trialsresetonsuccess = true
 
 > [!NOTE]
 > `selscreenpalfx` affects the Trials Select Screen. 
-> Specifying values here will apply the specified palFX characteristics to character portraits for characters **without** a trials definition file. 
+> Specifying values here will apply the specified palFX characteristics to character portraits for characters **without** a trials definition file.
+
+> [!TIP]
+> All `selscreenpalfx` settings are optional.
 
 #### selscreenpalfx.color
 > selscreenpalfx.color = *color* (int) <br>
@@ -61,7 +64,6 @@ trialsresetonsuccess = true
 >> Each add component is added to the appropriate component of the palette, and the result is multiplied by the appropriate mul component divided by 256 (default: 256,256,256, range 0 to 256).
 
 ```ini
-; SELSCREENPALFX - defaults shown
 selscreenpalfx.color = 256
 selscreenpalfx.invertall = 0
 selscreenpalfx.sinadd = 0, 0, 0, 0
@@ -74,6 +76,10 @@ selscreenpalfx.add = 0, 0, 0
 > [!NOTE]
 > The `fadein` and `fadeout` parameters set the fade when the characters are being repositioned to center stage; therefore, `fadein` and `fadeout` parameters are only used when `trialsresetonsuccess` is set to `true`. 
 > These parameters are consistent with all `fadein` and `fadeout` implementations.
+
+> [!CAUTION]
+> `fadein.time` and `fadeout.time` must be equal to or greater than 2.
+> This issue may be resolved at a later date.
 
 #### fadein.time
 > fadein.time = *duration* (int)<br>
@@ -106,7 +112,6 @@ selscreenpalfx.add = 0, 0, 0
 >> Similar to the fadein parameters, except this fades the scene out.
 
 ```ini
-; FADEIN and FADEOUT - defaults shown
 fadein.time = 40
 fadein.col = {0, 0, 0}
 fadein.anim = -1
@@ -121,6 +126,9 @@ fadeout.anim = -1
 > In all following trialtitle options, *layout* is either *vertical* or *horizontal*.
 > Trial title options can be separately specified for vertical and horizontal layouts. 
 > Options between vertical and horizontal layouts are identical.
+
+> [!TIP]
+> All trial title options are optional.
 
 ### trialtitle.*layout*.pos
 > trialtitle.*layout*.pos = *pos_x, pos_y* (int, int) <br>
@@ -206,6 +214,9 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 
 > [!NOTE]
 > In all following trialsteps options, *layout* is either *vertical* or *horizontal*
+
+> [!TIP]
+> The use of `trialsteps.layout.bg.*` is optional.
 
 ### trialsteps.*layout*.pos
 > trialsteps.*layout*.pos = *pos_x, pos_y* (int, int) <br>
@@ -444,7 +455,15 @@ glyphs.horizontal.spacing = 0,0
 
 ## Trial Counter and Timer
 
-Trial mode provides a variety of counters and timers that can be displayed to augment the player's experience. The trial counter can be used to display which trial the player is on, and two timers are made available: a total trial timer, and a timer for the current trial. The current trial timer resets every time a new trial is attempted. The total trial timer is blanked if the currently attempted trial is changed by the player.
+> [!NOTE]
+> Trial mode provides a variety of counters and timers that can be displayed to augment the player's experience. 
+> The `trialcounter` can be used to display which trial the player is on, and two timers are made available: `currenttrialtimer` and `totaltrialtimer`. 
+> The purpose of `currenttrialtimer` is to track the time spent on a single trial and it therefore resets every time a new trial is attempted.
+> The purpose of `totaltrialtimer` is to track the time elapsed in the trial mode so far. 
+> Therefore, it is blanked for the remainder of the trial mode session if the currently attempted trial is changed by the player.
+
+> [!TIP]
+> The use of `trialcounter`, `currenttrialtimer` and `totaltrialtimer` is optional.
 
 ```ini
 ; TRIALS COUNTER AND TIMERS ------------------------------------------------
