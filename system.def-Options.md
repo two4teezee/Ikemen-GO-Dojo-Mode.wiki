@@ -121,8 +121,7 @@ Options between vertical and horizontal layouts are identical.
 > In all following trialtitle options, *layout* is either *vertical* or *horizontal*
 
 > trialtitle.*layout*.pos = *pos_x, pos_y* (int, int) <br>
-> ***
-> Places origin for trial title elements. *pos_x* and *pos_y* are referefenced from the top left corner of the window.
+>> Places origin for trial title elements. *pos_x* and *pos_y* are referefenced from the top left corner of the window.
 
 > trialtitle.*layout*.text.offset = *offset_x, offset_y* (int, int) <br>
 > trialtitle.*layout*.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
