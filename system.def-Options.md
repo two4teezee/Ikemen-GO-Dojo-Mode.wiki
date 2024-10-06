@@ -15,7 +15,7 @@ This wiki page provides greater detail on each parameters in that example.
 ## General Trials Mode Options
 
 ### trialslayout 
-> trialslayout = *layout* (string) <br>
+> **trialslayout = *layout* (string)**<br>
 >> Specifies trials layout, valid values for *layout* are 'vertical' or 'horizontal` (default: vertical).
 > This field affects scrolling logic (vertical or line returns conforming to a window parameter defined later) and the manner in which the trials are displayed. 
 >More information on the attributes of vertical and horizontal trial layouts can be found below in the section covering trialstep options.
@@ -26,7 +26,7 @@ trialslayout = vertical
 ```
 
 ### trialsresetonsuccess
-> trialsresetonsuccess = *resetbool* (string) <br>
+> **trialsresetonsuccess = *resetbool* (bool)**<br>
 >> Specifies whether a fade animation and a reset to center stage is triggered when a trial is completed successfully. 
 > Valid options are 'true' or 'false' (default: false).
 > When set to `true`, triggers the `fadeout` animation, resets character positions after each trial success (except the final one), then triggers the `fadein` animation. Can be changed in the pause menu.
@@ -45,19 +45,19 @@ trialsresetonsuccess = true
 > [!TIP]
 > All `selscreenpalfx` settings are optional.
 
-> #### selscreenpalfx.color = *color* (int) <br>
+> **selscreenpalfx.color = *color* (int)** <br>
 >> *color* affects the color level of the palette (applied before invertall, add and mul) - if value is 0, the palette will be greyscale; if value is 256, there is no change in palette; values in between will have an intermediate effect (default: 256, range 0 to 256).
 >
-> #### selscreenpalfx.invertall = *inv* (int)<br>
+> **selscreenpalfx.invertall = *inv* (int)**<br>
 >> If *inv* is non-zero, then the colors in the palette will be inverted (applied before effects of add and mul), creating a "film negative" effect (default: 0, range 0 to 256).
 >
-> #### selscreenpalfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
+> **selscreenpalfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)**<br>
 >> *ampl_r, ampl_g, ampl_b,* and *period* create an additional sine-wave palette addition effect (period specifies the period of the sine wave in game ticks, and the amplitude parameters control the amplitude of the sine wave for the respective components) (default: 0,0,0, range 0 to 256).
 >
-> #### selscreenpalfx.mul = *mul_r, mul_g, mul_b* (int, int, int)<br>
+> **selscreenpalfx.mul = *mul_r, mul_g, mul_b* (int, int, int)**<br>
 >> Each add component is added to the appropriate component of the palette, and the result is multiplied by the appropriate mul component divided by 256 (default: 256,256,256, range 0 to 256).
 >
-> #### selscreenpalfx.add = *add_r, add_g, add_b* (int, int, int)<br>
+> **selscreenpalfx.add = *add_r, add_g, add_b* (int, int, int)**<br>
 >> See *mul* explanation below.
 
 Example:
@@ -79,24 +79,24 @@ selscreenpalfx.add = 0, 0, 0
 > `fadein.time` and `fadeout.time` must be equal to or greater than 2.
 > This issue may be resolved at a later date.
 
-> fadein.time = *duration* (int)<br>
+> **fadein.time = *duration* (int)**<br>
 >> *duration* is the length of time (measured in ticks) to fade the screen in, at the start of the scene. 
 > Note that fadein.time does not affect the ending time of the scene.
 > Defaults to `40` when unspecified.
 >
-> fadein.col = *r, g, b* (int, int, int)<br>
+> **fadein.col = *r, g, b* (int, int, int)**<br>
 >> *r, g, b* represents the R,G and B values of the starting fade color. 
 > Valid values for duration are from 0 (no fade) to the value of end.time. 
 > Valid values for the *r, g, b* triplet are 0,0,0 (fade from black) and 255,255,255 (fade from white) only. 
 > Other fade colors are currently not supported. 
 > Defaults to `0,0,0` (fade from black) when unspecified.
 >
-> fadein.anim = *animno* (int)<br>
+> **fadein.anim = *animno* (int)**<br>
 >> *animno* optionally specifies an animation for the fade, instead of a color fade as specified by *fadein.col*.
 >
-> fadeout.time = *duration* (int)<br>
-> fadeout.col = *r, g, b* (int, int, int)<br>
-> fadeout.anim = *animno* (int)<br>
+> **fadeout.time = *duration* (int)**<br>
+> **fadeout.col = *r, g, b* (int, int, int)**<br>
+> **fadeout.anim = *animno* (int)**<br>
 >
 >> Similar to the fadein parameters, except this fades the scene out.
 
@@ -120,37 +120,33 @@ fadeout.anim = -1
 > [!TIP]
 > All trial title options are optional.
 
-### trialtitle.*layout*.pos
-> trialtitle.*layout*.pos = *pos_x, pos_y* (int, int) <br>
+> **trialtitle.*layout*.pos = *pos_x, pos_y* (int, int)**<br>
 >> Places origin for trial title elements. *pos_x* and *pos_y* are referefenced from the top left corner of the window.
 > Defaults to `0,0` when unspecified.
-
-### trialtitle.*layout*.text Options
-> trialtitle.*layout*.text.offset = *offset_x, offset_y* (int, int) <br>
-> trialtitle.*layout*.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
-> trialtitle.*layout*.text.text = *string* (string)<br>
-> trialtitle.*layout*.text.scale = *scale_x, scale_y* (int, int) <br>
-> trialtitle.*layout*.text.font.height = *font_height* (int)<br>
+>
+> **trialtitle.*layout*.text.offset = *offset_x, offset_y* (int, int)**<br>
+> **trialtitle.*layout*.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)**<br>
+> **trialtitle.*layout*.text.text = *string* (string)**<br>
+> **trialtitle.*layout*.text.scale = *scale_x, scale_y* (int, int)**<br>
+> **trialtitle.*layout*.text.font.height = *font_height* (int)**<br>
 >> Trial title text options support specifying an offset from `trialtitle.layout.pos`, a font, a text string to replace the trial name (should it not be provided in the trials definition file), a scale for the font, and a font height. 
 > Notably, the `*.text.text` option allows the user to specify a default trial title string in case the trials definition file does not include a trial name where `%s` returns the trial number.
-
-### trialtitle.*layout*.bg Options
-> trialtitle.*layout*.bg.offset = *offset_x, offset_y* (int, int) <br>
-> trialtitle.*layout*.bg.anim = *anim_no* (int)<br>
-> trialtitle.*layout*.bg.spr = *spr_no* (int) <br>
-> trialtitle.*layout*.bg.scale = *scale_x, scale_y* (int, int) <br>
-> trialtitle.*layout*.bg.facing = *facing* (int) <br>
-> trialtitle.*layout*.bg.displaytime = *time* (int)<br>
+>
+> **trialtitle.*layout*.bg.offset = *offset_x, offset_y* (int, int)**<br>
+> **trialtitle.*layout*.bg.anim = *anim_no* (int)**<br>
+> **trialtitle.*layout*.bg.spr = *spr_no* (int)**<br>
+> **trialtitle.*layout*.bg.scale = *scale_x, scale_y* (int, int)**<br>
+> **trialtitle.*layout*.bg.facing = *facing* (int)**<br>
+> **trialtitle.*layout*.bg.displaytime = *time* (int)**<br>
 >> Trial title background options support all of the usual background options - offset (from `trialtitle.layout.pos`), animation or sprite, scaling, facing, and displaytime.
 > The trial title background element is displayed behind the text.
-
-### trialtitle.*layout*.front Options
-> trialtitle.*layout*.front.offset = *offset_x, offset_y* (int, int) <br>
-> trialtitle.*layout*.front.anim = *anim_no* (int)<br>
-> trialtitle.*layout*.front.spr = *spr_no* (int) <br>
-> trialtitle.*layout*.front.scale = *scale_x, scale_y* (int, int) <br>
-> trialtitle.*layout*.front.facing = *facing* (int) <br>
-> trialtitle.*layout*.front.displaytime = *time* (int)<br>
+>
+> **trialtitle.*layout*.front.offset = *offset_x, offset_y* (int, int)**<br>
+> **trialtitle.*layout*.front.anim = *anim_no* (int)**<br>
+> **trialtitle.*layout*.front.spr = *spr_no* (int)**<br>
+> **trialtitle.*layout*.front.scale = *scale_x, scale_y* (int, int)**<br>
+> **trialtitle.*layout*.front.facing = *facing* (int)**<br>
+> **trialtitle.*layout*.front.displaytime = *time* (int)**<br>
 >> Trial title front background options support all of the usual background options - offset (from `trialtitle.layout.pos`), animation, sprite, scaling, and displaytime.
 > The `front` element is displayed in front of the `bg` element.
 
