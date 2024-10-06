@@ -16,7 +16,6 @@ This wiki page provides greater detail on each parameters in that example.
 
 ### trialsresetonsuccess 
 > trialsresetonsuccess = *resetbool* (string) <br>
->
 > Specifies whether a fade animation and a reset to center stage is triggered when a trial is completed successfully. 
 > Valid options are 'true' or 'false' (default: false).
 
@@ -28,7 +27,6 @@ trialsresetonsuccess = true
 
 ### trialslayout
 > trialslayout = *layout* (string) <br>
->
 > Specifies trials layout, valid values for *layout* are 'vertical' or 'horizontal` (default: vertical).
 
 This field affects scrolling logic (vertical or line returns conforming to a window parameter defined later) and the manner in which the trials are displayed. 
@@ -43,23 +41,18 @@ selscreenpalfx affects the Trials Select Screen.
 Specifying values here will apply the specified palFX characteristics to character portraits for characters WITHOUT a trials definition file. 
 
 > selscreenpalfx.color = *color* (int) <br>
->
 > This affects the color level of the palette (applied before invertall, add and mul) - if value is 0, the palette will be greyscale; if value is 256, there is no change in palette; values in between will have an intermediate effect (default: 256, range 0 to 256).
 
 > selscreenpalfx.invertall = *inv* (int)<br>
->
 > If non-zero, then the colors in the palette will be inverted (applied before effects of add and mul), creating a "film negative" effect (default: 0, range 0 to 256).
 
 > selscreenpalfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
->
 > Creates an additional sine-wave palette addition effect (period specifies the period of the sine wave in game ticks, and the amplitude parameters control the amplitude of the sine wave for the respective components) (default: 0,0,0, range 0 to 256).
 
 > selscreenpalfx.add = *add_r, add_g, add_b* (int, int, int)<br>
->
 > See *mul* explanation below.
 
 > selscreenpalfx.mul = *mul_r, mul_g, mul_b* (int, int, int)<br>
->
 > Each add component is added to the appropriate component of the palette, and the result is multiplied by the appropriate mul component divided by 256 (default: 256,256,256, range 0 to 256).
 
 ```ini
@@ -76,30 +69,24 @@ The `fadein` and `fadeout` parameters set the fade when the characters are being
 These parameters are consistent with all `fadein` and `fadeout` implementations.
 
 > fadein.time = *duration* (int)<br>
->
 > *duration* is the length of time (measured in ticks) to fade the screen in, at the start of the scene. Note that fadein.time does not affect the ending time of the scene.
 
 > fadein.col = *r, g, b* (int, int, int)<br>
->
 > This parameter is paired with fadein.time. *r, g, b* represents the R,G and B values of the starting fade color. 
 > Valid values for duration are from 0 (no fade) to the value of end.time. 
 > Valid values for the *r, g, b* triplet are 0,0,0 (fade from black) and 255,255,255 (fade from white) only. 
 > Other fade colors are currently not supported. If omitted, duration defaults to 40 and *r,g,b* to 0,0,0 (fade from black).
 
 > fadein.anim = *animno* (int)<br>
->
 > Optionally specify an animation for the fade, instead of a color fade as specified by *fadein.col*.
 
 > fadeout.time = *duration* (int)<br>
-> 
 > Similar to the fadein parameters, except this fades the scene out.
 
 > fadeout.col = *r, g, b* (int, int, int) <br>
->
 > Similar to the fadein parameters, except this fades the scene out.
 
 > fadeout.anim = *animno* (int)<br>
->
 > Similar to the fadein parameters, except this fades the scene out.
 
 ```ini
@@ -120,9 +107,11 @@ Options between vertical and horizontal layouts are identical.
 > [!NOTE]
 > In all following trialtitle options, *layout* is either *vertical* or *horizontal*
 
+### trialtitle.*layout*.pos
 > trialtitle.*layout*.pos = *pos_x, pos_y* (int, int) <br>
->> Places origin for trial title elements. *pos_x* and *pos_y* are referefenced from the top left corner of the window.
+> Places origin for trial title elements. *pos_x* and *pos_y* are referefenced from the top left corner of the window.
 
+### trialtitle.*layout*.text Options
 > trialtitle.*layout*.text.offset = *offset_x, offset_y* (int, int) <br>
 > trialtitle.*layout*.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
 > trialtitle.*layout*.text.text = *string* (string)<br>
@@ -139,9 +128,8 @@ Options between vertical and horizontal layouts are identical.
 > trialtitle.*layout*.bg.scale = *scale_x, scale_y* (int, int) <br>
 > trialtitle.*layout*.bg.facing = *facing* (int) <br>
 > trialtitle.*layout*.bg.displaytime = *time* (int)<br>
->> *layout* is either *vertical* or *horizontal* <br>
-
-Trial title background options support all of the usual background options - offsets, animation, sprite, scaling, facing, and displaytime.
+> 
+> Trial title background options support all of the usual background options - offsets, animation, sprite, scaling, facing, and displaytime.
 
 ### trialtitle.*layout*.front Options
 > trialtitle.*layout*.front.offset = *offset_x, offset_y* (int, int) <br>
@@ -150,10 +138,50 @@ Trial title background options support all of the usual background options - off
 > trialtitle.*layout*.front.scale = *scale_x, scale_y* (int, int) <br>
 > trialtitle.*layout*.front.facing = *facing* (int) <br>
 > trialtitle.*layout*.front.displaytime = *time* (int)<br>
->> *layout* is either *vertical* or *horizontal* <br>
+> 
+> Trial title front background options support all of the usual background options - offsets, animation, sprite, scaling, and displaytime.
+> Front elements are displayed in front of the background elements.
 
-Trial title front background options support all of the usual background options - offsets, animation, sprite, scaling, and displaytime. 
-Front elements are displayed in front of the background elements.
+```ini
+; TRIALTITLE VERTICAL
+trialtitle.vertical.pos = 140,140
+trialtitle.vertical.text.offset = 0,-17
+trialtitle.vertical.text.font = 2,0,1, 255, 200, 100
+; trialtitle.vertical.text.text = "Trial: %s"
+; trialtitle.vertical.text.scale = 
+; trialtitle.vertical.text.font.height =
+; trialtitle.vertical.bg.offset = 
+; trialtitle.vertical.bg.spr = 
+; trialtitle.vertical.bg.anim = 
+; trialtitle.vertical.bg.scale = 
+; trialtitle.vertical.bg.facing = 
+; trialtitle.vertical.bg.displaytime = 
+; trialtitle.vertical.front.offset = 
+; trialtitle.vertical.front.spr = 
+; trialtitle.vertical.front.anim = 
+; trialtitle.vertical.front.scale = 
+; trialtitle.vertical.front.facing = 
+; trialtitle.vertical.front.displaytime = 
+; TRIALTITLE HORIZONTAL
+trialtitle.horizontal.pos = 140,140
+trialtitle.horizontal.text.offset = 0,-17
+trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
+; trialtitle.horizontal.text.text = "Trial: %s"
+; trialtitle.horizontal.text.scale = 
+; trialtitle.horizontal.text.font.height =
+; trialtitle.horizontal.bg.offset =
+; trialtitle.horizontal.bg.spr = 
+; trialtitle.horizontal.bg.anim =
+; trialtitle.horizontal.bg.scale = 
+; trialtitle.horizontal.bg.facing = 
+; trialtitle.horizontal.bg.displaytime = 
+; trialtitle.horizontal.front.offset = 
+; trialtitle.horizontal.front.spr = 
+; trialtitle.horizontal.front.anim = 
+; trialtitle.horizontal.front.scale = 
+; trialtitle.horizontal.front.facing = 
+; trialtitle.horizontal.front.displaytime = 
+```
 
 ## trialsteps Options
 These options are set universally for all trialsteps. 
