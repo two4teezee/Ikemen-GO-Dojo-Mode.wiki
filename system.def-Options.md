@@ -20,6 +20,7 @@ This wiki page provides greater detail on each parameters in that example.
 > This field affects scrolling logic (vertical or line returns conforming to a window parameter defined later) and the manner in which the trials are displayed. 
 >More information on the attributes of vertical and horizontal trial layouts can be found below in the section covering trialstep options.
 
+Example:
 ```ini
 trialslayout = vertical
 ```
@@ -30,6 +31,7 @@ trialslayout = vertical
 > Valid options are 'true' or 'false' (default: false).
 > When set to `true`, triggers the `fadeout` animation, resets character positions after each trial success (except the final one), then triggers the `fadein` animation. Can be changed in the pause menu.
 
+Example:
 ```ini
 trialsresetonsuccess = true
 ```
@@ -58,6 +60,7 @@ trialsresetonsuccess = true
 > #### selscreenpalfx.add = *add_r, add_g, add_b* (int, int, int)<br>
 >> See *mul* explanation below.
 
+Example:
 ```ini
 selscreenpalfx.color = 256
 selscreenpalfx.invertall = 0
@@ -76,27 +79,28 @@ selscreenpalfx.add = 0, 0, 0
 > `fadein.time` and `fadeout.time` must be equal to or greater than 2.
 > This issue may be resolved at a later date.
 
-fadein.time = *duration* (int)<br>
-> *duration* is the length of time (measured in ticks) to fade the screen in, at the start of the scene. 
+> fadein.time = *duration* (int)<br>
+>> *duration* is the length of time (measured in ticks) to fade the screen in, at the start of the scene. 
 > Note that fadein.time does not affect the ending time of the scene.
 > Defaults to `40` when unspecified.
-
-fadein.col = *r, g, b* (int, int, int)<br>
-> *r, g, b* represents the R,G and B values of the starting fade color. 
+>
+> fadein.col = *r, g, b* (int, int, int)<br>
+>> *r, g, b* represents the R,G and B values of the starting fade color. 
 > Valid values for duration are from 0 (no fade) to the value of end.time. 
 > Valid values for the *r, g, b* triplet are 0,0,0 (fade from black) and 255,255,255 (fade from white) only. 
 > Other fade colors are currently not supported. 
 > Defaults to `0,0,0` (fade from black) when unspecified.
-
-fadein.anim = *animno* (int)<br>
+>
+> fadein.anim = *animno* (int)<br>
 >> *animno* optionally specifies an animation for the fade, instead of a color fade as specified by *fadein.col*.
+>
+> fadeout.time = *duration* (int)<br>
+> fadeout.col = *r, g, b* (int, int, int)<br>
+> fadeout.anim = *animno* (int)<br>
+>
+>> Similar to the fadein parameters, except this fades the scene out.
 
-fadeout.time = *duration* (int)<br>
-fadeout.col = *r, g, b* (int, int, int)<br>
-fadeout.anim = *animno* (int)<br>
-
-> Similar to the fadein parameters, except this fades the scene out.
-
+Example:
 ```ini
 fadein.time = 40
 fadein.col = {0, 0, 0}
@@ -150,6 +154,7 @@ fadeout.anim = -1
 >> Trial title front background options support all of the usual background options - offset (from `trialtitle.layout.pos`), animation, sprite, scaling, and displaytime.
 > The `front` element is displayed in front of the `bg` element.
 
+Example:
 ```ini
 ; TRIALTITLE VERTICAL
 trialtitle.vertical.pos = 140,140
@@ -243,6 +248,7 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 >> `trialsteps` background options support all of the usual background options - offsets from `trialstep.layout.pos`, animation, sprite, scaling, facing, and displaytime. 
 > This optional background element is displayed behind all other elements - `trialtitle` elements and all other trial steps elements (text and background).
 
+Example:
 ```ini
 ; TRIALSTEPS VERTICAL 
 trialsteps.vertical.pos = 140,150
@@ -331,6 +337,7 @@ INSERT GRAPHIC HERE
 > Note that for `horizontal` layouts, `bg.palfx` affects `bg`, `tail` and `head` elements.
 > For more detailed descriptions of each options, please refer to the `selscreenpalfx` section.
 
+Example:
 ```ini
 ; UPCOMINGSTEP, CURRENTSTEP, COMPLETEDSTEP OPTIONS
 ; upcomingstep shown, all same options available for currentstep and completedstep
@@ -424,6 +431,7 @@ upcomingstep.horizontal.glyphs.palfx.add = 0, 0, 0
 > Valid values are `true` or `false` - defaults to `false` when unspecified.
 > Defaults to `false` if left unspecified.
 
+Example:
 ```ini
 ; GLYPHS VERTICAL
 glyphs.vertical.offset = 244,3
@@ -517,6 +525,7 @@ glyphs.horizontal.spacing = 0,0
 >> Sets the string to be displayed by the current trial timer.
 > Accepts one modifier, `%s`, which is the current trial time.
 
+Example:
 ```ini
 ; TRIALS COUNTER AND TIMERS
 trialcounter.pos = 10,710
