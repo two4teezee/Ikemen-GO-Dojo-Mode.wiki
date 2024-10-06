@@ -43,25 +43,20 @@ trialsresetonsuccess = true
 > [!TIP]
 > All `selscreenpalfx` settings are optional.
 
-#### selscreenpalfx.color
-> selscreenpalfx.color = *color* (int) <br>
->> This affects the color level of the palette (applied before invertall, add and mul) - if value is 0, the palette will be greyscale; if value is 256, there is no change in palette; values in between will have an intermediate effect (default: 256, range 0 to 256).
-
-#### selscreenpalfx.invertall
-> selscreenpalfx.invertall = *inv* (int)<br>
->> If non-zero, then the colors in the palette will be inverted (applied before effects of add and mul), creating a "film negative" effect (default: 0, range 0 to 256).
-
-#### selscreenpalfx.sinadd
-> selscreenpalfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
->> Creates an additional sine-wave palette addition effect (period specifies the period of the sine wave in game ticks, and the amplitude parameters control the amplitude of the sine wave for the respective components) (default: 0,0,0, range 0 to 256).
-
-#### selscreenpalfx.add
-> selscreenpalfx.add = *add_r, add_g, add_b* (int, int, int)<br>
->> See *mul* explanation below.
-
-#### selscreenpalfx.mul
-> selscreenpalfx.mul = *mul_r, mul_g, mul_b* (int, int, int)<br>
+> #### selscreenpalfx.color = *color* (int) <br>
+>> *color* affects the color level of the palette (applied before invertall, add and mul) - if value is 0, the palette will be greyscale; if value is 256, there is no change in palette; values in between will have an intermediate effect (default: 256, range 0 to 256).
+>
+> #### selscreenpalfx.invertall = *inv* (int)<br>
+>> If *inv* is non-zero, then the colors in the palette will be inverted (applied before effects of add and mul), creating a "film negative" effect (default: 0, range 0 to 256).
+>
+> #### selscreenpalfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
+>> *ampl_r, ampl_g, ampl_b,* and *period* create an additional sine-wave palette addition effect (period specifies the period of the sine wave in game ticks, and the amplitude parameters control the amplitude of the sine wave for the respective components) (default: 0,0,0, range 0 to 256).
+>
+> #### selscreenpalfx.mul = *mul_r, mul_g, mul_b* (int, int, int)<br>
 >> Each add component is added to the appropriate component of the palette, and the result is multiplied by the appropriate mul component divided by 256 (default: 256,256,256, range 0 to 256).
+>
+> #### selscreenpalfx.add = *add_r, add_g, add_b* (int, int, int)<br>
+>> See *mul* explanation below.
 
 ```ini
 selscreenpalfx.color = 256
@@ -81,34 +76,25 @@ selscreenpalfx.add = 0, 0, 0
 > `fadein.time` and `fadeout.time` must be equal to or greater than 2.
 > This issue may be resolved at a later date.
 
-#### fadein.time
 > fadein.time = *duration* (int)<br>
 >> *duration* is the length of time (measured in ticks) to fade the screen in, at the start of the scene. 
 > Note that fadein.time does not affect the ending time of the scene.
 > Defaults to `40` when unspecified.
-
-#### fadein.col
+>
 > fadein.col = *r, g, b* (int, int, int)<br>
->> This parameter is paired with fadein.time. *r, g, b* represents the R,G and B values of the starting fade color. 
+>> *r, g, b* represents the R,G and B values of the starting fade color. 
 > Valid values for duration are from 0 (no fade) to the value of end.time. 
 > Valid values for the *r, g, b* triplet are 0,0,0 (fade from black) and 255,255,255 (fade from white) only. 
 > Other fade colors are currently not supported. 
 > Defaults to `0,0,0` (fade from black) when unspecified.
-
-#### fadein.anim
+>
 > fadein.anim = *animno* (int)<br>
->> Optionally specify an animation for the fade, instead of a color fade as specified by *fadein.col*.
-
-#### fadeout.time
+>> *animno* optionally specifies an animation for the fade, instead of a color fade as specified by *fadein.col*.
+>
 > fadeout.time = *duration* (int)<br>
->> Similar to the fadein parameters, except this fades the scene out.
-
-#### fadeout.col
-> fadeout.col = *r, g, b* (int, int, int) <br>
->> Similar to the fadein parameters, except this fades the scene out.
-
-#### fadeout.anim
+> fadeout.col = *r, g, b* (int, int, int)<br>
 > fadeout.anim = *animno* (int)<br>
+>
 >> Similar to the fadein parameters, except this fades the scene out.
 
 ```ini
@@ -211,8 +197,6 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 > [!NOTE]
 > These options are set universally for all trialsteps. 
 > They are set for both vertical and horizontal layouts, and affect placement, spacing, and scrolling of all trial steps as described in the next section.
-
-> [!NOTE]
 > In all following trialsteps options, *layout* is either *vertical* or *horizontal*
 
 > [!TIP]
@@ -220,7 +204,8 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 
 ### trialsteps.*layout*.pos
 > trialsteps.*layout*.pos = *pos_x, pos_y* (int, int) <br>
->> Specifies the origin from which all trial streps are drawn. *pos_x* and *pos_y* are referefenced from the top left corner of the window. 
+>> Specifies the origin from which all trial streps are drawn. 
+> *pos_x* and *pos_y* are referenced from the top left corner of the window. 
 > Defaults to `0,0` when unspecified.
 
 ### trialsteps.*layout*.spacing
@@ -465,12 +450,75 @@ glyphs.horizontal.spacing = 0,0
 > [!TIP]
 > The use of `trialcounter`, `currenttrialtimer` and `totaltrialtimer` is optional.
 
+### trialcounter
+> trialcounter.pos = *pos_x, pos_y* (int, int) <br>
+>> Specifies the origin from which `trialcounter` is drawn. 
+> *pos_x* and *pos_y* are referenced from the top left corner of the window. 
+> Defaults to `0,0` when unspecified.
+
+> trialcounter.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
+>> Specifies font number, bank, alignment, and *r, g, b* values if the font supports it.
+
+> trialcounter.scale = *scale_x, scale_y* (int, int) <br>
+>> Sets the scale for the `trialcounter` font.
+> Defaults to `1,1` when unspecified.
+
+> trialcounter.font.height = *font_height* (int)<br>
+>> Sets the font height, as desired.
+
+> trialcounter.text = *tc_string* (string)<br>
+>> Sets the string to be displayed by the trial counter.
+> Accepts two modifiers, `%s` (current trial number) and `%t` (total number of trials).
+
+> trialcounter.allclear.text = *tc_ac_string* (string)<br>
+>> Sets the string to be displayed by the trial counter when all trials have been cleared.
+
+> trialcounter.notrialsdata.text = *tc_nt_string* (string)<br>
+>> Sets the string to be displayed by the trial counter when no trials data has been found.
+> Only displayed when a character without a valid trials definition file has been loaded into trials mode.
+
+### totaltrialtimer
+> totaltrialtimer.pos = *pos_x, pos_y* (int, int) <br>
+>> Specifies the origin from which `totaltrialtimer` is drawn. 
+> *pos_x* and *pos_y* are referenced from the top left corner of the window. 
+> Defaults to `0,0` when unspecified.
+
+> totaltrialtimer.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
+>> Specifies font number, bank, alignment, and *r, g, b* values if the font supports it.
+
+> totaltrialtimer.scale = *scale_x, scale_y* (int, int) <br>
+>> Sets the scale for the `totaltrialtimer` font.
+> Defaults to `1,1` when unspecified.
+
+> totaltrialtimer.font.height = *font_height* (int)<br>
+>> Sets the font height, as desired.
+
+> totaltrialtimer.text = *ttt_string* (string)<br>
+>> Sets the string to be displayed by the total trial timer.
+> Accepts one modifier, `%s`, which is the total trial time.
+
+### currenttrialtimer
+> currenttrialtimer.pos = *pos_x, pos_y* (int, int) <br>
+>> Specifies the origin from which `currenttrialtimer` is drawn. 
+> *pos_x* and *pos_y* are referenced from the top left corner of the window. 
+> Defaults to `0,0` when unspecified.
+
+> currenttrialtimer.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
+>> Specifies font number, bank, alignment, and *r, g, b* values if the font supports it.
+
+> currenttrialtimer.scale = *scale_x, scale_y* (int, int) <br>
+>> Sets the scale for the `currenttrialtimer` font.
+> Defaults to `1,1` when unspecified.
+
+> currenttrialtimer.font.height = *font_height* (int)<br>
+>> Sets the font height, as desired.
+
+> currenttrialtimer.text = *ttt_string* (string)<br>
+>> Sets the string to be displayed by the current trial timer.
+> Accepts one modifier, `%s`, which is the current trial time.
+
 ```ini
-; TRIALS COUNTER AND TIMERS ------------------------------------------------
-; trialcounter shows the current trial number
-; totaltrialtimer shows the total time for the trial. It is erased if the pause menu is used to skip or rewind.
-; currenttrialtimer shows the time spent on the current trial attempt.
-; --------------------------------------------------------------------------
+; TRIALS COUNTER AND TIMERS
 trialcounter.pos = 10,710
 trialcounter.font = 1,0,1
 trialcounter.scale = 2,2
@@ -489,20 +537,3 @@ currenttrialtimer.scale = 2,2
 ; currenttrialtimer.font.height	=
 currenttrialtimer.text = "Current Trial: %s"
 ```
-
-### trialcounter.pos
-
-### trialcounter.font
-
-### trialcounter.scale
-
-### trialcounter.font.height
-
-### trialcounter.text
-
-### trialcounter.allclear.text
-
-### trialcounter.notrialsdata.text
-
-### totaltrialtimer.pos
-
