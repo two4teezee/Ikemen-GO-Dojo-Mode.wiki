@@ -203,13 +203,11 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 > [!TIP]
 > The use of `trialsteps.layout.bg.*` is optional.
 
-### trialsteps.*layout*.pos
 > trialsteps.*layout*.pos = *pos_x, pos_y* (int, int) <br>
 >> Specifies the origin from which all trial streps are drawn. 
 > *pos_x* and *pos_y* are referenced from the top left corner of the window. 
 > Defaults to `0,0` when unspecified.
-
-### trialsteps.*layout*.spacing
+>
 > trialsteps.*layout*.spacing = *space_x, space_y* (int, int) <br>
 >> Specifies the spacing between trial steps. 
 > For `vertical` layouts, *space_y* is the vertical spacing between trial steps (setting a non-zero *space_x* will result in a staircase, not recommended). 
@@ -217,8 +215,7 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 > The spacing dictates the absolute position of that trial step's displayed information (name, background elements, glyphs, etc.). 
 > Keep this in mind if you are troubleshooting display errors.
 > Defaults to `0,0` when unspecified.
-
-### trialsteps.*layout*.window
+>
 > trialsteps.*layout*.pos = *x1, y1, x2, y2* (int, int, int, int) <br>
 >> Specifies a window in which trial steps can be drawn, reference from top left corner of the window.
 > This display window will be used to create automated scrolling or line returns, depending on the trial layout of choice. 
@@ -226,15 +223,13 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 > If the number of steps times *pos_y* exceeds the extent of the window, the scrolling logic will be enabled. 
 > For horizontal layouts, the width of each step (tail and head elements, glyphs width, padding, etc.) is accumulated until the value would exceed the extent of the window, at which point a new row is created.
 > Defaults to `0,0,0,0` when unspecified.
-
-### trialsteps.horizontal.padding
+>
 > trialsteps.horizontal.padding = *pad* (int) <br>
 >> This value is used in horizontal layouts to create padding between the glyphs for the trial step and the edges of the background elements.
 > Used in `horizontal` layouts only. Sets the padding between glyphs and edges of the background element along the x (horizontal) axis. 
 > Can be set to a negative value without resulting in glitches depending on the type of tail and head background element used.
 > Defaults to `0` when unspecified.
-
-### trialsteps.*layout*.bg Options
+>
 > trialsteps.*layout*.bg.offset = *offset_x, offset_y* (int, int) <br>
 > trialsteps.*layout*.bg.spr = *spr_no* (int) <br>
 > trialsteps.*layout*.bg.anim = *anim_no* (int)<br>
@@ -279,15 +274,13 @@ trialsteps.horizontal.padding = 10
 > In all following trialsteps options, *layout* is either *vertical* or *horizontal*.
 > *steptype* is either *upcomingstep*, *currentstep*, or *completedstep*.
 
-### *steptype*.vertical.text Options
 > *steptype*.vertical.text.offset = *pos_x*, *pos_y* (int, int) <br>
 > *steptype*.vertical.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
 > *steptype*.vertical.text.font.height = *font_height* (int)<br>
 > *steptype*.vertical.text.scale = *scale_x, scale_y* (int, int)
 >> `upcomingstep`, `currentstep` and `completedstep` text options support specifying an offset, a font, a text string to replace the trial name (should it not be provided in the trials definition file), a scale for the font, and a font height. 
 > They are only displayed for vertical trial layouts.
-
-### *steptype*.*layout*.bg Options
+>
 > *steptype*.*layout*.bg.offset = *offset_x, offset_y* (int, int) <br>
 > *steptype*.*layout*.bg.spr = *spr_no* (int) <br>
 > *steptype*.*layout*.bg.anim = *anim_no* (int)<br>
@@ -298,8 +291,7 @@ trialsteps.horizontal.padding = 10
 > In `vertical` trial layouts, text and glyphs are displayed on top of this background element. 
 > For `horizontal` trial layouts, the `bg` element is scaled to match the width of the glyphs for that step, plus the paddin specified on either side of the glyphs per `trialsteps.horizontal.padding` - therefore, you should select a background element that looks good when stretched. 
 > For `horizontal` trial layouts, the `bg` element can be bookended by `bg.tail` and `bg.head` elements, as described below.
-
-### *steptype*.horizontal.bg.tail and *steptype*.horizontal.bg.head Options
+>
 > *steptype*.horizontal.bg.tail.offset = *offset_x, offset_y* (int, int) <br>
 > *steptype*.horizontal.bg.tail.spr = *spr_no* (int) <br>
 > *steptype*.horizontal.bg.tail.anim = *anim_no* (int)<br>
@@ -314,11 +306,7 @@ trialsteps.horizontal.padding = 10
 > *steptype*.horizontal.bg.head.displaytime = *time* (int)<br>
 >> `upcomingstep`, `currentstep` and `completedstep` horizontal trial layouts support `tail` and `head` background elements to augment the `bg` elements displayed under the glyphs. 
 > The `tail` and `head` background elements do not need to be the same size, nor do they need to be be present for `horizontal` trial layouts to display properly, but they enable shapes like arrows that maintain the desired shape.
-> A graphical depiction of the relationship between `bg`, `tail` and `head` is shown below.
-
-INSERT GRAPHIC HERE
-
-### *steptype*.*layout*.bg.palfx and *steptype*.*layout*.glyphs.palfx Options
+>
 > *steptype*.*layout*.bg.palfx.color = *color* (int) <br>
 > *steptype*.*layout*.bg.palfx.invertall = *inv* (int)<br>
 > *steptype*.*layout*.bg.palfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
@@ -399,29 +387,24 @@ upcomingstep.horizontal.glyphs.palfx.add = 0, 0, 0
 > [!CAUTION]
 > Usage of glyphs in `horizontal` layouts is currently mandatory. Using trials definition files that do not have glyphs specified for each trial step will crash Ikemen if trials mode is initialized in `horizontal` mode.
 
-### glyphs.*layout*.offset
 > glyphs.*layout*.offset = *offset_x, offset_y* (int, int) <br>
 >> The offset for the glyphs is in reference to the absolute position of the trial step, which is computed by adding the values of `trialsteps.layout.pos` and the step number times the appropriate `trialsteps.layout.spacing` value.
 > Defaults to `0,0` if left unspecified.
-
-### glyphs.*layout*.scale
+>
 > glyphs.*layout*.scale = *scale_x, scale_y* (int, int) <br>
 >> Specifies scaling for the glyphs.
 > Will be overridden for `vertical` layouts if `scalewithtext` is set to `true` (see below).
 > Defaults to `1,1` if left unspecified.
-
-### glyphs.*layout*.spacing
+>
 > glyphs.*layout*.spacing = *space_x, space_y* (int, int) <br>
 >> The *space_x* and *space_y* values indicate the spacing between each glyph on a single trial step.
 > Defaults to `0,0` if left unspecified.
-
-### glyphs.vertical.align
+>
 > glyphs.vertical.align = *align_val* (int) <br>
 >> Valid *align_val* values are `-1`, `0` and `1` for right, center, and left alignment, respectively.
 > Defaults to `1` if left unspecified.
 > Only specifiable for vertical layouts as glyphs are always centered on the background element in horizontal layouts.
-
-### glyphs.vertical.scalewithtext
+>
 > glyphs.vertical.scalewithtext = *bool* (bool) <br>
 >> The `scalewithtext` option is only available for vertical layouts and lets the trial mode scale the glyphs according to the selected font height. 
 > Valid values are `true` or `false` - defaults to `false` when unspecified.
@@ -454,69 +437,37 @@ glyphs.horizontal.spacing = 0,0
 > [!TIP]
 > The use of `trialcounter`, `currenttrialtimer` and `totaltrialtimer` is optional.
 
-### trialcounter
 > trialcounter.pos = *pos_x, pos_y* (int, int) <br>
->> Specifies the origin from which `trialcounter` is drawn. 
-> *pos_x* and *pos_y* are referenced from the top left corner of the window. 
-> Defaults to `0,0` when unspecified.
-
 > trialcounter.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
->> Specifies font number, bank, alignment, and *r, g, b* values if the font supports it.
-
 > trialcounter.scale = *scale_x, scale_y* (int, int) <br>
->> Sets the scale for the `trialcounter` font.
-> Defaults to `1,1` when unspecified.
-
 > trialcounter.font.height = *font_height* (int)<br>
->> Sets the font height, as desired.
-
+>> *pos_x* and *pos_y* are referenced from the top left corner of the window. 
+> Defaults to `0,0` when unspecified. 
+> All other options are standard.
+>
 > trialcounter.text = *tc_string* (string)<br>
 >> Sets the string to be displayed by the trial counter.
 > Accepts two modifiers, `%s` (current trial number) and `%t` (total number of trials).
-
+>
 > trialcounter.allclear.text = *tc_ac_string* (string)<br>
 >> Sets the string to be displayed by the trial counter when all trials have been cleared.
-
+>
 > trialcounter.notrialsdata.text = *tc_nt_string* (string)<br>
 >> Sets the string to be displayed by the trial counter when no trials data has been found.
 > Only displayed when a character without a valid trials definition file has been loaded into trials mode.
-
-### totaltrialtimer
+>
 > totaltrialtimer.pos = *pos_x, pos_y* (int, int) <br>
->> Specifies the origin from which `totaltrialtimer` is drawn. 
-> *pos_x* and *pos_y* are referenced from the top left corner of the window. 
-> Defaults to `0,0` when unspecified.
-
 > totaltrialtimer.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
->> Specifies font number, bank, alignment, and *r, g, b* values if the font supports it.
-
 > totaltrialtimer.scale = *scale_x, scale_y* (int, int) <br>
->> Sets the scale for the `totaltrialtimer` font.
-> Defaults to `1,1` when unspecified.
-
 > totaltrialtimer.font.height = *font_height* (int)<br>
->> Sets the font height, as desired.
-
 > totaltrialtimer.text = *ttt_string* (string)<br>
 >> Sets the string to be displayed by the total trial timer.
 > Accepts one modifier, `%s`, which is the total trial time.
-
-### currenttrialtimer
+>
 > currenttrialtimer.pos = *pos_x, pos_y* (int, int) <br>
->> Specifies the origin from which `currenttrialtimer` is drawn. 
-> *pos_x* and *pos_y* are referenced from the top left corner of the window. 
-> Defaults to `0,0` when unspecified.
-
 > currenttrialtimer.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
->> Specifies font number, bank, alignment, and *r, g, b* values if the font supports it.
-
 > currenttrialtimer.scale = *scale_x, scale_y* (int, int) <br>
->> Sets the scale for the `currenttrialtimer` font.
-> Defaults to `1,1` when unspecified.
-
 > currenttrialtimer.font.height = *font_height* (int)<br>
->> Sets the font height, as desired.
-
 > currenttrialtimer.text = *ttt_string* (string)<br>
 >> Sets the string to be displayed by the current trial timer.
 > Accepts one modifier, `%s`, which is the current trial time.
