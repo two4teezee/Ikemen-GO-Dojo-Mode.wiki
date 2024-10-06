@@ -187,6 +187,34 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 These options are set universally for all trialsteps. 
 They are set for both vertical and horizontal layouts, and affect placement, spacing, and scrolling of all trial steps as described in the next section.
 
+> [!NOTE]
+> In all following trialsteps options, *layout* is either *vertical* or *horizontal*
+
+### trialsteps.*layout*.pos
+> trialsteps.*layout*.pos = *pos_x, pos_y* (int, int) <br>
+>> Specifies the origin from which all trial streps are drawn. *pos_x* and *pos_y* are referefenced from the top left corner of the window.
+
+### trialsteps.*layout*.spacing
+> trialsteps.*layout*.spacing = *space_x, space_y* (int, int) <br>
+>> Specifies the spacing between trial steps. 
+> For `vertical` layouts, *space_y* is the vertical spacing between trial steps (setting a non-zero *space_x* will result in a staircase, not recommended). 
+> For `horizontal` layouts, *space_x* is the spacing between the steps horizontally, while *space_y* is the spacing between rows of steps.
+
+### trialsteps.*layout*.window
+> trialsteps.*layout*.pos = *x1, y1, x2, y2* (int, int, int, int) <br>
+> Specifies a window in which trial steps can be drawn, reference from top left corner of the window.
+> This display window will be used to create automated scrolling or line returns, depending on the trial layout of choice. 
+> For vertical layouts, based the size of each trial step is based on *pos_y*. 
+> If the number of steps times *pos_y* exceeds the extent of the window, the scrolling logic will be enabled. 
+> For horizontal layouts, the width of each step (tail and head elements, glyphs width, padding, etc.) is accumulated until the value would exceed the extent of the window, at which point a new row is created.
+
+### trialsteps.horizontal.padding
+> trialsteps.horizontal.padding = *pad* (int) <br>
+> This value is used in horizontal layouts to create padding between the glyphs for the trial step and the edges of the background elements.
+> Used in `horizontal` layouts only. Sets the padding between glyphs and edges of the background element along the x (horizontal) axis. 
+> Can be set to a negative value without resulting in glitches depending on the type of tail and head background element used.
+
+
 ```ini
 ; TRIALSTEPS VERTICAL 
 trialsteps.vertical.pos = 140,150
@@ -198,33 +226,6 @@ trialsteps.horizontal.spacing = 10,10
 trialsteps.horizontal.window = 100,175, 1180,550
 trialsteps.horizontal.padding = 10
 ```
-
-### trialsteps.*layout*.pos
-> trialsteps.*layout*.pos = *pos_x, pos_y* (int, int) <br>
-> Specifies the origin from which all trial streps are drawn. *pos_x* and *pos_y* are referefenced from the top left corner of the window.
-
-### trialsteps.*layout*.spacing
-> trialsteps.*layout*.spacing = *space_x, space_y* (int, int) <br>
-> Specifies the spacing between trial steps. 
-
-For `vertical` layouts, *space_y* is the vertical spacing between trial steps (setting a non-zero *space_x* will result in a staircase, not recommended). 
-For `horizontal` layouts, *space_x* is the spacing between the steps horizontally, while *space_y* is the spacing between rows of steps.
-
-### trialsteps.*layout*.window
-> trialsteps.*layout*.pos = *x1, y1, x2, y2* (int, int, int, int) <br>
-> Specifies a window in which trial steps can be drawn, reference from top left corner of the window.
-
-This display window will be used to create automated scrolling or line returns, depending on the trial layout of choice. 
-For vertical layouts, based the size of each trial step is based on *pos_y*. 
-If the number of steps times *pos_y* exceeds the extent of the window, the scrolling logic will be enabled. 
-For horizontal layouts, the width of each step (tail and head elements, glyphs width, padding, etc.) is accumulated until the value would exceed the extent of the window, at which point a new row is created.
-
-### trialsteps.horizontal.padding
-> trialsteps.horizontal.padding = *pad* (int) <br>
-> This value is used in horizontal layouts to create padding between the glyphs for the trial step and the edges of the background elements.
-
-Used in `horizontal` layouts only. Sets the padding between glyphs and edges of the background element along the x (horizontal) axis. 
-Can be set to a negative value without resulting in glitches depending on the type of tail and head background element used.
 
 ## upcomingstep, currentstep, and completedstep Options
 
