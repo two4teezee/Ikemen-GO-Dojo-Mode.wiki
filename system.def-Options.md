@@ -112,7 +112,7 @@ fadeout.anim = -1
 
 ## trialtitle Options
 
-> [!NOTE]
+> [!IMPORTANT]
 > In all following trialtitle options, *layout* is either *vertical* or *horizontal*.
 > Trial title options can be separately specified for vertical and horizontal layouts. 
 > Options between vertical and horizontal layouts are identical.
@@ -198,6 +198,8 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 > [!NOTE]
 > These options are set universally for all trialsteps. 
 > They are set for both vertical and horizontal layouts, and affect placement, spacing, and scrolling of all trial steps as described in the next section.
+
+> [!IMPORTANT]
 > In all following trialsteps options, *layout* is either *vertical* or *horizontal*
 
 > [!TIP]
@@ -270,9 +272,11 @@ trialsteps.horizontal.padding = 10
 > [!NOTE]
 > Text elements, various background elements, and palfx modifications for those background elements can be specified on a per-step type basis (whether the step is an upcoming step, a current step, or a completed step), and all of those can be defined individually for both vertical and horizontal trial layouts.
 
-> [!NOTE]
+> [!IMPORTANT]
+> In all following trialsteps options, *steptype* is either *upcomingstep*, *currentstep*, or *completedstep*.
+
+> [!IMPORTANT]
 > In all following trialsteps options, *layout* is either *vertical* or *horizontal*.
-> *steptype* is either *upcomingstep*, *currentstep*, or *completedstep*.
 
 > *steptype*.vertical.text.offset = *pos_x*, *pos_y* (int, int) <br>
 > *steptype*.vertical.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
@@ -380,9 +384,11 @@ upcomingstep.horizontal.glyphs.palfx.add = 0, 0, 0
 
 ## Glyphs
 
-> [!NOTE]
+> [!IMPORTANT]
+> In all following glyphs options, *steptype* is either *upcomingstep*, *currentstep*, or *completedstep*.
+
+> [!IMPORTANT]
 > In all following glyphs options, *layout* is either *vertical* or *horizontal*.
-> *steptype* is either *upcomingstep*, *currentstep*, or *completedstep*.
 
 > [!CAUTION]
 > Usage of glyphs in `horizontal` layouts is currently mandatory. Using trials definition files that do not have glyphs specified for each trial step will crash Ikemen if trials mode is initialized in `horizontal` mode.
@@ -493,3 +499,4 @@ currenttrialtimer.scale = 2,2
 ; currenttrialtimer.font.height	=
 currenttrialtimer.text = "Current Trial: %s"
 ```
+
