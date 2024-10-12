@@ -12,7 +12,7 @@ The `system.def` trials mode example included in the readme only leverage "stock
 For a complete implementation, refer to [readme.md](https://github.com/two4teezee/Ikemen-GO-Trials-Mode/blob/main/README.md). 
 This wiki page provides greater detail on each parameters in that example.
 
-## General Trials Mode Options
+## `[Trials Mode]` Options
 
 ### trialslayout 
 > trialslayout = *layout* (string)<br>
@@ -453,7 +453,7 @@ glyphs.horizontal.spacing = 0,0
 >
 > trialcounter.text = *tc_string* (string)<br>
 >> Sets the string to be displayed by the trial counter.
-> Accepts two modifiers, `%s` (current trial number) and `%t` (total number of trials).
+> Accepts two modifiers, `%s` (displays current trial number) and `%t` (displays total number of trials).
 >
 > trialcounter.allclear.text = *tc_ac_string* (string)<br>
 >> Sets the string to be displayed by the trial counter when all trials have been cleared.
@@ -468,7 +468,7 @@ glyphs.horizontal.spacing = 0,0
 > totaltrialtimer.font.height = *font_height* (int)<br>
 > totaltrialtimer.text = *ttt_string* (string)<br>
 >> Sets the string to be displayed by the total trial timer.
-> Accepts one modifier, `%s`, which is the total trial time.
+> Accepts one modifier, `%s`, which displays the total trial time.
 >
 > currenttrialtimer.pos = *pos_x, pos_y* (int, int) <br>
 > currenttrialtimer.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
@@ -476,7 +476,7 @@ glyphs.horizontal.spacing = 0,0
 > currenttrialtimer.font.height = *font_height* (int)<br>
 > currenttrialtimer.text = *ttt_string* (string)<br>
 >> Sets the string to be displayed by the current trial timer.
-> Accepts one modifier, `%s`, which is the current trial time.
+> Accepts one modifier, `%s`, which displays the current trial time.
 
 Example:
 ```ini
@@ -500,3 +500,50 @@ currenttrialtimer.scale = 2,2
 currenttrialtimer.text = "Current Trial: %s"
 ```
 
+## Trial "Success" and "All Clear" Banner
+
+> [!NOTE]
+> Trial mode allows the specification of animations and/or text when a trial is completed, and when all trials are cleared. The Success and All Clear banners are used for vertical and horizontal layouts.
+
+Example:
+```ini
+; TRIAL SUCCESS BANNER 
+success.pos	= 640,360
+success.snd	= 600,0 
+success.text.text = "SUCCESS"
+success.text.offset = 0,0
+success.text.font = 4,0,0, 255, 100, 100
+success.text.displaytime = 70
+success.text.scale = 3,3
+; success.text.font.height =
+; success.bg.offset = 
+; success.bg.anim = 
+; success.bg.scale = 
+; success.bg.spr = 
+; success.bg.displaytime = 
+; success.front.offset = 
+; success.front.anim = 
+; success.front.scale = 
+; success.front.spr = 
+; success.front.displaytime	= 
+
+; TRIALS ALL CLEAR BANNER
+allclear.pos = 640,360
+allclear.snd = 900,0
+allclear.text.text = "ALL CLEAR"
+allclear.text.offset = 0,0
+allclear.text.font = 4,0,0, 255, 100, 100
+allclear.text.displaytime	= 70
+allclear.text.scale	= 3,3
+; allclear.text.font.height	=
+; allclear.bg.offset = 
+; allclear.bg.anim = 
+; allclear.bg.scale = 
+; allclear.bg.spr = 
+; allclear.bg.displaytime = 
+; allclear.front.offset = 
+; allclear.front.anim = 
+; allclear.front.scale = 
+; allclear.front.spr = 
+; allclear.front.displaytime = 
+```
