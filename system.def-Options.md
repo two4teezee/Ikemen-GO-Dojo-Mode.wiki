@@ -9,7 +9,7 @@ For more detail, please consult the example `system.def` templates provided in t
 You can make the trials mode look as fancy or as basic as you want. 
 The `system.def` trials mode example included in the readme only leverage "stock" Ikemen fonts and sprites in the most minimal way possible.
 
-For a complete implementation, refer to [readme.md](https://github.com/two4teezee/Ikemen-GO-Trials-Mode/blob/main/README.md). 
+For a complete reference implementation, refer to [readme.md](https://github.com/two4teezee/Ikemen-GO-Trials-Mode/blob/main/README.md). 
 This wiki page provides greater detail on each parameters in that example.
 
 ## `[Trials Mode]` Options
@@ -18,7 +18,7 @@ This wiki page provides greater detail on each parameters in that example.
 > trialslayout = *layout* (string)<br>
 >> Specifies trials layout, valid values for *layout* are 'vertical' or 'horizontal` (default: vertical).
 > This field affects scrolling logic (vertical or line returns conforming to a window parameter defined later) and the manner in which the trials are displayed. 
->More information on the attributes of vertical and horizontal trial layouts can be found below in the section covering trialstep options.
+> More information on the attributes of vertical and horizontal trial layouts can be found below in the section covering trialstep options.
 
 Example:
 ```ini
@@ -391,7 +391,8 @@ upcomingstep.horizontal.glyphs.palfx.add = 0, 0, 0
 > In all following glyphs options, *layout* is either *vertical* or *horizontal*.
 
 > [!CAUTION]
-> Usage of glyphs in `horizontal` layouts is currently mandatory. Using trials definition files that do not have glyphs specified for each trial step will crash Ikemen if trials mode is initialized in `horizontal` mode.
+> Usage of glyphs in `horizontal` layouts is currently mandatory. 
+> Using trials definition files that do not have glyphs specified for each trial step will crash Ikemen if trials mode is initialized in `horizontal` mode.
 
 > glyphs.*layout*.offset = *offset_x, offset_y* (int, int) <br>
 >> The offset for the glyphs is in reference to the absolute position of the trial step, which is computed by adding the values of `trialsteps.layout.pos` and the step number times the appropriate `trialsteps.layout.spacing` value.
@@ -444,12 +445,13 @@ glyphs.horizontal.spacing = 0,0
 > The use of `trialcounter`, `currenttrialtimer` and `totaltrialtimer` is optional.
 
 > trialcounter.pos = *pos_x, pos_y* (int, int) <br>
+>> *pos_x* and *pos_y* are referenced from the top left corner of the window. 
+> Defaults to `0,0` when unspecified. 
+>
 > trialcounter.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
 > trialcounter.scale = *scale_x, scale_y* (int, int) <br>
 > trialcounter.font.height = *font_height* (int)<br>
->> *pos_x* and *pos_y* are referenced from the top left corner of the window. 
-> Defaults to `0,0` when unspecified. 
-> All other options are standard.
+>> Set font selection and scale.
 >
 > trialcounter.text = *tc_string* (string)<br>
 >> Sets the string to be displayed by the trial counter.
@@ -503,7 +505,59 @@ currenttrialtimer.text = "Current Trial: %s"
 ### Trial "Success" and "All Clear" Banner
 
 > [!NOTE]
-> Trial mode allows the specification of animations and/or text when a trial is completed, and when all trials are cleared. The Success and All Clear banners are used for vertical and horizontal layouts.
+> Trial mode allows the specification of animations and/or text when a trial is completed, and when all trials are cleared. 
+> The Success and All Clear banners are used for vertical and horizontal layouts.
+
+> success.pos = *pos_x, pos_y* (int, int) <br>
+> allclear.pos = *pos_x, pos_y* (int, int) <br>
+>> *pos_x* and *pos_y* are referenced from the top left corner of the window. 
+> Defaults to `0,0` when unspecified. 
+>
+> success.snd = *spr_no* (int) <br>
+> allclear.snd = *spr_no* (int) <br>
+>> Sets sound to be played when success or allclear is invoked.
+>
+> success.text.text = *string* (string) <br>
+> success.text.offset = *offset_x, offset_y* (int, int) <br>
+> success.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
+> success.text.displaytime = *disp_len* (int) <br>
+> success.text.scale = *scale_x, scale_y* (int, int) <br>
+> allclear.text.text = *string* (string) <br>
+> allclear.text.offset = *offset_x, offset_y* (int, int) <br>
+> allclear.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
+> allclear.text.displaytime = *disp_len* (int) <br>
+> allclear.text.scale = *scale_x, scale_y* (int, int) <br>
+>> Specify text element to be displayed when success or allclear is invoked. Note the `displaytime` field, which will determine how long the text should be displayed for, independent of the animation time (if specified).
+>
+> success.bg.offset = *offset_x, offset_y* (int, int) <br>
+> success.bg.anim = *anim_no* (int)<br>
+> success.bg.spr = *spr_no* (int) <br>
+> success.bg.scale = *scale_x, scale_y* (int, int) <br>
+> success.bg.facing = *facing* (int) <br>
+> success.bg.displaytime = *time* (int)<br>
+> allclear.bg.offset = *offset_x, offset_y* (int, int) <br>
+> allclear.bg.anim = *anim_no* (int)<br>
+> allclear.bg.spr = *spr_no* (int) <br>
+> allclear.bg.scale = *scale_x, scale_y* (int, int) <br>
+> allclear.bg.facing = *facing* (int) <br>
+> allclear.bg.displaytime = *time* (int)<br>
+>> Success and allclear options support all of the usual background options - offset (from `success.pos` or `allclear.pos`, respectively), animation or sprite, scaling, facing, and displaytime.
+> The background element is displayed behind the text.
+>
+> success.front.offset = *offset_x, offset_y* (int, int) <br>
+> success.front.anim = *anim_no* (int)<br>
+> success.front.spr = *spr_no* (int) <br>
+> success.front.scale = *scale_x, scale_y* (int, int) <br>
+> success.front.facing = *facing* (int) <br>
+> success.front.displaytime = *time* (int)<br>
+> allclear.front.offset = *offset_x, offset_y* (int, int) <br>
+> allclear.front.anim = *anim_no* (int)<br>
+> allclear.front.spr = *spr_no* (int) <br>
+> allclear.front.scale = *scale_x, scale_y* (int, int) <br>
+> allclear.front.facing = *facing* (int) <br>
+> allclear.front.displaytime = *time* (int)<br>
+>> Success and allclear options support all of the usual background options - offset (from `success.pos` or `allclear.pos`, respectively), animation, sprite, scaling, and displaytime.
+> The `front` element is displayed in front of the `bg` element.
 
 Example:
 ```ini
@@ -549,5 +603,42 @@ allclear.text.scale	= 3,3
 ```
 
 ## `[Trial_Info]` Options
+> [!NOTE]
+> The `[Trial_Info]` options are used to specify menu options such as font, background color, transparency, etc.
+> All of the "standard" Ikemen menu options are supported; for a complete description of these options, please refer to Ikemen GO's [`system.base.def`](https://github.com/ikemen-engine/Ikemen-GO/blob/develop/data/system.base.def).
+> This section only describes menu options that are unique to Trials mode.
 
-Stuff
+
+Example:
+```ini
+; If not overridden, values used for [Menu Info] are shared with this group.
+; Trials specific parameters:
+menu.valuename.trialslist = ""
+menu.valuename.trialdvancement.autoadvance = "Auto-Advance"
+menu.valuename.trialadvancement.repeat = "Repeat"
+menu.valuename.trialresetonsuccess.yes = "Yes"
+menu.valuename.trialresetonsuccess.no = "No"
+menu.valuename.trialslayout.vertical = "Vertical"
+menu.valuename.trialslayout.horizontal = "Horizontal"
+
+; https://github.com/ikemen-engine/Ikemen-GO/wiki/Screenpack-features#submenus
+; If custom menu is not declared, following menu is loaded by default:
+; menu.itemname.back = "Continue"
+; menu.itemname.nexttrial = "Next Trial"
+; menu.itemname.previoustrial = "Previous Trial"
+; menu.itemname.menutrials = "Trials Menu"
+; menu.itemname.menutrials.trialslist = "Trials List"
+; menu.itemname.menutrials.trialadvancement = "Trials Advancement"
+; menu.itemname.menutrials.trialresetonsuccess = "Reset to Center on Success"
+; menu.itemname.menutrials.trialslayout = "Trials Layout"
+; menu.itemname.menutrials.back = "Back"
+; menu.itemname.menuinput = "Button Config"
+; menu.itemname.menuinput.keyboard = "Key Config"
+; menu.itemname.menuinput.gamepad = "Joystick Config"
+; menu.itemname.menuinput.empty = ""
+; menu.itemname.menuinput.inputdefault = "Default"
+; menu.itemname.menuinput.back = "Back"
+; menu.itemname.commandlist = "Command List"
+; menu.itemname.characterchange = "Character Change"
+; menu.itemname.exit = "Exit"
+```
