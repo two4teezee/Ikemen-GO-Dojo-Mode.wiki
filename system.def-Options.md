@@ -206,6 +206,8 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 > The use of `trialsteps.layout.bg.*` is optional.
 
 > trialsteps.*layout*.pos = *pos_x, pos_y* (int, int) <br>
+> [!IMPORTANT]
+> In all following trialsteps options, *layout* is either *vertical* or *horizontal*
 >> Specifies the origin from which all trial streps are drawn. 
 > *pos_x* and *pos_y* are referenced from the top left corner of the window. 
 > Defaults to `0,0` when unspecified.
