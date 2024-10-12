@@ -110,7 +110,7 @@ fadeout.col = {0, 0, 0}
 fadeout.anim = -1
 ```
 
-## trialtitle Options
+### trialtitle Options
 
 > [!IMPORTANT]
 > In all following trialtitle options, *layout* is either *vertical* or *horizontal*.
@@ -193,7 +193,7 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 ; trialtitle.horizontal.front.displaytime = 
 ```
 
-## trialsteps Options
+### trialsteps Options
 
 > [!NOTE]
 > These options are set universally for all trialsteps. 
@@ -267,7 +267,7 @@ trialsteps.horizontal.padding = 10
 ; trialsteps.horizontal.bg.displaytime =  
 ```
 
-## upcomingstep, currentstep, and completedstep Options
+### upcomingstep, currentstep, and completedstep Options
 
 > [!NOTE]
 > Text elements, various background elements, and palfx modifications for those background elements can be specified on a per-step type basis (whether the step is an upcoming step, a current step, or a completed step), and all of those can be defined individually for both vertical and horizontal trial layouts.
@@ -382,7 +382,7 @@ upcomingstep.horizontal.glyphs.palfx.mul = 0, 0, 0
 upcomingstep.horizontal.glyphs.palfx.add = 0, 0, 0
 ```
 
-## Glyphs
+### Glyphs
 
 > [!IMPORTANT]
 > In all following glyphs options, *steptype* is either *upcomingstep*, *currentstep*, or *completedstep*.
@@ -431,7 +431,7 @@ glyphs.horizontal.scale = 0.4, 0.4
 glyphs.horizontal.spacing = 0,0
 ```
 
-## Trial Counter and Timer
+### Trial Counter and Timer
 
 > [!NOTE]
 > Trial mode provides a variety of counters and timers that can be displayed to augment the player's experience. 
@@ -500,7 +500,7 @@ currenttrialtimer.scale = 2,2
 currenttrialtimer.text = "Current Trial: %s"
 ```
 
-## Trial "Success" and "All Clear" Banner
+### Trial "Success" and "All Clear" Banner
 
 > [!NOTE]
 > Trial mode allows the specification of animations and/or text when a trial is completed, and when all trials are cleared. The Success and All Clear banners are used for vertical and horizontal layouts.
@@ -547,3 +547,7 @@ allclear.text.scale	= 3,3
 ; allclear.front.spr = 
 ; allclear.front.displaytime = 
 ```
+
+## `[Trial_Info]` Options
+
+Stuff
