@@ -28,16 +28,16 @@ Example:
 ### Trial Dummy Options
 
 > trial.dummymode = *dummymode* (string) <br>
+> trial.guardmode = *guardmode* (string) <br>
+> trial.dummybuttonjam = *button* (string) <br>
 >> The dummy mode for the trial can be specified using `trial.dummymode`. 
 > Valid options for *dummymode* are `stand`, `crouch`, `jump`.
 > Defaults to `stand` if unspecified.
 >
-> trial.guardmode = *guardmode* (string) <br>
 >> The guard mode for the dummy can be specified using `trial.guardmode`.
 > Valid options for *guardmode* are `none`, `auto`, and `random`.
 > Defaults to `none` if unspecified.
 >
-> trial.dummybuttonjam = *button* (string) <br>
 >> The dummy can spam an attack button, if specified.
 > Valid options for *button* are `none`, `a`, `b`, `c`, `x`, `y`, `z`, `start`, `d` and `w`.
 > Defaults to `none` if unspecified.
