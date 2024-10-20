@@ -605,9 +605,19 @@ allclear.text.scale	= 3,3
 ## `[Trial_Info]` Options
 > [!NOTE]
 > The `[Trial_Info]` options are used to specify menu options such as font, background color, transparency, etc.
-> All of the "standard" Ikemen menu options are supported; for a complete description of these options, please refer to Ikemen GO's [`system.base.def`](https://github.com/ikemen-engine/Ikemen-GO/blob/develop/data/system.base.def).
+> All of the "standard" Ikemen menu options are supported; for a complete description of these options, please refer to Ikemen GO's [`system.base.def`](https://github.com/ikemen-engine/Ikemen-GO/blob/develop/data/system.base.def), specifically the `[Menu Info]` section.
 > This section only describes menu options that are unique to Trials mode.
 
+> [!NOTE]
+> For a full description of the Trials mode Pause Menu Options and their functionality, please refer to the corresponding Wiki page.
+
+> menu.valuename.trialslist = ""
+> menu.valuename.trialdvancement.autoadvance = "Auto-Advance"
+> menu.valuename.trialadvancement.repeat = "Repeat"
+> menu.valuename.trialresetonsuccess.yes = "Yes"
+> menu.valuename.trialresetonsuccess.no = "No"
+> menu.valuename.trialslayout.vertical = "Vertical"
+> menu.valuename.trialslayout.horizontal = "Horizontal"
 
 Example:
 ```ini
@@ -642,3 +652,5 @@ menu.valuename.trialslayout.horizontal = "Horizontal"
 ; menu.itemname.characterchange = "Character Change"
 ; menu.itemname.exit = "Exit"
 ```
+
+## `[TrialsBgDef]` Options
