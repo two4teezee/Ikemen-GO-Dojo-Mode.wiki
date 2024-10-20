@@ -51,12 +51,6 @@ trial.dummybuttonjam = c
 
 ### Variable-Value Pairs
 
-> [!TIP]
-> Variable-Value Pairs are useful for characters that use grooves or have alternate selectable modes.
-> For the purposes of the wiki, we will use Warusaki3's excellent CVS Ryu, which can be found [here](https://www.mediafire.com/folder/j8srioxidnmi6/CVS). 
-> A sample `trials.def` meant for Warusaki3's CVS Ryu that you can experiment with is available [here]().
-> Don't forget to add `trials = trials.def` under `[Files]` to `cvsryu.def`!
-
 > trial.validforvarvalpairs = *var1*, *val1*, *val2*, *var2*, ... *var_n*, *val_n* (int, int) <br>
 >> Will show the trial only if any number of variables are set to the corresponding value.
 > *var_n* is the variable number, while *val_n* is the value of the variable for which the trial should be displayed.
@@ -64,8 +58,14 @@ trial.dummybuttonjam = c
 
 ```ini
 ; Show trial only when the player has selected Evil Ryu and is in S-Groove
-trial.showforvarvalpairs = 20, 3, 10, 3
+trial.showforvarvalpairs = 10, 3, 20, 3
 ```
+
+> [!TIP]
+> Variable-Value Pairs are useful for characters that use grooves or have alternate selectable modes.
+> For the purposes of the wiki, we will use Warusaki3's excellent CVS Ryu, which can be found [here](https://www.mediafire.com/folder/j8srioxidnmi6/CVS). 
+> A sample `trials.def` meant for Warusaki3's CVS Ryu that you can experiment with is available [here]().
+> Don't forget to add `trials = trials.def` under `[Files]` to `cvsryu.def`!
 
 > [!TIP]
 > You can create branching trials for characters, all in a single file.
@@ -73,7 +73,8 @@ trial.showforvarvalpairs = 20, 3, 10, 3
 > ![image](https://github.com/user-attachments/assets/4a0f843d-9102-446a-af56-3b2c63d99a5a)
 > With this function, you can create a single trials file for your multi-mode character.
 > A showcase for this functionality using the aforementioned CVS Ryu `trials.def` can be seen below:
-> https://github.com/user-attachments/assets/499385c9-6879-42e1-812b-a190120a6c65
+
+https://github.com/user-attachments/assets/499385c9-6879-42e1-812b-a190120a6c65
 
 
 https://github.com/user-attachments/assets/904ecab3-2b80-429c-904a-744803c2f572
