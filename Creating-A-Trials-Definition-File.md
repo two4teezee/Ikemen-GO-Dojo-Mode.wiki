@@ -57,8 +57,8 @@ trial.dummybuttonjam = c
 > Note the order in which variable-value pairs are specified.
 
 ```ini
-; Show trial only when the player has selected Evil Ryu and is in S-Groove
-trial.showforvarvalpairs = 10, 3, 20, 3
+; Show trial only when the player has selected Evil Ryu (var(12) = 10) and is in S-Groove (var(20) = 3)
+trial.showforvarvalpairs = 12, 10, 20, 3
 ```
 
 > [!TIP]
