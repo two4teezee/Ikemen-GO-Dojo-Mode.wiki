@@ -31,6 +31,9 @@ trialstep.1.numofhits = 1, 3
 
 ### Trial Dummy Options
 
+> [!TIP]
+> Unless you plan on having the dummy do anything specific, you can leave these fields unspecified in the trial definition!
+
 > trial.dummymode = *dummymode* (string) <br>
 > trial.guardmode = *guardmode* (string) <br>
 > trial.dummybuttonjam = *button* (string) <br>
@@ -59,9 +62,6 @@ trialstep.1.text = Kongoshin (Low)
 trialstep.1.glyphs = _DSB^LP
 trialstep.1.stateno = 1610
 ```
-
-> [!TIP]
-> Unless you plan on having the dummy do anything specific, you can leave these fields unspecified in the trial definition!
 
 ### Variable-Value Pairs
 > [!TIP]
