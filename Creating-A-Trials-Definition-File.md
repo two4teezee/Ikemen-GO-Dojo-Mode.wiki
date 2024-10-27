@@ -22,7 +22,11 @@ Some options can be generally specified for the entirety of the trial, while eac
 Example:
 
 ```ini
-[TrialDef, Trial Name]
+[TrialDef, Close Shin Shoryuken]
+trialstep.1.text 		= Shin Shoryuken (Close)
+trialstep.1.glyphs 	    = _QCF_QCF_+^K^K
+trialstep.1.stateno 	= 3500, 3501
+trialstep.1.numofhits   = 1, 3
 ```
 
 ### Trial Dummy Options
@@ -43,11 +47,19 @@ Example:
 > Defaults to `none` if unspecified.
 
 ```ini
+[TrialDef, Kongoshin (Low)]
 ; Set dummy to spam crouching sweep
-trial.dummymode = crouch
-trial.guardmode = none
-trial.dummybuttonjam = c
+trial.dummymode         = crouch
+trial.guardmode         = none
+trial.dummybuttonjam    = c
+
+trialstep.1.text 		= Kongoshin (Low)
+trialstep.1.glyphs 	    = _DSB^LP
+trialstep.1.stateno 	= 1610
 ```
+
+> [!TIP]
+> Unless you plan on having the dummy do anything specific, you can leave these fields unspecified in the trial definition!
 
 ### Variable-Value Pairs
 
@@ -55,14 +67,25 @@ trial.dummybuttonjam = c
 >> Will show the trial only if any number of variables are set to the corresponding value.
 > *var_n* is the variable number, while *val_n* is the value of the variable for which the trial should be displayed.
 > Note the order in which variable-value pairs are specified.
+> Optionally, multiple values can be specified for a single variable, acting as an "OR" statement.
+> Values should be separated by the "|" character, as demonstrated below.
 
 ```ini
 ; Show trial only when the player has selected Evil Ryu (var(12) = 10) and is in S-Groove (var(20) = 3)
 trial.showforvarvalpairs = 12, 10, 20, 3
+
+[TrialDef, Close Shin Shoryuken]
+; Show trial only when the player has selected Normal Ryu (var(12) = 0) and is in C-, P-, N-, K-, or EX-Groove (var(20) = 0, 2, 4, 5, or 6)
+trial.showforvarvalpairs = 12, 0, 20, 0|2|4|5|6
+
+trialstep.1.text 		= Shin Shoryuken (Close)
+trialstep.1.glyphs 	    = _QCF_QCF_+^K^K
+trialstep.1.stateno 	= 3500, 3501
+trialstep.1.numofhits   = 1, 3
 ```
 
 > [!TIP]
-> Variable-Value Pairs are useful for characters that use grooves or have alternate selectable modes.
+> Variable-Value Pairs is an optional feature that is useful for characters that use grooves or have alternate selectable modes.
 > For the purposes of the wiki, we will use Warusaki3's excellent CVS Ryu, which can be found [here](https://www.mediafire.com/folder/j8srioxidnmi6/CVS). 
 > A sample `trials.def` meant for Warusaki3's CVS Ryu that you can experiment with is available [here]().
 > Don't forget to add `trials = trials.def` under `[Files]` to `cvsryu.def`!
@@ -74,8 +97,33 @@ trial.showforvarvalpairs = 12, 10, 20, 3
 > With this function, you can create a single trials file for your multi-mode character.
 > A showcase for this functionality using the aforementioned CVS Ryu `trials.def` can be seen below:
 
-https://github.com/user-attachments/assets/499385c9-6879-42e1-812b-a190120a6c65
+INSERT PICTURE
+
+> [!NOTE]
+> The trials definition file is parsed after round start.
+> Trials which do not meet the desired variable-value pair are parsed out after round start, and will not be accessible until the trials session is restarted. 
+
+### `trialstep.X.text` and `trialstep.X.glyphs` Options
+
+> trialstep.X.text = *trialstep_name* (string) <br>
+>> Optionally specified field for text to be displayed for the trial step.
+> Only displayed in vertical trials layout.
+>
+> trialstep.X.glyphs = *glyph_string* (string) <br>
+>> Same syntax as movelist glyphs. 
+> Glyphs are displayed in vertical and horizontal trials layouts.
+> See Ikemen-GO's [glyph documentation](https://github.com/ikemen-engine/Ikemen-GO/wiki/Miscellaneous-info#movelists) for syntax.
+
+> [!IMPORTANT]
+> Glyphs are **mandatory** for horizontal trials layouts.
+
+> trialstep.X.stateno = *stateno* (integer or comma-separated integers) <br>
+>> **Mandatory** field which specifies the state the player, projectile, or helper is in during the trialstep.
+> The state number is the primary verification vehicle for each trialstep, and is therefore a mandatory field.
+> All subsequent fields can be thought of as "modifiers" to the monitored state.
 
 
-https://github.com/user-attachments/assets/904ecab3-2b80-429c-904a-744803c2f572
+> [!NOTE]
+> The syntax for `trialstep` options is to include the `trialstep.` lead-in followed by the trial step number, then the option.
+> The options specified for that trialstep are only valid for that trialstep.
 
