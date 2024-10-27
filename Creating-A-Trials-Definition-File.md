@@ -10,6 +10,8 @@ Detailed information for each configurable parameter can be found in this templa
 
 > [!TIP]
 > For the purposes of the wiki, we also make use of Warusaki3's excellent CVS Ryu, which can be found [here](https://www.mediafire.com/folder/j8srioxidnmi6/CVS). 
+> Thanks to this character's complexity, we can explore advanced functionality of trials mode definition files.
+> **It is highly recommended you familiarize yourself with the KFM example `trials.def` before moving to the CVS Ryu example.**
 > A sample `trials.def` meant for Warusaki3's CVS Ryu that you can experiment with is available [here]().
 > Don't forget to add `trials = trials.def` under `[Files]` to `cvsryu.def`!
 
