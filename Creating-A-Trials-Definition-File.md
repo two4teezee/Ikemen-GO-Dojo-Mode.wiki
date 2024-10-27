@@ -46,6 +46,8 @@ trialstep.1.numofhits = 1, 3
 > Valid options for *button* are `none`, `a`, `b`, `c`, `x`, `y`, `z`, `start`, `d` and `w`.
 > Defaults to `none` if unspecified.
 
+Example:
+
 ```ini
 [TrialDef, Kongoshin (Low)]
 ; Set dummy to spam crouching sweep
@@ -62,6 +64,20 @@ trialstep.1.stateno = 1610
 > Unless you plan on having the dummy do anything specific, you can leave these fields unspecified in the trial definition!
 
 ### Variable-Value Pairs
+> [!TIP]
+> Variable-Value Pairs is an optional feature that is useful for characters that use grooves or have alternate selectable modes.
+> For the purposes of the wiki, we will use Warusaki3's excellent CVS Ryu, which can be found [here](https://www.mediafire.com/folder/j8srioxidnmi6/CVS). 
+> A sample `trials.def` meant for Warusaki3's CVS Ryu that you can experiment with is available [here]().
+> Don't forget to add `trials = trials.def` under `[Files]` to `cvsryu.def`!
+>
+> Using this feature, you can create branching trials for a character, all in a single file.
+> The `trials.def` provided for CVS Ryu, as an example, has the following branching structure:
+> ![image](https://github.com/user-attachments/assets/4a0f843d-9102-446a-af56-3b2c63d99a5a) <br>
+> With this function, you can create a single trials file for your multi-mode character.
+
+> [!NOTE]
+> The trials definition file is parsed after round start.
+> Trials which do not meet the desired variable-value pair are parsed out after round start, and will not be accessible until the trials session is restarted. 
 
 > trial.validforvarvalpairs = *var1*, *val1*, *val2*, *var2*, ... *var_n*, *val_n* (int, int) <br>
 >> Will show the trial only if any number of variables are set to the corresponding value.
@@ -69,6 +85,8 @@ trialstep.1.stateno = 1610
 > Note the order in which variable-value pairs are specified.
 > Optionally, multiple values can be specified for a single variable, acting as an "OR" statement.
 > Values should be separated by the "|" character, as demonstrated below.
+
+Example:
 
 ```ini
 ; Show trial only when the player has selected Evil Ryu (var(12) = 10) and is in S-Groove (var(20) = 3)
@@ -83,25 +101,6 @@ trialstep.1.glyphs = _QCF_QCF_+^K^K
 trialstep.1.stateno = 3500, 3501
 trialstep.1.numofhits = 1, 3
 ```
-
-> [!TIP]
-> Variable-Value Pairs is an optional feature that is useful for characters that use grooves or have alternate selectable modes.
-> For the purposes of the wiki, we will use Warusaki3's excellent CVS Ryu, which can be found [here](https://www.mediafire.com/folder/j8srioxidnmi6/CVS). 
-> A sample `trials.def` meant for Warusaki3's CVS Ryu that you can experiment with is available [here]().
-> Don't forget to add `trials = trials.def` under `[Files]` to `cvsryu.def`!
-
-> [!TIP]
-> You can create branching trials for characters, all in a single file.
-> The `trials.def` provided for CVS Ryu, as an example, has the following branching structure:
-> ![image](https://github.com/user-attachments/assets/4a0f843d-9102-446a-af56-3b2c63d99a5a) <br>
-> With this function, you can create a single trials file for your multi-mode character.
-> A showcase for this functionality using the aforementioned CVS Ryu `trials.def` can be seen below:
-
-INSERT PICTURE
-
-> [!NOTE]
-> The trials definition file is parsed after round start.
-> Trials which do not meet the desired variable-value pair are parsed out after round start, and will not be accessible until the trials session is restarted. 
 
 ### `trialstep.X.text` and `trialstep.X.glyphs` Options
 
