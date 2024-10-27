@@ -93,7 +93,7 @@ trialstep.1.numofhits = 1, 3
 > [!TIP]
 > You can create branching trials for characters, all in a single file.
 > The `trials.def` provided for CVS Ryu, as an example, has the following branching structure:
-> ![image](https://github.com/user-attachments/assets/4a0f843d-9102-446a-af56-3b2c63d99a5a)
+> ![image](https://github.com/user-attachments/assets/4a0f843d-9102-446a-af56-3b2c63d99a5a) <br>
 > With this function, you can create a single trials file for your multi-mode character.
 > A showcase for this functionality using the aforementioned CVS Ryu `trials.def` can be seen below:
 
