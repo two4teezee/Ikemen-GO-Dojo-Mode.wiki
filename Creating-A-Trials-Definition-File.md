@@ -90,8 +90,14 @@ trialstep.1.stateno = 1610
 Example:
 
 ```ini
-; Show trial only when the player has selected Evil Ryu (var(12) = 10) and is in S-Groove (var(20) = 3)
-trial.showforvarvalpairs = 12, 10, 20, 3
+; Show trial only when the player has selected Normal Ryu (var(12) = 0) 
+[TrialDef, Shinkuu Hadoken] 
+trial.showforvarvalpairs = 12, 0
+
+trialstep.1.text 		= Shinkuu Hadoken
+trialstep.1.glyphs 	    = _QCF_QCF_+^P
+trialstep.1.stateno 	= 7300
+trialstep.1.isproj      = true
 
 [TrialDef, Close Shin Shoryuken]
 ; Show trial only when the player has selected Normal Ryu (var(12) = 0) and is in C-, P-, N-, K-, or EX-Groove (var(20) = 0, 2, 4, 5, or 6)
