@@ -23,10 +23,10 @@ Example:
 
 ```ini
 [TrialDef, Close Shin Shoryuken]
-trialstep.1.text 		= Shin Shoryuken (Close)
-trialstep.1.glyphs 	    = _QCF_QCF_+^K^K
-trialstep.1.stateno 	= 3500, 3501
-trialstep.1.numofhits   = 1, 3
+trialstep.1.text = Shin Shoryuken (Close)
+trialstep.1.glyphs = _QCF_QCF_+^K^K
+trialstep.1.stateno = 3500, 3501
+trialstep.1.numofhits = 1, 3
 ```
 
 ### Trial Dummy Options
@@ -49,13 +49,13 @@ trialstep.1.numofhits   = 1, 3
 ```ini
 [TrialDef, Kongoshin (Low)]
 ; Set dummy to spam crouching sweep
-trial.dummymode         = crouch
-trial.guardmode         = none
-trial.dummybuttonjam    = c
+trial.dummymode = crouch
+trial.guardmode = none
+trial.dummybuttonjam = c
 
-trialstep.1.text 		= Kongoshin (Low)
-trialstep.1.glyphs 	    = _DSB^LP
-trialstep.1.stateno 	= 1610
+trialstep.1.text = Kongoshin (Low)
+trialstep.1.glyphs = _DSB^LP
+trialstep.1.stateno = 1610
 ```
 
 > [!TIP]
@@ -78,10 +78,10 @@ trial.showforvarvalpairs = 12, 10, 20, 3
 ; Show trial only when the player has selected Normal Ryu (var(12) = 0) and is in C-, P-, N-, K-, or EX-Groove (var(20) = 0, 2, 4, 5, or 6)
 trial.showforvarvalpairs = 12, 0, 20, 0|2|4|5|6
 
-trialstep.1.text 		= Shin Shoryuken (Close)
-trialstep.1.glyphs 	    = _QCF_QCF_+^K^K
-trialstep.1.stateno 	= 3500, 3501
-trialstep.1.numofhits   = 1, 3
+trialstep.1.text = Shin Shoryuken (Close)
+trialstep.1.glyphs = _QCF_QCF_+^K^K
+trialstep.1.stateno = 3500, 3501
+trialstep.1.numofhits = 1, 3
 ```
 
 > [!TIP]
