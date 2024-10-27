@@ -65,7 +65,7 @@ trialstep.1.stateno = 1610
 
 ### Variable-Value Pairs
 > [!TIP]
-> Variable-Value Pairs is an optional feature that is useful for characters that use grooves or have alternate selectable modes.
+> Variable-Value Pairs is an **optional** feature that is useful for characters that use grooves or have alternate selectable modes.
 > For the purposes of the wiki, we will use Warusaki3's excellent CVS Ryu, which can be found [here](https://www.mediafire.com/folder/j8srioxidnmi6/CVS). 
 > A sample `trials.def` meant for Warusaki3's CVS Ryu that you can experiment with is available [here]().
 > Don't forget to add `trials = trials.def` under `[Files]` to `cvsryu.def`!
@@ -81,10 +81,11 @@ trialstep.1.stateno = 1610
 
 > trial.validforvarvalpairs = *var1*, *val1*, *val2*, *var2*, ... *var_n*, *val_n* (int, int) <br>
 >> Will show the trial only if any number of variables are set to the corresponding value.
-> *var_n* is the variable number, while *val_n* is the value of the variable for which the trial should be displayed.
-> Note the order in which variable-value pairs are specified.
-> Optionally, multiple values can be specified for a single variable, acting as an "OR" statement.
-> Values should be separated by the "|" character, as demonstrated below.
+>> *var_n* is the variable number, while *val_n* is the value of the variable for which the trial should be displayed.
+>> Note the order in which variable-value pairs are specified.
+>>
+>> Optionally, multiple values can be specified for a single variable, acting as an "OR" statement.
+>> Values should be separated by the "|" character, as demonstrated below.
 
 Example:
 
