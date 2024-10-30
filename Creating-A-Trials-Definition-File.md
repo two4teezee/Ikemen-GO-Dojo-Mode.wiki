@@ -173,7 +173,7 @@ trialstep.1.stateno = 1200
 
 #### `trialstep.X.animno`
 
-> trialstep.X.stateno = *stateno* (integer or comma-separated integers) <br>
+> trialstep.X.animno = *animno* (integer or comma-separated integers) <br>
 >> **Optional** field which specifies the animation the player, projectile, or helper is in during the trialstep.
 >> Specifying the animation of the trial step can help differentiate for moves of varying strengths as they generally share state numbers.
 >> If unspecified, the animation number is not checked for trial validity.
@@ -184,14 +184,14 @@ Example:
 [TrialDef, Light Shoryuken]
 trialstep.1.text = Light Shoryuken
 trialstep.1.glyphs = _DSF^LP		
-trialstep.1.stateno = 1200
-trialstep.1.animno = 1200
+trialstep.1.stateno = 1100
+trialstep.1.animno = 1100
 
 [TrialDef, Hard Shoryuken]
 trialstep.1.text = Hard Shoryuken
 trialstep.1.glyphs = _DSF^HP		
-trialstep.1.stateno = 1200
-trialstep.1.animno = 1220
+trialstep.1.stateno = 1100
+trialstep.1.animno = 1120
 ```
 
 #### `trialstep.X.hitcount`
@@ -208,7 +208,7 @@ Example:
 [TrialDef, Ashura Senku]
 trialstep.1.text = Ashura Senku
 trialstep.1.glyphs = _DSF_+^P^P
-trialstep.1.stateno = 
+trialstep.1.stateno = 1401
 trialstep.1.hitcount = 0
 
 [TrialDef, Close Shin Shoryuken]
@@ -256,15 +256,15 @@ Example:
 [TrialDef, Counterhit Crouching MK to Hadoken]
 trial.dummybuttonjam = x
 
-trialstep.1.text = CH Crouching MK
+trialstep.1.text = Crouching Medium Kick
 trialstep.1.glyphs = _D^MK
 trialstep.1.stateno = 440
 trialstep.1.iscounterhit = true
 
 trialstep.2.text = Hadoken
 trialstep.2.glyphs = _QCF_+^P
-trialstep.2.stateno = 1000
-
+trialstep.2.stateno = 7000
+trialstep.2.isproj = true
 ```
 
 #### `trialstep.X.ishelper`
@@ -305,13 +305,11 @@ trialstep.1.isthrow = true
 Example: 
 
 ```ini
-[TrialDef, Shun Goku Satsu]
-trial.showforvarvalpairs = 12, 10
-
-trialstep.1.text = Shun Goku Satsu
-trialstep.1.glyphs = ^LP^LP_F^LK^HP
-trialstep.1.stateno = 3301
-trialstep.1.isthrow = true
+[TrialDef, Hadoken]
+trialstep.1.text = Hadoken
+trialstep.1.glyphs = _QCF_+^P
+trialstep.1.stateno = 7000
+trialstep.1.isproj = true
 ```
 
 > [!WARNING]
