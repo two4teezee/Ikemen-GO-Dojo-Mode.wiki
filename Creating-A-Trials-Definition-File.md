@@ -70,6 +70,7 @@ trialstep.1.stateno = 1610
 ```
 
 ### Variable-Value Pairs
+
 > [!TIP]
 > Variable-Value Pairs is an **optional** feature that is useful for characters that use grooves or have alternate selectable modes.
 > Using this feature, you can create branching trials for a character, all in a single file.
@@ -81,7 +82,7 @@ trialstep.1.stateno = 1610
 > The trials definition file is parsed after round start.
 > Trials which do not meet the desired variable-value pair are parsed out after round start, and will not be accessible until the trials session is restarted. 
 
-> trial.validforvarvalpairs = *var1*, *val1*, *val2*, *var2*, ... *var_n*, *val_n* (int, int) <br>
+> trial.validforvarvalpairs = *var_1*, *val_1*, *val_2*, *var_2*, ... *var_n*, *val_n* (int, int) <br>
 >> Will show the trial only if any number of variables are set to the corresponding value.
 >> *var_n* is the variable number, while *val_n* is the value of the variable for which the trial should be displayed.
 >> Note the order in which variable-value pairs are specified.
@@ -108,16 +109,28 @@ trial.showforvarvalpairs = 12, 0, 20, 0|2|4|5|6
 trialstep.1.text = Shin Shoryuken (Close)
 trialstep.1.glyphs = _QCF_QCF_+^K^K
 trialstep.1.stateno = 3500, 3501
-trialstep.1.numofhits = 1, 3
 ```
 ### `trialstep` Options and a Discussion on `trialstep`
 
-Text
+Trial steps are the lifeblood of a trials definition.
+They define each step that must be fulfilled for the trial to be completed successfully.
+There is a wide gamut of trial step options that allow users to cover just about every scenario for a trial; of course, if you use the trials mode for your custome game, it is possible that you would need to implement additional functionality not captured in these options.
+Please consult the following section carefully and take a look at the examples, which provide ideas on how each field can be used to achieve your objectives.
+
+> [!TIP]
+> In nearly every field option, you will see that you can specify a single value, or a set of comma-separated values.
+> This capability is called "microsteps" and allows you to specify multiple states, animation numbers, etc. in a single trial step. 
+> This can be useful for chains, target combos, or multi-hit/multi-part moves that you would prefer to be considered in a single step.
+> Note that using this capability will require all other specified comma-separable fields for that trial step to also use comma-separated values.
+> It might sound a little weird here, but check out the examples and it will all make sense!
+
 
 #### `trialstep.X.text` and `trialstep.X.glyphs`
 
 > [!IMPORTANT]
 > It is highly recommended that the `trialstep.X.text` and `trialstep.X.glyphs` fields be included with each `trialstep` to maximize compatibility.
+> However, they are technically optional fields.
+> Note that `trialstep.X.glyphs` is **mandatory** for horizontal layouts.
 
 > trialstep.X.text = *trialstep_name* (string) <br>
 >> Optionally specified field for text to be displayed for the trial step.
@@ -134,8 +147,6 @@ Text
 >> **Mandatory** field which specifies the state the player, projectile, or helper is in during the trialstep.
 >> The state number is the primary verification vehicle for each trialstep, and is therefore a mandatory field.
 >> All other options presented from here on out can be thought of as "modifiers" to this monitored state.
->>
->> Trial
 
 Example:
 
@@ -145,13 +156,218 @@ trialstep.1.text = Standing Light Punch
 trialstep.1.glyphs = ^X		
 trialstep.1.stateno = 200
 
-[TrialDef, Condensed Standing Punch Chain]
+[TrialDef, Standing Punch Chain]
 trialstep.1.text = Standing Light to Strong Punch Chain		
 trialstep.1.glyphs = ^X_-^Y			
 trialstep.1.stateno = 200, 210
+
+[TrialDef, Shoryuken]
+trialstep.1.text = Shoryuken
+trialstep.1.glyphs = _DSF^P		
+trialstep.1.stateno = 1200
 ```
 
 > [!NOTE]
 > The syntax for `trialstep` options is to include the `trialstep.` lead-in followed by the trial step number, then the option.
 > The options specified for that trialstep are only valid for that trialstep.
 
+#### `trialstep.X.animno`
+
+> trialstep.X.stateno = *stateno* (integer or comma-separated integers) <br>
+>> **Optional** field which specifies the animation the player, projectile, or helper is in during the trialstep.
+>> Specifying the animation of the trial step can help differentiate for moves of varying strengths as they generally share state numbers.
+>> If unspecified, the animation number is not checked for trial validity.
+
+Example: 
+
+```ini
+[TrialDef, Light Shoryuken]
+trialstep.1.text = Light Shoryuken
+trialstep.1.glyphs = _DSF^LP		
+trialstep.1.stateno = 1200
+trialstep.1.animno = 1200
+
+[TrialDef, Hard Shoryuken]
+trialstep.1.text = Hard Shoryuken
+trialstep.1.glyphs = _DSF^HP		
+trialstep.1.stateno = 1200
+trialstep.1.animno = 1220
+```
+
+#### `trialstep.X.hitcount`
+
+> trialstep.X.hitcount = *numofhits* (integer or comma-separated integers) <br>
+>> **Optional** field which specifies the number of hits for the trial step.
+>> An important feature if you want to guarantee that a trial step only is valid if a *minimum* number of hits is met.
+>> Can also be set to `0` for moves that do not hit, such as taunts, teleports, etc.
+>> If unspecified, assumes that the trialstep or each microstep has a hitcount of 1.
+
+Example: 
+
+```ini
+[TrialDef, Ashura Senku]
+trialstep.1.text = Ashura Senku
+trialstep.1.glyphs = _DSF_+^P^P
+trialstep.1.stateno = 
+trialstep.1.hitcount = 0
+
+[TrialDef, Close Shin Shoryuken]
+trial.showforvarvalpairs = 12, 0, 20, 0|2|4|5|6
+
+trialstep.1.text = Shin Shoryuken (Close)
+trialstep.1.glyphs = _QCF_QCF_+^K^K
+trialstep.1.stateno = 3500, 3501
+trialstep.1.hitcount = 1, 3
+```
+
+#### `trialstep.X.isthrow`
+
+> trialstep.X.isthrow = *throw_bool* (boolean or comma-separated booleans) <br>
+>> **Optional** field which specifies whether the trialstep is a throw.
+>> Valid options are `true` and `false`.
+>> Technicaly equivalent to setting `hitcount` to `0` - setting `isthrow` to `true` sets `hitcount` to `0`, but this flag was retained to improve readability and continued support of legacy trials definition files.
+>> If unspecified, defaults to `false`.
+
+Example: 
+
+```ini
+[TrialDef, Shun Goku Satsu]
+trial.showforvarvalpairs = 12, 10
+
+trialstep.1.text = Shun Goku Satsu
+trialstep.1.glyphs = ^LP^LP_F^LK^HP
+trialstep.1.stateno = 3301
+trialstep.1.isthrow = true
+
+```
+
+#### `trialstep.X.iscounterhit`
+
+> trialstep.X.iscounterhit = *throw_bool* (boolean or comma-separated booleans) <br>
+>> **Optional** field which specifies whether the trialstep is a counter hit.
+>> Valid options are `true` and `false`.
+>> Will only validate the trial step or microstep if the movehit registered as a counter hit.
+>> Obviously will not work if `hitcount` is set to `0`.
+>> If unspecified, defaults to `false`.
+
+Example: 
+
+```ini
+[TrialDef, Counterhit Crouching MK to Hadoken]
+trial.dummybuttonjam = x
+
+trialstep.1.text = CH Crouching MK
+trialstep.1.glyphs = _D^MK
+trialstep.1.stateno = 440
+trialstep.1.iscounterhit = true
+
+trialstep.2.text = Hadoken
+trialstep.2.glyphs = _QCF_+^P
+trialstep.2.stateno = 1000
+
+```
+
+#### `trialstep.X.ishelper`
+
+> trialstep.X.ishelper = *throw_bool* (boolean or comma-separated booleans) <br>
+>> **Optional** field which specifies whether the trialstep is actually a helper hitting the trials dummy.
+>> Valid options are `true` and `false`.
+>> Using this flag is necessary if the trial step is a movehit inflicted on the dummy by a helper.
+>> When `ishelper` is set to true, the state number and animation number (if specified) checked for trial validity should be that of the helper, not of the player.
+>> If unspecified, defaults to `false`.
+
+Example: 
+
+```ini
+[TrialDef, Shun Goku Satsu]
+trial.showforvarvalpairs = 12, 10
+
+trialstep.1.text = Shun Goku Satsu
+trialstep.1.glyphs = ^LP^LP_F^LK^HP
+trialstep.1.stateno = 3301
+trialstep.1.isthrow = true
+```
+
+> [!TIP]
+> If you're having a hard time identifying the helper's state and/or animation number during the desired movehit, open `trials.lua` and search for `print`. 
+> You should find a block of three print statements commented out - uncomment those, then boot up Ikemen using a terminal window, and go in trials mode with the desired character.
+> Monitor the terminal window - it'll give you a read out of the helper state and animation number on movehit!
+
+#### `trialstep.X.isproj`
+
+> trialstep.X.isproj = *throw_bool* (boolean or comma-separated booleans) <br>
+>> **Optional** field which specifies whether the trialstep is actually a projectile hitting the trials dummy.
+>> Valid options are `true` and `false`.
+>> Using this flag is necessary if the trial step is a movehit inflicted on the dummy by a projectile.
+>> When `isproj` is set to true, the state number and animation number (if specified) checked for trial validity should be that of the projectile, not of the player.
+>> If unspecified, defaults to `false`.
+
+Example: 
+
+```ini
+[TrialDef, Shun Goku Satsu]
+trial.showforvarvalpairs = 12, 10
+
+trialstep.1.text = Shun Goku Satsu
+trialstep.1.glyphs = ^LP^LP_F^LK^HP
+trialstep.1.stateno = 3301
+trialstep.1.isthrow = true
+```
+
+> [!WARNING]
+> Because projectiles often use the same state and animation number for projectiles of varying strengths, creating a trial for a specific strength projectile can be either difficult or simply impossible with the functionality currently included in trials mode.
+
+> [!TIP]
+> If you're having a hard time identifying the helper's state and/or animation number during the desired movehit, open `trials.lua` and search for `print`. 
+> You should find a block of three print statements commented out - uncomment those, then boot up Ikemen using a terminal window, and go in trials mode with the desired character.
+> Monitor the terminal window - it'll give you a read out of the helper state and animation number on movehit!
+
+#### `trialstep.X.validforvalvarpairs`
+
+> trialstep.X.validforvalvarpairs = *var_1*, *val_1*, *val_2*, *var_2*, ... *var_n*, *val_n* (int, int) <br>
+>> **Optional** field which specifies a check against whether certain variable-value pairs are being met at the time of trialstep validity.
+>> *var_n* is the variable number, while *val_n* is the value of the variable for which the trialstep would be valid.
+>> Note the order in which variable-value pairs are specified.
+>> Additionally, these variable-value pairs will be checked for validity for all microsteps that make up a trialstep.
+>> While this functionality is similar to `trial.showforvarvalpairs`, it differs in that it does not support the "|" operand.
+>> Defaults to *nil* if unspecified (not checked).
+
+Example: 
+
+```ini
+[TrialDef, Shun Goku Satsu]
+trial.showforvarvalpairs = 12, 10
+
+trialstep.1.text = Shun Goku Satsu
+trialstep.1.glyphs = ^LP^LP_F^LK^HP
+trialstep.1.stateno = 3301
+trialstep.1.isthrow = true
+```
+
+> [!TIP]
+> This functionality is useful if you want to force a trial step to be executed when a certain variable-value pair is set.
+> For instance, verifying that the character is in a Custom Combo state.
+
+#### `trialstep.X.validfortickcount`
+
+> trialstep.X.validforvalvarpairs = *ticks* (int) <br>
+>> **Optional** field which specifies a grace period from the time the trial step validity is met until the next trial step can be performed.
+>> *ticks* is an integer specifying the number of ticks for which the trials mode will keep the current trial step validity state "alive".
+>> This validity period ends when either a number of ticks greater than *ticks* has elapsed, a movehit was caused by a move state other than the one being checked for the next trial step, or the player has successfully moved on to the next trial step.
+
+Example: 
+
+```ini
+[TrialDef, Shun Goku Satsu]
+trial.showforvarvalpairs = 12, 10
+
+trialstep.1.text = Shun Goku Satsu
+trialstep.1.glyphs = ^LP^LP_F^LK^HP
+trialstep.1.stateno = 3301
+trialstep.1.isthrow = true
+```
+
+> [!TIP]
+> This functionality is useful if you want to inject a trial step which uses a move that does not hit in its trial sequence.
+> For instance, you may elect the first step of a trial to be a taunt, or a Custom Combo activation which has a `hitcount` of `0`.
+> Using `validfortickcount` would specify a window of time during which the next trial step validity check window remains active.
