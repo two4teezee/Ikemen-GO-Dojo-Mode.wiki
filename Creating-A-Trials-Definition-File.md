@@ -279,13 +279,11 @@ trialstep.2.isproj = true
 Example: 
 
 ```ini
-[TrialDef, Shun Goku Satsu]
-trial.showforvarvalpairs = 12, 10
-
-trialstep.1.text = Shun Goku Satsu
-trialstep.1.glyphs = ^LP^LP_F^LK^HP
-trialstep.1.stateno = 3301
-trialstep.1.isthrow = true
+[TrialDef, Volatile Doll] ;=====================================================
+trialstep.1.name 		= Volatile Doll
+trialstep.1.glyphs 	    = ^HP
+trialstep.1.stateno     = 602
+trialstep.1.ishelper    = true
 ```
 
 > [!TIP]
@@ -333,13 +331,44 @@ trialstep.1.isproj = true
 Example: 
 
 ```ini
-[TrialDef, Shun Goku Satsu]
-trial.showforvarvalpairs = 12, 10
+[TrialDef, A-Groove Custom Combo]
+; For CVS_raiden by H"
+; var(30) = 2 (A-Groove)
+; var(47) = 1 (Custom Combo active)
 
-trialstep.1.text = Shun Goku Satsu
-trialstep.1.glyphs = ^LP^LP_F^LK^HP
-trialstep.1.stateno = 3301
-trialstep.1.isthrow = true
+trial.showforvarvalpairs        = 30,2
+
+trialstep.1.text 		        = Custom Activation
+trialstep.1.glyphs 	            = ^HP_+^HK
+trialstep.1.stateno 	        = 4200
+trialstep.1.hitcount            = 0
+trialstep.1.validfortickcount   = 300
+
+trialstep.2.text 		        = Taunt
+trialstep.2.glyphs 	            = ^S
+trialstep.2.validforvarvalpairs = 47,1
+trialstep.2.stateno 	        = 195
+trialstep.2.hitcount            = 0
+trialstep.2.validfortickcount   = 300
+
+trialstep.3.text 		        = Weak Giant Bomb
+trialstep.3.glyphs 	            = ~B_CHG_F^LP
+trialstep.3.validforvarvalpairs = 47,1
+trialstep.3.stateno 	        = 1400
+
+trialstep.4.text 		        = Weak Giant Bomb
+trialstep.4.glyphs 	            = ~B_CHG_F^LP
+trialstep.4.validforvarvalpairs = 47,1
+trialstep.4.stateno 	        = 1400
+
+trialstep.5.text 		        = Weak Giant Bomb
+trialstep.5.glyphs 	            = ~B_CHG_F^LP
+trialstep.5.validforvarvalpairs = 47,1
+trialstep.5.stateno 	        = 1400
+
+trialstep.6.text 		        = Crazy Train
+trialstep.6.glyphs 	            = _QCF_QCF^LP
+trialstep.6.stateno 	        = 3100
 ```
 
 > [!TIP]
@@ -356,13 +385,43 @@ trialstep.1.isthrow = true
 Example: 
 
 ```ini
-[TrialDef, Shun Goku Satsu]
-trial.showforvarvalpairs = 12, 10
+[TrialDef, A-Groove Custom Combo]
+; For CVS_raiden by H"
+; var(30) = 2 (A-Groove)
+; var(47) = 1 (Custom Combo active)
+trial.showforvarvalpairs        = 30,2
 
-trialstep.1.text = Shun Goku Satsu
-trialstep.1.glyphs = ^LP^LP_F^LK^HP
-trialstep.1.stateno = 3301
-trialstep.1.isthrow = true
+trialstep.1.text 		        = Custom Activation
+trialstep.1.glyphs 	            = ^HP_+^HK
+trialstep.1.stateno 	        = 4200
+trialstep.1.hitcount            = 0
+trialstep.1.validfortickcount   = 300
+
+trialstep.2.text 		        = Taunt
+trialstep.2.glyphs 	            = ^S
+trialstep.2.validforvarvalpairs = 47,1
+trialstep.2.stateno 	        = 195
+trialstep.2.hitcount            = 0
+trialstep.2.validfortickcount   = 300
+
+trialstep.3.text 		        = Weak Giant Bomb
+trialstep.3.glyphs 	            = ~B_CHG_F^LP
+trialstep.3.validforvarvalpairs = 47,1
+trialstep.3.stateno 	        = 1400
+
+trialstep.4.text 		        = Weak Giant Bomb
+trialstep.4.glyphs 	            = ~B_CHG_F^LP
+trialstep.4.validforvarvalpairs = 47,1
+trialstep.4.stateno 	        = 1400
+
+trialstep.5.text 		        = Weak Giant Bomb
+trialstep.5.glyphs 	            = ~B_CHG_F^LP
+trialstep.5.validforvarvalpairs = 47,1
+trialstep.5.stateno 	        = 1400
+
+trialstep.6.text 		        = Crazy Train
+trialstep.6.glyphs 	            = _QCF_QCF^LP
+trialstep.6.stateno 	        = 3100
 ```
 
 > [!TIP]
