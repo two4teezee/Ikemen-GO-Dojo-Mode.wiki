@@ -69,6 +69,21 @@ trialstep.1.glyphs = _DSB^LP
 trialstep.1.stateno = 1610
 ```
 
+### Trials Textbox
+
+> trial.textbox = *trial_textbox* (string) <br>
+>> Optionally specified field for textbox to be displayed for the trial.
+> Textboxes can be toggled on and off in the pause menu, or in the screenpack definition file.
+> You can use these textboxes to give the player hints, or teach them about the trial they are performing.
+> You can use \n to have a line return in the text box.
+
+Example:
+
+```ini
+[TrialDef, KFM's First Trial]
+trial.textbox = 'This is KFM's first trial. Good luck!'
+```
+
 ### Variable-Value Pairs
 
 > [!TIP]
@@ -279,7 +294,7 @@ trialstep.2.isproj = true
 Example: 
 
 ```ini
-[TrialDef, Volatile Doll] ;=====================================================
+[TrialDef, Volatile Doll]
 trialstep.1.name 		= Volatile Doll
 trialstep.1.glyphs 	    = ^HP
 trialstep.1.stateno     = 602
