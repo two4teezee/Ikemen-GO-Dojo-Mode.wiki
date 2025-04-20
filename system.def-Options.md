@@ -109,6 +109,116 @@ fadeout.time = 40
 fadeout.col = {0, 0, 0}
 fadeout.anim = -1
 ```
+### textbox Options
+
+> [!TIP]
+> All trial textbox options are optional.
+
+> textbox.visible = *bool* (bool) <br>
+>> Specifies whether textboxes default to visible or not. 
+> Valid arguments are 'true' and 'false'.
+> Defaults to `false` when unspecified.
+>
+> textbox.pos = *pos_x, pos_y* (int, int) <br>
+>> Places origin for textbox elements. *pos_x* and *pos_y* are referefenced from the top left corner of the window.
+> Defaults to `0,0` when unspecified.
+>
+> textbox.text.window = *x1*, *y1*, *x2*,*y2* (int, int, int, int)<br>
+> textbox.text.offset = *offset_x, offset_y* (int, int) <br>
+> textbox.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
+> textbox.text.scale = *scale_x, scale_y* (int, int) <br>
+> textbox.text.font.height = *font_height* (int)<br>
+> textbox.text.drawspeed = *speed* (int)<br>
+>> The 'window' argument specifies a window in which the text is drawn; the coordinates are drawn from `textbox.pos`.
+> Texbox text options support specifying an offset from the top left corner of `textbox.text.window`, a font, a scale for the font, and a font height. 
+> The `textbox.text.drawspeed` option allows for the text to be drawn one character at a time, the *speed* frames between characters.
+>
+> textbox.title.offset = *offset_x, offset_y* (int, int) <br>
+> textbox.title.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
+> textbox.title.text = *string* (string)<br>
+> textbox.title.scale = *scale_x, scale_y* (int, int) <br>
+> textbox.title.font.height = *font_height* (int)<br>
+> textbox.title.drawspeed = *speed* (int)<br>
+>> Texbox title options support specifying an offset from `textbox.pos`, a font, a text string for the textbox title, a scale for the font, and a font height. 
+> The `textbox.title.text` option supports `%s` and `%n` arguments to display the trial number and the trial name, respectively.
+>
+> textbox.overlay.visible = *bool* (bool)<br>
+> textbox.overlay.window = *x1*, *y1*, *x2*,*y2* (int, int, int, int)<br>
+> textbox.overlay.col = *r, g, b* (int) <br>
+> textbox.overlay.alpha = *source_alpha, dest_alpha* (int, int) <br>
+>> Textbox overlay options support drawing a solid color overlay window with an alpha channel, with coordinates offset from `textbox.pos`.
+> Valid arguments for `textbox.overlay.visible` are `true` and `false`.
+> The overlay is drawn under all other elements (`bg`, `front`, `portrait`, and of course `text` and `title`).
+>
+> textbox.bg.offset = *offset_x, offset_y* (int, int) <br>
+> textbox.bg.anim = *anim_no* (int)<br>
+> textbox.bg.spr = *spr_group, spr_no* (int, int) <br>
+> textbox.bg.scale = *scale_x, scale_y* (int, int) <br>
+> textbox.bg.facing = *facing* (int) <br>
+> textbox.bg.displaytime = *time* (int)<br>
+>> Textbox background options support all of the usual background options - offset (from `textbox.pos`), animation, sprite, scaling, and displaytime.
+>
+> textbox.front.offset = *offset_x, offset_y* (int, int) <br>
+> textbox.front.anim = *anim_no* (int)<br>
+> textbox.front.spr = *spr_group, spr_no* (int, int)  <br>
+> textbox.front.scale = *scale_x, scale_y* (int, int) <br>
+> textbox.front.facing = *facing* (int) <br>
+> textbox.front.displaytime = *time* (int)<br>
+>> Textbox `front` background options support all of the usual background options - offset (from `textbox.pos`), animation, sprite, scaling, and displaytime.
+> The `front` element is displayed in front of the `bg` element.
+>
+> textbox.portrait.source = *source* (string) <br>
+> textbox.portrait.offset = *offset_x, offset_y* (int, int) <br>
+> textbox.portrait.spr = *spr_group, spr_no* (int, int)  <br>
+> textbox.portrait.window = *x1*, *y1*, *x2*,*y2* (int, int, int, int)<br>
+> textbox.portrait.scale = *scale_x, scale_y* (int, int) <br>
+> textbox.portrait.facing = *facing* (int)<br>
+>> Texbox portrait options support specifying an offset from `textbox.pos`, a source for the sprite, the sprite number, a window for the portrait, a scale for the portrait, and facing. 
+> The `textbox.portrait.source` option accepts two arguments: `char` or `system`.
+> If `char` is used, the sprite will be pulled from the P1 character.
+> If `system` is used, any sprite from the screenpack can be used as the portrait data.
+> The portrait is drawn with an offset from the `textbox.pos`, but note that the window is also drawn from that same offset - in other words, you can use the window to clip the portrait if desired.
+
+Example: 
+
+```ini
+; TRIALS TEXT BOX ----------------------------------------------------------
+textbox.visible = true
+textbox.pos = 740,120
+textbox.text.window = 50,0, 300,50
+textbox.text.offset = 10,10
+textbox.text.font = 1,0,1
+textbox.text.drawspeed = 2
+; textbox.text.font.height = -1
+textbox.text.scale = 2,2
+textbox.title.offset = 0,0
+textbox.title.font = 2,0,1
+textbox.title.text = ;%s is  trial number, %n is trial name
+; textbox.title.font.height = -1
+textbox.title.scale = 1,1
+textbox.overlay.visible = true
+textbox.overlay.window = 0,0, 350,50
+textbox.overlay.col = 0, 0, 0
+textbox.overlay.alpha = 0, 128
+; textbox.bg.anim = -1
+; textbox.bg.spr = 
+; textbox.bg.offset = 0, 0
+; textbox.bg.facing = 1
+; textbox.bg.scale = 1.0, 1.0
+; textbox.bg.displaytime = -1
+; textbox.front.anim = -1
+; textbox.front.spr = 
+; textbox.front.offset = 0, 0
+; textbox.front.facing = 1
+; textbox.front.scale = 1.0, 1.0
+; textbox.front.displaytime = -1
+textbox.portrait.source = 'char' ; valid options are "system" or "char"
+textbox.portrait.spr = 9000, 0
+textbox.portrait.offset = 5,5
+textbox.portrait.window = 5,5, 40, 40
+textbox.portrait.facing = 1
+textbox.portrait.scale = 0.5, 0.5
+```
 
 ### trialtitle Options
 
@@ -134,7 +244,7 @@ fadeout.anim = -1
 >
 > trialtitle.*layout*.bg.offset = *offset_x, offset_y* (int, int) <br>
 > trialtitle.*layout*.bg.anim = *anim_no* (int)<br>
-> trialtitle.*layout*.bg.spr = *spr_no* (int) <br>
+> trialtitle.*layout*.bg.spr = *spr_group, spr_no* (int, int)  <br>
 > trialtitle.*layout*.bg.scale = *scale_x, scale_y* (int, int) <br>
 > trialtitle.*layout*.bg.facing = *facing* (int) <br>
 > trialtitle.*layout*.bg.displaytime = *time* (int)<br>
@@ -143,7 +253,7 @@ fadeout.anim = -1
 >
 > trialtitle.*layout*.front.offset = *offset_x, offset_y* (int, int) <br>
 > trialtitle.*layout*.front.anim = *anim_no* (int)<br>
-> trialtitle.*layout*.front.spr = *spr_no* (int) <br>
+> trialtitle.*layout*.front.spr = *spr_group, spr_no* (int, int)  <br>
 > trialtitle.*layout*.front.scale = *scale_x, scale_y* (int, int) <br>
 > trialtitle.*layout*.front.facing = *facing* (int) <br>
 > trialtitle.*layout*.front.displaytime = *time* (int)<br>
@@ -233,7 +343,7 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 > Defaults to `0` when unspecified.
 >
 > trialsteps.*layout*.bg.offset = *offset_x, offset_y* (int, int) <br>
-> trialsteps.*layout*.bg.spr = *spr_no* (int) <br>
+> trialsteps.*layout*.bg.spr = *spr_group, spr_no* (int, int) <br>
 > trialsteps.*layout*.bg.anim = *anim_no* (int)<br>
 > trialsteps.*layout*.bg.scale = *scale_x, scale_y* (int, int) <br>
 > trialsteps.*layout*.bg.facing = *facing* (int) <br>
@@ -286,7 +396,7 @@ trialsteps.horizontal.padding = 10
 > They are only displayed for vertical trial layouts.
 >
 > *steptype*.*layout*.bg.offset = *offset_x, offset_y* (int, int) <br>
-> *steptype*.*layout*.bg.spr = *spr_no* (int) <br>
+> *steptype*.*layout*.bg.spr = *spr_group, spr_no* (int, int) <br>
 > *steptype*.*layout*.bg.anim = *anim_no* (int)<br>
 > *steptype*.*layout*.bg.scale = *scale_x, scale_y* (int, int) <br>
 > *steptype*.*layout*.bg.facing = *facing* (int) <br>
@@ -297,13 +407,13 @@ trialsteps.horizontal.padding = 10
 > For `horizontal` trial layouts, the `bg` element can be bookended by `bg.tail` and `bg.head` elements, as described below.
 >
 > *steptype*.horizontal.bg.tail.offset = *offset_x, offset_y* (int, int) <br>
-> *steptype*.horizontal.bg.tail.spr = *spr_no* (int) <br>
+> *steptype*.horizontal.bg.tail.spr = *spr_group, spr_no* (int, int) <br>
 > *steptype*.horizontal.bg.tail.anim = *anim_no* (int)<br>
 > *steptype*.horizontal.bg.tail.scale = *scale_x, scale_y* (int, int) <br>
 > *steptype*.horizontal.bg.tail.facing = *facing* (int) <br>
 > *steptype*.horizontal.bg.tail.displaytime = *time* (int)<br>
 > *steptype*.horizontal.bg.head.offset = *offset_x, offset_y* (int, int) <br>
-> *steptype*.horizontal.bg.head.spr = *spr_no* (int) <br>
+> *steptype*.horizontal.bg.head.spr = *spr_group, spr_no* (int, int) <br>
 > *steptype*.horizontal.bg.head.anim = *anim_no* (int)<br>
 > *steptype*.horizontal.bg.head.scale = *scale_x, scale_y* (int, int) <br>
 > *steptype*.horizontal.bg.head.facing = *facing* (int) <br>
@@ -513,8 +623,8 @@ currenttrialtimer.text = "Current Trial: %s"
 >> *pos_x* and *pos_y* are referenced from the top left corner of the window. 
 > Defaults to `0,0` when unspecified. 
 >
-> success.snd = *spr_no* (int) <br>
-> allclear.snd = *spr_no* (int) <br>
+> success.snd = *snd_group, snd_no* (int, int)<br>
+> allclear.snd = *snd_group, snd_no* (int, int)  <br>
 >> Sets sound to be played when success or allclear is invoked.
 >
 > success.text.text = *string* (string) <br>
@@ -531,13 +641,13 @@ currenttrialtimer.text = "Current Trial: %s"
 >
 > success.bg.offset = *offset_x, offset_y* (int, int) <br>
 > success.bg.anim = *anim_no* (int)<br>
-> success.bg.spr = *spr_no* (int) <br>
+> success.bg.spr = *spr_group, spr_no* (int, int) <br>
 > success.bg.scale = *scale_x, scale_y* (int, int) <br>
 > success.bg.facing = *facing* (int) <br>
 > success.bg.displaytime = *time* (int)<br>
 > allclear.bg.offset = *offset_x, offset_y* (int, int) <br>
 > allclear.bg.anim = *anim_no* (int)<br>
-> allclear.bg.spr = *spr_no* (int) <br>
+> allclear.bg.spr = *spr_group, spr_no* (int, int) <br>
 > allclear.bg.scale = *scale_x, scale_y* (int, int) <br>
 > allclear.bg.facing = *facing* (int) <br>
 > allclear.bg.displaytime = *time* (int)<br>
@@ -546,13 +656,13 @@ currenttrialtimer.text = "Current Trial: %s"
 >
 > success.front.offset = *offset_x, offset_y* (int, int) <br>
 > success.front.anim = *anim_no* (int)<br>
-> success.front.spr = *spr_no* (int) <br>
+> success.front.spr = *spr_group, spr_no* (int, int) <br>
 > success.front.scale = *scale_x, scale_y* (int, int) <br>
 > success.front.facing = *facing* (int) <br>
 > success.front.displaytime = *time* (int)<br>
 > allclear.front.offset = *offset_x, offset_y* (int, int) <br>
 > allclear.front.anim = *anim_no* (int)<br>
-> allclear.front.spr = *spr_no* (int) <br>
+> allclear.front.spr = *spr_group, spr_no* (int, int) <br>
 > allclear.front.scale = *scale_x, scale_y* (int, int) <br>
 > allclear.front.facing = *facing* (int) <br>
 > allclear.front.displaytime = *time* (int)<br>
