@@ -60,6 +60,7 @@ trialsresetonsuccess = true
 > [!TIP]
 > All `selscreenpalfx` settings are optional.
 
+#### `color`
 > selscreenpalfx.color = *color* (int)<br>
 >> *color* affects the color level of the palette (applied before invertall, add and mul) - if value is 0, the palette will be greyscale; if value is 256, there is no change in palette; values in between will have an intermediate effect (default: 256, range 0 to 256).
 
