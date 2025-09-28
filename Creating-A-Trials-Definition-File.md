@@ -8,23 +8,16 @@ A sample `trials.def` for kfmZ is provided as part of the [readme.md](https://gi
 The trials are presented to the player in the order in which they are listed in `trials.def`. 
 Detailed information for each configurable parameter can be found in this template.
 
-> [!TIP]
-> For the purposes of the wiki, we also make use of Warusaki3's excellent CVS Ryu, which can be found [here](https://www.mediafire.com/folder/j8srioxidnmi6/CVS). 
-> Thanks to this character's complexity, we can explore advanced functionality of trials mode definition files.
-> **It is highly recommended you familiarize yourself with the KFM example `trials.def` before moving to the CVS Ryu example.**
-> A sample `trials.def` meant for Warusaki3's CVS Ryu that you can experiment with is available [here]().
-> Don't forget to add `trials = trials.def` under `[Files]` to `cvsryu.def`!
-
 ## `[TrialDef]` Options
 
 Each trial within the `trials.def` file is introduced by the `[TrialDef]` lead-in. 
 Some options can be generally specified for the entirety of the trial, while each trial step can be defined separately.
 
 ### Trial Name
-
-> [TrialDef, *name*] (string)<br>
->> To specify a trial name, include it in the `[TrialDef]` lead-in after a comma.
-> If the trial name is unspecified, the Trials Mode will automatically use the trial order as the trial name.
+> To specify a trial name, include it in the `[TrialDef]` lead-in after a comma.
+>> [TrialDef, *name*] (string)<br>
+>
+> If the trial name is unspecified, the Trials Mode will automatically use the trial order number as the trial name.
 
 Example:
 
@@ -35,24 +28,30 @@ trialstep.1.glyphs = _QDF^Y
 trialstep.1.stateno = 1010
 ```
 
-### Trial Dummy Options
+### Trial Options
+The following options are set for the current trial only, but are true for every trial step.
 
 > [!TIP]
 > Unless you plan on having the dummy do anything specific, you can leave these fields unspecified in the trial definition!
 
-> trial.dummymode = *dummymode* (string) <br>
-> trial.guardmode = *guardmode* (string) <br>
-> trial.dummybuttonjam = *button* (string) <br>
->> The dummy mode for the trial can be specified using `trial.dummymode`. 
+#### trial.dummymode
+> Sets the dummy's stance or jump.
+>> trial.dummymode = *dummymode* (string) <br>
+>
 > Valid options for *dummymode* are `stand`, `crouch`, `jump`.
 > Defaults to `stand` if unspecified.
+#### trial.guardmode
+> Sets the dummy's guard mode.
+>> trial.guardmode = *guardmode* (string) <br>
 >
->> The guard mode for the dummy can be specified using `trial.guardmode`.
 > Valid options for *guardmode* are `none`, `auto`, and `random`.
 > Defaults to `none` if unspecified.
+#### trial.dummybuttonjam
+> Sets the dummy's repeated button press. 
+> Useful when the trial is a counter move or similar mechanic.
+>> trial.dummybuttonjam = *button* (string) <br>
 >
->> The dummy can spam an attack button, if specified.
-> Valid options for *button* are `none`, `a`, `b`, `c`, `x`, `y`, `z`, `start`, `d` and `w`.
+> Valid options for *dummybuttonjam* are `none`, `a`, `b`, `c`, `x`, `y`, `z`, `start`, `d` and `w`.
 > Defaults to `none` if unspecified.
 
 Example:
@@ -70,12 +69,17 @@ trialstep.1.stateno = 1610
 ```
 
 ### Trials Textbox
-
-> trial.textbox = *trial_textbox* (string) <br>
->> Optionally specified field for textbox to be displayed for the trial.
+> Optionally specified field for textbox to be displayed for the trial.
 > Textboxes can be toggled on and off in the pause menu, or in the screenpack definition file.
 > You can use these textboxes to give the player hints, or teach them about the trial they are performing.
-> You can use \n to have a line return in the text box.
+> Note that `trial.textbox` also has multilingual support.
+>> trial.textbox = *textbox_text* (string) <br>
+>> (optional) trial.textbox.*language_code* = *language_textbox_text* (string) <br>
+>
+> You can use `\n` inside of *textbox_text* to have a line return in the text box.
+> *language_code* uses [ISO 639 language codes](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) such as `en` for English, `ja` for Japanese and `es` for Spanish.
+> If a language is specified in the config for Ikemen GO, or if the language is changed through the Options Menu, Trials Mode will look for a `trials.textbox.*language_code*` that matches the selected language.
+> If a match cannot be found, it will default to `trial.textbox.en`, if found, or `trial.textbox`, if found.
 
 Example:
 
@@ -86,12 +90,18 @@ trial.textbox = 'This is KFM's first trial. Good luck!'
 
 ### Variable-Value Pairs
 
-> [!TIP]
-> Variable-Value Pairs is an **optional** feature that is useful for characters that use grooves or have alternate selectable modes.
-> Using this feature, you can create branching trials for a character, all in a single file.
-> The `trials.def` provided for Warusaki3's CVS Ryu, as an example, has the following branching structure:
-> ![image](https://github.com/user-attachments/assets/4a0f843d-9102-446a-af56-3b2c63d99a5a) <br>
-> With this function, you can create a single trials file for your multi-mode character.
+> [!WARNING]
+> The Variable-Value Pairs functionality is advanced.
+> **It is highly recommended you familiarize yourself with the KFM example `trials.def` before moving to this section.**
+> For the purposes of this section, we use Warusaki3's excellent CVS Ryu, which can be found [here](https://www.mediafire.com/folder/j8srioxidnmi6/CVS). 
+> Thanks to this character's complexity, we can explore advanced functionality of trials mode definition files.
+> A sample `trials.def` meant for Warusaki3's CVS Ryu that you can experiment with is available [here](https://github.com/two4teezee/Ikemen-GO-Sample-Trials-Definition-Files).
+
+Variable-Value Pairs is an **optional** feature that is useful for characters that use grooves or have alternate selectable modes.
+Using this feature, you can create branching trials for a character, all in a single file.
+The `trials.def` provided for Warusaki3's CVS Ryu, as an example, has the following branching structure:
+![image](https://github.com/user-attachments/assets/4a0f843d-9102-446a-af56-3b2c63d99a5a) <br>
+With this function, you can create a single trials file for your multi-mode character.
 
 > [!NOTE]
 > The trials definition file is parsed after round start.
