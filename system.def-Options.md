@@ -128,11 +128,11 @@ Note that the textbox characteristics are the same whether the `trialslayout` is
 > All `textbox` options are optional - if left unspecified, the trial title will not be displayed.
 
 #### textbox.visible
-Specifies whether textboxes default to visible or not. 
-> textbox.visible = *bool* (bool) <br>
-
-Valid arguments are `true` and `false`.
-Defaults to `false` when unspecified.
+> Specifies whether textboxes default to visible or not. 
+>> textbox.visible = *bool* (bool) <br>
+>
+> Valid arguments are `true` and `false`.
+> Defaults to `false` when unspecified.
 #### textbox.pos
 >Places origin for textbox elements. 
 >> textbox.pos = *pos_x, pos_y* (int, int) <br>
