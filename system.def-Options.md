@@ -74,7 +74,7 @@ selscreenpalfx.mul = 100, 100, 100
 selscreenpalfx.add = 0, 0, 0
 ```
 
-### fadein and fadeout
+### fadein / fadeout
 The `fadein` and `fadeout` parameters set the fade when the characters are being repositioned to center stage; therefore, `fadein` and `fadeout` parameters are only used when `trialsresetonsuccess` is set to `true`. 
 These parameters are consistent with all `fadein` and `fadeout` implementations.
 
@@ -110,20 +110,27 @@ fadeout.time = 40
 fadeout.col = {0, 0, 0}
 fadeout.anim = -1
 ```
-### textbox Options
+### textbox
+Trials definition files can specify textbox content on a per-trial basis.
+This feature can be used to share hints about the trial, or include commentary on the current trial.
+These options set the characteristics of the textbox.
+Note that the textbox characteristics are the same whether the `trialslayout` is set to `vertical` or `horizontal`, unlike many of the other options we will review later.
 
 > [!TIP]
-> All trial textbox options are optional.
+> All `textbox` options are optional - if left unspecified, the trial title will not be displayed.
 
+#### textbox.visible
+Specifies whether textboxes default to visible or not. 
 > textbox.visible = *bool* (bool) <br>
->> Specifies whether textboxes default to visible or not. 
-> Valid arguments are `true` and `false`.
+>> Valid arguments are `true` and `false`.
 > Defaults to `false` when unspecified.
-
+#### textbox.pos
+Places origin for textbox elements. 
 > textbox.pos = *pos_x, pos_y* (int, int) <br>
->> Places origin for textbox elements. *pos_x* and *pos_y* are referenced from the top left corner of the window.
+>> *pos_x* and *pos_y* are referenced from the top left corner of the window.
 > Defaults to `0,0` when unspecified.
-
+#### textbox.text
+Specifies all properties for the contents of the textbox.
 > textbox.text.window = *x1*, *y1*, *x2*,*y2* (int, int, int, int)<br>
 > textbox.text.offset = *offset_x, offset_y* (int, int) <br>
 > textbox.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
@@ -133,7 +140,8 @@ fadeout.anim = -1
 >> The 'window' argument specifies a window in which the text is drawn; the coordinates are drawn from `textbox.pos`.
 > Textbox text options support specifying an offset from the top left corner of `textbox.text.window`, a font, a scale for the font, and a font height. 
 > The `textbox.text.drawspeed` option allows for the text to be drawn one character at a time, the *speed* frames between characters.
-
+#### textbox.title
+Optional title for the textbox that is drawn independent of the textbox contents as specified through `textbox.text`.
 > textbox.title.offset = *offset_x, offset_y* (int, int) <br>
 > textbox.title.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
 > textbox.title.text = *string* (string)<br>
@@ -142,15 +150,17 @@ fadeout.anim = -1
 > textbox.title.drawspeed = *speed* (int)<br>
 >> Textbox title options support specifying an offset from `textbox.pos`, a font, a text string for the textbox title, a scale for the font, and a font height. 
 > The `textbox.title.text` option supports `%s` and `%n` arguments to display the trial number and the trial name, respectively.
-
+#### textbox.overlay
+Textbox overlay options support drawing a solid color overlay window with an alpha channel, with coordinates offset from `textbox.pos`.
 > textbox.overlay.visible = *bool* (bool)<br>
 > textbox.overlay.window = *x1*, *y1*, *x2*,*y2* (int, int, int, int)<br>
 > textbox.overlay.col = *r, g, b* (int) <br>
 > textbox.overlay.alpha = *source_alpha, dest_alpha* (int, int) <br>
->> Textbox overlay options support drawing a solid color overlay window with an alpha channel, with coordinates offset from `textbox.pos`.
-> Valid arguments for `textbox.overlay.visible` are `true` and `false`.
+>> Valid arguments for `textbox.overlay.visible` are `true` and `false`.
 > The overlay is drawn under all other elements (`bg`, `front`, `portrait`, and of course `text` and `title`).
-
+#### textbox.bg
+Textbox background element drawn from a specified sprite or animation.
+Drawn behind the textbox contents.
 > textbox.bg.offset = *offset_x, offset_y* (int, int) <br>
 > textbox.bg.anim = *anim_no* (int)<br>
 > textbox.bg.spr = *spr_group, spr_no* (int, int) <br>
@@ -158,7 +168,9 @@ fadeout.anim = -1
 > textbox.bg.facing = *facing* (int) <br>
 > textbox.bg.displaytime = *time* (int)<br>
 >> Textbox background options support all of the usual background options - offset (from `textbox.pos`), animation, sprite, scaling, and displaytime.
-
+#### textbox.front
+Textbox background element drawn from a specified sprite or animation.
+Drawn in front of `textbox.bg` and textbox contents.
 > textbox.front.offset = *offset_x, offset_y* (int, int) <br>
 > textbox.front.anim = *anim_no* (int)<br>
 > textbox.front.spr = *spr_group, spr_no* (int, int)  <br>
@@ -167,15 +179,16 @@ fadeout.anim = -1
 > textbox.front.displaytime = *time* (int)<br>
 >> Textbox `front` background options support all of the usual background options - offset (from `textbox.pos`), animation, sprite, scaling, and displaytime.
 > The `front` element is displayed in front of the `bg` element.
-
+#### textbox.portrait
+The `textbox.portrait` allows drawing a portrait to accompany the textbox contents.
+The portrait can either be sourced from the active character, or from the screenpack.
 > textbox.portrait.source = *source* (string) <br>
 > textbox.portrait.offset = *offset_x, offset_y* (int, int) <br>
 > textbox.portrait.spr = *spr_group, spr_no* (int, int)  <br>
 > textbox.portrait.window = *x1*, *y1*, *x2*,*y2* (int, int, int, int)<br>
 > textbox.portrait.scale = *scale_x, scale_y* (int, int) <br>
 > textbox.portrait.facing = *facing* (int)<br>
->> Textbox portrait options support specifying an offset from `textbox.pos`, a source for the sprite, the sprite number, a window for the portrait, a scale for the portrait, and facing. 
-> The `textbox.portrait.source` option accepts two arguments: `char` or `system`.
+>> The `textbox.portrait.source` option accepts two arguments: `char` or `system`.
 > If `char` is used, the sprite will be pulled from the P1 character.
 > If `system` is used, any sprite from the screenpack can be used as the portrait data.
 > The portrait is drawn with an offset from the `textbox.pos`, but note that the window is also drawn from that same offset - in other words, you can use the window to clip the portrait if desired.
@@ -222,6 +235,7 @@ textbox.portrait.scale = 0.5, 0.5
 ```
 
 ### trialtitle Options
+The `trialtitle` option allows a title for the currently active title to be displayed.
 
 > [!IMPORTANT]
 > In all following trialtitle options, *layout* is either *vertical* or *horizontal*.
@@ -229,12 +243,15 @@ textbox.portrait.scale = 0.5, 0.5
 > Options between vertical and horizontal layouts are identical.
 
 > [!TIP]
-> All trial title options are optional.
+> All `trialtitle` options are optional - if left unspecified, the trial title will not be displayed.
 
+#### trialtitle.*layout*.pos
+Places origin for trial title elements.
 > trialtitle.*layout*.pos = *pos_x, pos_y* (int, int) <br>
->> Places origin for trial title elements. *pos_x* and *pos_y* are referenced from the top left corner of the window.
+>> *pos_x* and *pos_y* are referenced from the top left corner of the window.
 > Defaults to `0,0` when unspecified.
-
+#### trialtitle.*layout*.text
+Specifies characteristics of the text being drawn to spell out the trial's title.
 > trialtitle.*layout*.text.offset = *offset_x, offset_y* (int, int) <br>
 > trialtitle.*layout*.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
 > trialtitle.*layout*.text.text = *string* (string)<br>
@@ -242,7 +259,9 @@ textbox.portrait.scale = 0.5, 0.5
 > trialtitle.*layout*.text.font.height = *font_height* (int)<br>
 >> Trial title text options support specifying an offset from `trialtitle.layout.pos`, a font, a text string to replace the trial name (should it not be provided in the trials definition file), a scale for the font, and a font height. 
 > Notably, the `*.text.text` option allows the user to specify a default trial title string in case the trials definition file does not include a trial name where `%s` returns the trial number.
-
+#### trialtitle.*layout*.bg
+Optional trial title background element drawn from a specified sprite or animation.
+Drawn behind the trial title contents.
 > trialtitle.*layout*.bg.offset = *offset_x, offset_y* (int, int) <br>
 > trialtitle.*layout*.bg.anim = *anim_no* (int)<br>
 > trialtitle.*layout*.bg.spr = *spr_group, spr_no* (int, int)  <br>
@@ -251,7 +270,9 @@ textbox.portrait.scale = 0.5, 0.5
 > trialtitle.*layout*.bg.displaytime = *time* (int)<br>
 >> Trial title background options support all of the usual background options - offset (from `trialtitle.layout.pos`), animation or sprite, scaling, facing, and displaytime.
 > The trial title background element is displayed behind the text.
-
+#### trialtitle.*layout*.front
+Optional trial title background element drawn from a specified sprite or animation.
+Drawn in front of `trialtitle.*layout*.bg` and trial title contents.
 > trialtitle.*layout*.front.offset = *offset_x, offset_y* (int, int) <br>
 > trialtitle.*layout*.front.anim = *anim_no* (int)<br>
 > trialtitle.*layout*.front.spr = *spr_group, spr_no* (int, int)  <br>
@@ -305,20 +326,19 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 ```
 
 ### trialsteps Options
-
-> [!NOTE]
-> These options are set universally for all trialsteps. 
-> They are set for both vertical and horizontal layouts, and affect placement, spacing, and scrolling of all trial steps as described in the next section.
+These options are set universally for all trialsteps.
+Think of it as a single place where positioning will be referenced to for trial steps being drawn on-screen.
+They are set for both vertical and horizontal layouts, and affect placement, spacing, and scrolling of all trial steps as described in the next section.
 
 > [!IMPORTANT]
 > In all following trialsteps options, *layout* is either *vertical* or *horizontal*
 
 > [!TIP]
-> The use of `trialsteps.layout.bg.*` is optional.
-
+> The use of `trialsteps.layout.bg` is optional.
+#### trialsteps.*layout*.pos
+Specifies the origin from which all trial steps are drawn. 
 > trialsteps.*layout*.pos = *pos_x, pos_y* (int, int) <br>
->> Specifies the origin from which all trial steps are drawn. 
-> *pos_x* and *pos_y* are referenced from the top left corner of the window. 
+>> *pos_x* and *pos_y* are referenced from the top left corner of the window. 
 > Defaults to `0,0` when unspecified.
 
 > trialsteps.*layout*.spacing = *space_x, space_y* (int, int) <br>
