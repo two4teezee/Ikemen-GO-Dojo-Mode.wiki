@@ -14,19 +14,6 @@ The `system.def` trials mode example included in the readme only leverages "stoc
 For a complete reference implementation, refer to [readme.md](https://github.com/two4teezee/Ikemen-GO-Trials-Mode/blob/main/README.md). 
 This wiki page provides greater detail on each parameter in that example.
 
-### Quick navigation
-
-- `[Trials Mode]` Options
-- `textbox` Options
-- `trialtitle` Options
-- `trialsteps` Options
-- `upcomingstep`, `currentstep`, and `completedstep` Options
-- `Glyphs`
-- `Trial Counter and Timer`
-- `Trial \"Success\" and \"All Clear\" Banner`
-- `[Trial_Info]` Options
-- `[TrialsBgDef]` Options
-
 ## `[Trials Mode]` Options
 
 ### trialslayout 
@@ -60,7 +47,7 @@ trialsresetonsuccess = true
 > [!TIP]
 > All `selscreenpalfx` settings are optional.
 
-#### `color`
+#### selscreenpalfx.color
 > selscreenpalfx.color = *color* (int)<br>
 >> *color* affects the color level of the palette (applied before invertall, add and mul) - if value is 0, the palette will be greyscale; if value is 256, there is no change in palette; values in between will have an intermediate effect (default: 256, range 0 to 256).
 
