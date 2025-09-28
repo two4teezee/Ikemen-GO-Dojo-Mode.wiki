@@ -79,6 +79,7 @@ The `fadein` and `fadeout` parameters set the fade when the characters are being
 These parameters are consistent with all `fadein` and `fadeout` implementations.
 
 #### fadein.time and fadeeout.time
+
 > [!CAUTION]
 > `fadein.time` and `fadeout.time` must be equal to or greater than 2.
 > This issue may be resolved at a later date.
@@ -242,8 +243,10 @@ The `trialtitle` option allows a title for the currently active title to be disp
 > Trial title options can be separately specified for vertical and horizontal layouts. 
 > Options between vertical and horizontal layouts are identical.
 > Consult the examples section if you find this nomenclature confusing.
+
 > [!TIP]
 > All `trialtitle` options are optional - if left unspecified, the trial title will not be displayed.
+
 #### trialtitle.*layout*.pos
 Places origin for trial title elements.
 > trialtitle.*layout*.pos = *pos_x, pos_y* (int, int) <br>
@@ -328,11 +331,14 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 These options are set universally for all trialsteps.
 Think of it as a single place where positioning will be referenced to for trial steps being drawn on-screen.
 They are set for both vertical and horizontal layouts, and affect placement, spacing, and scrolling of all trial steps as described in the next section.
+
 > [!IMPORTANT]
 > In all following trialsteps options, *layout* is either *vertical* or *horizontal*
 > Consult the examples section if you find this nomenclature confusing.
+
 > [!TIP]
 > The use of `trialsteps.layout.bg` is optional.
+
 #### trialsteps.*layout*.pos
 Specifies the origin from which all trial steps are drawn. 
 > trialsteps.*layout*.pos = *pos_x, pos_y* (int, int) <br>
@@ -403,9 +409,9 @@ trialsteps.horizontal.padding = 10
 ```
 
 ### upcomingstep, currentstep, and completedstep Options
-
-> [!NOTE]
-> Text elements, various background elements, and palfx modifications for those background elements can be specified on a per-step type basis (whether the step is an upcoming step, a current step, or a completed step), and all of those can be defined individually for both vertical and horizontal trial layouts.
+Text elements, various background elements, and palfx modifications for those background elements can be specified on a per-step type basis (whether the step is an upcoming step, a current step, or a completed step), and all of those can be defined individually for both vertical and horizontal trial layouts.
+Note that all offsets are computed from `trialsteps.*layout*.pos` and associated spacing + padding based on which trial step is being drawn.
+This section gives you full configurability of how trials data is presented to the player.
 
 > [!IMPORTANT]
 > In all following trialsteps options, *steptype* is either *upcomingstep*, *currentstep*, or *completedstep*.
@@ -415,24 +421,34 @@ trialsteps.horizontal.padding = 10
 > In all following trialsteps options, *layout* is either *vertical* or *horizontal*.
 > Consult the examples section if you find this nomenclature confusing.
 
+#### *steptype*.vertical.text
+Responsible for drawing the per-step trial text specified in a trials definition file (`trialstep.X.text`). 
+Note that text is only drawn for vertical layouts.
 > *steptype*.vertical.text.offset = *pos_x*, *pos_y* (int, int) <br>
 > *steptype*.vertical.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
 > *steptype*.vertical.text.font.height = *font_height* (int)<br>
 > *steptype*.vertical.text.scale = *scale_x, scale_y* (int, int)
 >> `upcomingstep`, `currentstep` and `completedstep` text options support specifying an offset, a font, a text string to replace the trial name (should it not be provided in the trials definition file), a scale for the font, and a font height. 
-> They are only displayed for vertical trial layouts.
-
+#### *steptype*.*layout*.bg
+In `vertical` trial layouts, text and glyphs are displayed on top of this background element. 
+For `horizontal` trial layouts, the `bg` element is scaled to match the width of the glyphs for that step, plus the padding specified on either side of the glyphs per `trialsteps.horizontal.padding` - therefore, you should select a background element that looks good when stretched. 
+Additionally, for `horizontal` trial layouts, the `bg` element can be bookended by `bg.tail` and `bg.head` elements, as described in the next section.
+Finally, the `palfx` family of parameters can be specified for any `*steptype*.*layout*.bg`, allowing users to easily create highlights/lowlights using a single sprite or anim set.
 > *steptype*.*layout*.bg.offset = *offset_x, offset_y* (int, int) <br>
 > *steptype*.*layout*.bg.spr = *spr_group, spr_no* (int, int) <br>
 > *steptype*.*layout*.bg.anim = *anim_no* (int)<br>
 > *steptype*.*layout*.bg.scale = *scale_x, scale_y* (int, int) <br>
 > *steptype*.*layout*.bg.facing = *facing* (int) <br>
 > *steptype*.*layout*.bg.displaytime = *time* (int)<br>
+> *steptype*.*layout*.bg.palfx.color = *color* (int) <br>
+> *steptype*.*layout*.bg.palfx.invertall = *inv* (int)<br>
+> *steptype*.*layout*.bg.palfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
+> *steptype*.*layout*.bg.palfx.mul = *add_r, add_g, add_b* (int, int, int)<br>
+> *steptype*.*layout*.bg.palfx.add = *mul_r, mul_g, mul_b* (int, int, int)<br>
 >> `upcomingstep`, `currentstep` and `completedstep` background options support all of the usual background options - offsets from `trialstep.layout.pos`, animation, sprite, scaling, facing, and displaytime. 
-> In `vertical` trial layouts, text and glyphs are displayed on top of this background element. 
-> For `horizontal` trial layouts, the `bg` element is scaled to match the width of the glyphs for that step, plus the padding specified on either side of the glyphs per `trialsteps.horizontal.padding` - therefore, you should select a background element that looks good when stretched. 
-> For `horizontal` trial layouts, the `bg` element can be bookended by `bg.tail` and `bg.head` elements, as described below.
-
+#### *steptype*.horizontal.bg.tail / > *steptype*.horizontal.bg.head
+These background elements are drawn left (tail) and right (head) of the `bg` element specified in the section above.
+These elements are optional but can be used to draw arrows, for instance, while allowing the main `bg` element to be specified in a way that it is easily stretchable.
 > *steptype*.horizontal.bg.tail.offset = *offset_x, offset_y* (int, int) <br>
 > *steptype*.horizontal.bg.tail.spr = *spr_group, spr_no* (int, int) <br>
 > *steptype*.horizontal.bg.tail.anim = *anim_no* (int)<br>
@@ -447,12 +463,9 @@ trialsteps.horizontal.padding = 10
 > *steptype*.horizontal.bg.head.displaytime = *time* (int)<br>
 >> `upcomingstep`, `currentstep` and `completedstep` horizontal trial layouts support `tail` and `head` background elements to augment the `bg` elements displayed under the glyphs. 
 > The `tail` and `head` background elements do not need to be the same size, nor do they need to be be present for `horizontal` trial layouts to display properly, but they enable shapes like arrows that maintain the desired shape.
-
-> *steptype*.*layout*.bg.palfx.color = *color* (int) <br>
-> *steptype*.*layout*.bg.palfx.invertall = *inv* (int)<br>
-> *steptype*.*layout*.bg.palfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
-> *steptype*.*layout*.bg.palfx.mul = *add_r, add_g, add_b* (int, int, int)<br>
-> *steptype*.*layout*.bg.palfx.add = *mul_r, mul_g, mul_b* (int, int, int)<br>
+#### *steptype*.*layout*.glyphs.palfx
+Allows the user to leverage the `palfx` family of parameters to highlight or lowlight the glyphs.
+Specifying glyphs will be addressed in the next section, but these options are introduced in this section since shading of the glyphs is likely completely correlated to the *steptype*.
 > *steptype*.*layout*.glyphs.palfx.color = *color* (int) <br>
 > *steptype*.*layout*.glyphs.palfx.invertall = *inv* (int)<br>
 > *steptype*.*layout*.glyphs.palfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
@@ -520,38 +533,42 @@ upcomingstep.horizontal.glyphs.palfx.add = 0, 0, 0
 ```
 
 ### Glyphs
-
-> [!IMPORTANT]
-> In all following glyphs options, *steptype* is either *upcomingstep*, *currentstep*, or *completedstep*.
+The glyphs displayed in Trials Mode are in accordance to the glyphs specified in the screenpack.
+Each trial step has a glyph line associated with it, and these parameters dictate how the glyphs are displayed on a per-step basis.
 
 > [!IMPORTANT]
 > In all following glyphs options, *layout* is either *vertical* or *horizontal*.
+> Consult the examples section if you find this nomenclature confusing.
 
 > [!CAUTION]
 > Usage of glyphs in `horizontal` layouts is currently mandatory. 
 > Using trials definition files that do not have glyphs specified for each trial step will crash Ikemen if trials mode is initialized in `horizontal` mode.
 
+#### glyphs.*layout*.offset
+The offset for the glyphs is in reference to the absolute position of the trial step, which is computed by adding the values of `trialsteps.layout.pos` and the step number times the appropriate `trialsteps.layout.spacing` value.
 > glyphs.*layout*.offset = *offset_x, offset_y* (int, int) <br>
->> The offset for the glyphs is in reference to the absolute position of the trial step, which is computed by adding the values of `trialsteps.layout.pos` and the step number times the appropriate `trialsteps.layout.spacing` value.
-> Defaults to `0,0` if left unspecified.
-
+>> Defaults to `0,0` if left unspecified.
+#### glyphs.*layout*.scale
+Specifies scaling for the glyphs.
 > glyphs.*layout*.scale = *scale_x, scale_y* (int, int) <br>
->> Specifies scaling for the glyphs.
-> Will be overridden for `vertical` layouts if `scalewithtext` is set to `true` (see below).
+>> Will be overridden for `vertical` layouts if `scalewithtext` is set to `true` (see below).
 > Defaults to `1,1` if left unspecified.
-
+#### glyphs.*layout*.spacing
+Specifies the spacing between the glyphs themselves.
 > glyphs.*layout*.spacing = *space_x, space_y* (int, int) <br>
 >> The *space_x* and *space_y* values indicate the spacing between each glyph on a single trial step.
 > Defaults to `0,0` if left unspecified.
-
+#### glyphs.vertical.align
+Specifies alignment of the glyphs with respect to the offset position.
+Only specifiable for vertical layouts as glyphs are always centered on the background element in horizontal layouts.
 > glyphs.vertical.align = *align_val* (int) <br>
 >> Valid *align_val* values are `-1`, `0` and `1` for right, center, and left alignment, respectively.
 > Defaults to `1` if left unspecified.
-> Only specifiable for vertical layouts as glyphs are always centered on the background element in horizontal layouts.
-
+#### glyphs.vertical.scalewithtext
+When enabled, Trials Mode with automatically scale the glyphs according to the selected font height. 
+The `scalewithtext` option is only available for vertical layouts.
 > glyphs.vertical.scalewithtext = *bool* (bool) <br>
->> The `scalewithtext` option is only available for vertical layouts and lets the trial mode scale the glyphs according to the selected font height. 
-> Valid values are `true` or `false` - defaults to `false` when unspecified.
+>> Valid values are `true` or `false` - defaults to `false` when unspecified.
 > Defaults to `false` if left unspecified.
 
 Example:
@@ -570,17 +587,17 @@ glyphs.horizontal.spacing = 0,0
 ```
 
 ### Trial Counter and Timer
-
-> [!NOTE]
-> Trial mode provides a variety of counters and timers that can be displayed to augment the player's experience. 
-> The `trialcounter` can be used to display which trial the player is on, and two timers are made available: `currenttrialtimer` and `totaltrialtimer`. 
-> The purpose of `currenttrialtimer` is to track the time spent on a single trial and it therefore resets every time a new trial is attempted.
-> The purpose of `totaltrialtimer` is to track the time elapsed in the trial mode so far. 
-> Therefore, it is blanked for the remainder of the trial mode session if the currently attempted trial is changed by the player.
+Trial mode provides a variety of counters and timers that can be displayed to augment the player's experience. 
+The `trialcounter` can be used to display which trial the player is on, and two timers are made available: `currenttrialtimer` and `totaltrialtimer`. 
+The purpose of `currenttrialtimer` is to track the time spent on a single trial and it therefore resets every time a new trial is attempted.
+The purpose of `totaltrialtimer` is to track the time elapsed in the trial mode so far. 
+Therefore, it is blanked for the remainder of the trial mode session if the currently attempted trial is changed by the player.
 
 > [!TIP]
 > The use of `trialcounter`, `currenttrialtimer` and `totaltrialtimer` is optional.
 
+#### trialcounter.pos
+Specifies the origin coordinates for `trialcounter`.
 > trialcounter.pos = *pos_x, pos_y* (int, int) <br>
 >> *pos_x* and *pos_y* are referenced from the top left corner of the window. 
 > Defaults to `0,0` when unspecified. 
