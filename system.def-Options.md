@@ -428,6 +428,7 @@ This section gives you full configurability of how trials data is presented to t
 >> *steptype*.vertical.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
 >> *steptype*.vertical.text.font.height = *font_height* (int)<br>
 >> *steptype*.vertical.text.scale = *scale_x, scale_y* (int, int)
+>
 > `upcomingstep`, `currentstep` and `completedstep` text options support specifying an offset, a font, a text string to replace the trial name (should it not be provided in the trials definition file), a scale for the font, and a font height. 
 #### *steptype*.*layout*.bg
 In `vertical` trial layouts, text and glyphs are displayed on top of this background element. 
