@@ -130,6 +130,7 @@ Note that the textbox characteristics are the same whether the `trialslayout` is
 #### textbox.visible
 Specifies whether textboxes default to visible or not. 
 > textbox.visible = *bool* (bool) <br>
+
 Valid arguments are `true` and `false`.
 Defaults to `false` when unspecified.
 #### textbox.pos
