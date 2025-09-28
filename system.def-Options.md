@@ -195,15 +195,16 @@ Note that the textbox characteristics are the same whether the `trialslayout` is
 > Textbox `front` background options support all of the usual background options - offset (from `textbox.pos`), animation, sprite, scaling, and displaytime.
 > The `front` element is displayed in front of the `bg` element.
 #### textbox.portrait
-The `textbox.portrait` allows drawing a portrait to accompany the textbox contents.
-The portrait can either be sourced from the active character, or from the screenpack.
-> textbox.portrait.source = *source* (string) <br>
-> textbox.portrait.offset = *offset_x, offset_y* (int, int) <br>
-> textbox.portrait.spr = *spr_group, spr_no* (int, int)  <br>
-> textbox.portrait.window = *x1*, *y1*, *x2*,*y2* (int, int, int, int)<br>
-> textbox.portrait.scale = *scale_x, scale_y* (int, int) <br>
-> textbox.portrait.facing = *facing* (int)<br>
->> The `textbox.portrait.source` option accepts two arguments: `char` or `system`.
+> The `textbox.portrait` allows drawing a portrait to accompany the textbox contents.
+>The portrait can either be sourced from the active character, or from the screenpack.
+>> textbox.portrait.source = *source* (string) <br>
+>> textbox.portrait.offset = *offset_x, offset_y* (int, int) <br>
+>> textbox.portrait.spr = *spr_group, spr_no* (int, int)  <br>
+>> textbox.portrait.window = *x1*, *y1*, *x2*,*y2* (int, int, int, int)<br>
+>> textbox.portrait.scale = *scale_x, scale_y* (int, int) <br>
+>> textbox.portrait.facing = *facing* (int)<br>
+>
+> The `textbox.portrait.source` option accepts two arguments: `char` or `system`.
 > If `char` is used, the sprite will be pulled from the P1 character.
 > If `system` is used, any sprite from the screenpack can be used as the portrait data.
 > The portrait is drawn with an offset from the `textbox.pos`, but note that the window is also drawn from that same offset - in other words, you can use the window to clip the portrait if desired.
@@ -490,14 +491,15 @@ This section gives you full configurability of how trials data is presented to t
 > `upcomingstep`, `currentstep` and `completedstep` horizontal trial layouts support `tail` and `head` background elements to augment the `bg` elements displayed under the glyphs. 
 > The `tail` and `head` background elements do not need to be the same size, nor do they need to be be present for `horizontal` trial layouts to display properly, but they enable shapes like arrows that maintain the desired shape.
 #### *steptype*.*layout*.glyphs.palfx
-Allows the user to leverage the `palfx` family of parameters to highlight or lowlight the glyphs.
-Specifying glyphs will be addressed in the next section, but these options are introduced in this section since shading of the glyphs is likely completely correlated to the *steptype*.
-> *steptype*.*layout*.glyphs.palfx.color = *color* (int) <br>
-> *steptype*.*layout*.glyphs.palfx.invertall = *inv* (int)<br>
-> *steptype*.*layout*.glyphs.palfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
-> *steptype*.*layout*.glyphs.palfx.mul = *add_r, add_g, add_b* (int, int, int)<br>
-> *steptype*.*layout*.glyphs.palfx.add = *mul_r, mul_g, mul_b* (int, int, int)<br>
->> Both `bg` and `glyphs` for each respective *steptype* (`upcomingstep`, `currentstep` and `completedstep`) can receive `palfx` modifications, allowing for using the same sprites or anims for each *steptype* and simply changing the palette effect. 
+> Allows the user to leverage the `palfx` family of parameters to highlight or lowlight the glyphs.
+> Specifying glyphs will be addressed in the next section, but these options are introduced in this section since shading of the glyphs is likely completely correlated to the *steptype*.
+>> *steptype*.*layout*.glyphs.palfx.color = *color* (int) <br>
+>> *steptype*.*layout*.glyphs.palfx.invertall = *inv* (int)<br>
+>> *steptype*.*layout*.glyphs.palfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
+>> *steptype*.*layout*.glyphs.palfx.mul = *add_r, add_g, add_b* (int, int, int)<br>
+>> *steptype*.*layout*.glyphs.palfx.add = *mul_r, mul_g, mul_b* (int, int, int)<br>
+>
+> Both `bg` and `glyphs` for each respective *steptype* (`upcomingstep`, `currentstep` and `completedstep`) can receive `palfx` modifications, allowing for using the same sprites or anims for each *steptype* and simply changing the palette effect. 
 > Note that for `horizontal` layouts, `bg.palfx` affects `bg`, `tail` and `head` elements.
 > For more detailed descriptions of each options, please refer to the `selscreenpalfx` section.
 
