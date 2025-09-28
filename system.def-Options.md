@@ -43,7 +43,7 @@ trialsresetonsuccess = true
 ```
 
 ### selscreenpalfx
-`selscreenpalfx` affects the Trials Select Screen. 
+Affects portaits diplayed on the Trials Select Screen. 
 Specifying values here will apply the specified palFX characteristics to character portraits for characters **without** a trials definition file.
 
 > [!TIP]
@@ -52,16 +52,16 @@ Specifying values here will apply the specified palFX characteristics to charact
 #### selscreenpalfx.color
 > selscreenpalfx.color = *color* (int)<br>
 >> *color* affects the color level of the palette (applied before invertall, add and mul) - if value is 0, the palette will be greyscale; if value is 256, there is no change in palette; values in between will have an intermediate effect (default: 256, range 0 to 256).
-
+#### selscreenpalfx.invertall
 > selscreenpalfx.invertall = *inv* (int)<br>
 >> If *inv* is non-zero, then the colors in the palette will be inverted (applied before effects of add and mul), creating a "film negative" effect (default: 0, range 0 to 256).
-
+#### selscreenpalfx.sinadd
 > selscreenpalfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
 >> *ampl_r, ampl_g, ampl_b,* and *period* create an additional sine-wave palette addition effect (period specifies the period of the sine wave in game ticks, and the amplitude parameters control the amplitude of the sine wave for the respective components) (default: 0,0,0, range 0 to 256).
-
+#### selscreenpalfx.mul
 > selscreenpalfx.mul = *mul_r, mul_g, mul_b* (int, int, int)<br>
 >> Each add component is added to the appropriate component of the palette, and the result is multiplied by the appropriate mul component divided by 256 (default: 256,256,256, range 0 to 256).
-
+#### selscreenpalfx.add
 > selscreenpalfx.add = *add_r, add_g, add_b* (int, int, int)<br>
 >> See *mul* explanation below.
 
@@ -75,34 +75,31 @@ selscreenpalfx.add = 0, 0, 0
 ```
 
 ### fadein and fadeout
+The `fadein` and `fadeout` parameters set the fade when the characters are being repositioned to center stage; therefore, `fadein` and `fadeout` parameters are only used when `trialsresetonsuccess` is set to `true`. 
+These parameters are consistent with all `fadein` and `fadeout` implementations.
 
-> [!NOTE]
-> The `fadein` and `fadeout` parameters set the fade when the characters are being repositioned to center stage; therefore, `fadein` and `fadeout` parameters are only used when `trialsresetonsuccess` is set to `true`. 
-> These parameters are consistent with all `fadein` and `fadeout` implementations.
-
+#### fadein.time and fadeeout.time
 > [!CAUTION]
 > `fadein.time` and `fadeout.time` must be equal to or greater than 2.
 > This issue may be resolved at a later date.
 
 > fadein.time = *duration* (int)<br>
+> fadeout.time = *duration* (int)<br>
 >> *duration* is the length of time (measured in ticks) to fade the screen in, at the start of the scene. 
 > Note that fadein.time does not affect the ending time of the scene.
 > Defaults to `40` when unspecified.
-
+#### fadein.col and fadeeout.col
 > fadein.col = *r, g, b* (int, int, int)<br>
+> fadeout.col = *r, g, b* (int, int, int)<br>
 >> *r, g, b* represents the R,G and B values of the starting fade color. 
 > Valid values for duration are from 0 (no fade) to the value of end.time. 
 > Valid values for the *r, g, b* triplet are 0,0,0 (fade from black) and 255,255,255 (fade from white) only. 
 > Other fade colors are currently not supported. 
 > Defaults to `0,0,0` (fade from black) when unspecified.
-
+#### fadein.anim and fadeeout.anim
 > fadein.anim = *animno* (int)<br>
->> *animno* optionally specifies an animation for the fade, instead of a color fade as specified by *fadein.col*.
-
-> fadeout.time = *duration* (int)<br>
-> fadeout.col = *r, g, b* (int, int, int)<br>
 > fadeout.anim = *animno* (int)<br>
->> Similar to the fadein parameters, except this fades the scene out.
+>> *animno* optionally specifies an animation for the fade, instead of a color fade as specified by *fadein.col*.
 
 Example:
 ```ini
