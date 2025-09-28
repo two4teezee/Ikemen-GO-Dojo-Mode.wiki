@@ -1,22 +1,37 @@
+## Overview
+
 Using this external module allows full customization of the trials mode in system.def, with sprites in `system.sff` or in `trials.sff`, if so desired. 
 If you are using `trials.sff`, make sure you point to it in the system.def's [Files] section as `trialsbgdef = trials.sff`.
 
 The universal trials mode supports **vertical** trials readouts, and **horizontal** readouts as seen in KOF XIV, among other games. 
-The sample `system.def` included in this file can be configured to support either layouts, but as shown, it is configured to work exclusively with default assets (only uses fonts and stock glyphs, for instance). 
+The sample `system.def` included in this file can be configured to support either layout, but as shown, it is configured to work exclusively with default assets (only uses fonts and stock glyphs, for instance). 
 Below you'll find a brief summary of screenpack features supported by trials mode. 
 For more detail, please consult the example `system.def` templates provided in this file for both vertical and horizontal layouts.
 
 You can make the trials mode look as fancy or as basic as you want. 
-The `system.def` trials mode example included in the readme only leverage "stock" Ikemen fonts and sprites in the most minimal way possible.
+The `system.def` trials mode example included in the readme only leverages "stock" Ikemen fonts and sprites in the most minimal way possible.
 
 For a complete reference implementation, refer to [readme.md](https://github.com/two4teezee/Ikemen-GO-Trials-Mode/blob/main/README.md). 
-This wiki page provides greater detail on each parameters in that example.
+This wiki page provides greater detail on each parameter in that example.
+
+### Quick navigation
+
+- `[Trials Mode]` Options
+- `textbox` Options
+- `trialtitle` Options
+- `trialsteps` Options
+- `upcomingstep`, `currentstep`, and `completedstep` Options
+- `Glyphs`
+- `Trial Counter and Timer`
+- `Trial \"Success\" and \"All Clear\" Banner`
+- `[Trial_Info]` Options
+- `[TrialsBgDef]` Options
 
 ## `[Trials Mode]` Options
 
 ### trialslayout 
 > trialslayout = *layout* (string)<br>
->> Specifies trials layout, valid values for *layout* are 'vertical' or 'horizontal` (default: vertical).
+>> Specifies trials layout. Valid values are `vertical` or `horizontal` (default: `vertical`).
 > This field affects scrolling logic (vertical or line returns conforming to a window parameter defined later) and the manner in which the trials are displayed. 
 > More information on the attributes of vertical and horizontal trial layouts can be found below in the section covering trialstep options.
 
@@ -28,7 +43,7 @@ trialslayout = vertical
 ### trialsresetonsuccess
 > trialsresetonsuccess = *resetbool* (bool)<br>
 >> Specifies whether a fade animation and a reset to center stage is triggered when a trial is completed successfully. 
-> Valid options are 'true' or 'false' (default: false).
+> Valid options are `true` or `false` (default: `false`).
 > When set to `true`, triggers the `fadeout` animation, resets character positions after each trial success (except the final one), then triggers the `fadein` animation. Can be changed in the pause menu.
 
 Example:
@@ -47,16 +62,16 @@ trialsresetonsuccess = true
 
 > selscreenpalfx.color = *color* (int)<br>
 >> *color* affects the color level of the palette (applied before invertall, add and mul) - if value is 0, the palette will be greyscale; if value is 256, there is no change in palette; values in between will have an intermediate effect (default: 256, range 0 to 256).
->
+
 > selscreenpalfx.invertall = *inv* (int)<br>
 >> If *inv* is non-zero, then the colors in the palette will be inverted (applied before effects of add and mul), creating a "film negative" effect (default: 0, range 0 to 256).
->
+
 > selscreenpalfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
 >> *ampl_r, ampl_g, ampl_b,* and *period* create an additional sine-wave palette addition effect (period specifies the period of the sine wave in game ticks, and the amplitude parameters control the amplitude of the sine wave for the respective components) (default: 0,0,0, range 0 to 256).
->
+
 > selscreenpalfx.mul = *mul_r, mul_g, mul_b* (int, int, int)<br>
 >> Each add component is added to the appropriate component of the palette, and the result is multiplied by the appropriate mul component divided by 256 (default: 256,256,256, range 0 to 256).
->
+
 > selscreenpalfx.add = *add_r, add_g, add_b* (int, int, int)<br>
 >> See *mul* explanation below.
 
@@ -83,21 +98,20 @@ selscreenpalfx.add = 0, 0, 0
 >> *duration* is the length of time (measured in ticks) to fade the screen in, at the start of the scene. 
 > Note that fadein.time does not affect the ending time of the scene.
 > Defaults to `40` when unspecified.
->
+
 > fadein.col = *r, g, b* (int, int, int)<br>
 >> *r, g, b* represents the R,G and B values of the starting fade color. 
 > Valid values for duration are from 0 (no fade) to the value of end.time. 
 > Valid values for the *r, g, b* triplet are 0,0,0 (fade from black) and 255,255,255 (fade from white) only. 
 > Other fade colors are currently not supported. 
 > Defaults to `0,0,0` (fade from black) when unspecified.
->
+
 > fadein.anim = *animno* (int)<br>
 >> *animno* optionally specifies an animation for the fade, instead of a color fade as specified by *fadein.col*.
->
+
 > fadeout.time = *duration* (int)<br>
 > fadeout.col = *r, g, b* (int, int, int)<br>
 > fadeout.anim = *animno* (int)<br>
->
 >> Similar to the fadein parameters, except this fades the scene out.
 
 Example:
@@ -116,13 +130,13 @@ fadeout.anim = -1
 
 > textbox.visible = *bool* (bool) <br>
 >> Specifies whether textboxes default to visible or not. 
-> Valid arguments are 'true' and 'false'.
+> Valid arguments are `true` and `false`.
 > Defaults to `false` when unspecified.
->
+
 > textbox.pos = *pos_x, pos_y* (int, int) <br>
->> Places origin for textbox elements. *pos_x* and *pos_y* are referefenced from the top left corner of the window.
+>> Places origin for textbox elements. *pos_x* and *pos_y* are referenced from the top left corner of the window.
 > Defaults to `0,0` when unspecified.
->
+
 > textbox.text.window = *x1*, *y1*, *x2*,*y2* (int, int, int, int)<br>
 > textbox.text.offset = *offset_x, offset_y* (int, int) <br>
 > textbox.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
@@ -130,18 +144,18 @@ fadeout.anim = -1
 > textbox.text.font.height = *font_height* (int)<br>
 > textbox.text.drawspeed = *speed* (int)<br>
 >> The 'window' argument specifies a window in which the text is drawn; the coordinates are drawn from `textbox.pos`.
-> Texbox text options support specifying an offset from the top left corner of `textbox.text.window`, a font, a scale for the font, and a font height. 
+> Textbox text options support specifying an offset from the top left corner of `textbox.text.window`, a font, a scale for the font, and a font height. 
 > The `textbox.text.drawspeed` option allows for the text to be drawn one character at a time, the *speed* frames between characters.
->
+
 > textbox.title.offset = *offset_x, offset_y* (int, int) <br>
 > textbox.title.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
 > textbox.title.text = *string* (string)<br>
 > textbox.title.scale = *scale_x, scale_y* (int, int) <br>
 > textbox.title.font.height = *font_height* (int)<br>
 > textbox.title.drawspeed = *speed* (int)<br>
->> Texbox title options support specifying an offset from `textbox.pos`, a font, a text string for the textbox title, a scale for the font, and a font height. 
+>> Textbox title options support specifying an offset from `textbox.pos`, a font, a text string for the textbox title, a scale for the font, and a font height. 
 > The `textbox.title.text` option supports `%s` and `%n` arguments to display the trial number and the trial name, respectively.
->
+
 > textbox.overlay.visible = *bool* (bool)<br>
 > textbox.overlay.window = *x1*, *y1*, *x2*,*y2* (int, int, int, int)<br>
 > textbox.overlay.col = *r, g, b* (int) <br>
@@ -149,7 +163,7 @@ fadeout.anim = -1
 >> Textbox overlay options support drawing a solid color overlay window with an alpha channel, with coordinates offset from `textbox.pos`.
 > Valid arguments for `textbox.overlay.visible` are `true` and `false`.
 > The overlay is drawn under all other elements (`bg`, `front`, `portrait`, and of course `text` and `title`).
->
+
 > textbox.bg.offset = *offset_x, offset_y* (int, int) <br>
 > textbox.bg.anim = *anim_no* (int)<br>
 > textbox.bg.spr = *spr_group, spr_no* (int, int) <br>
@@ -157,7 +171,7 @@ fadeout.anim = -1
 > textbox.bg.facing = *facing* (int) <br>
 > textbox.bg.displaytime = *time* (int)<br>
 >> Textbox background options support all of the usual background options - offset (from `textbox.pos`), animation, sprite, scaling, and displaytime.
->
+
 > textbox.front.offset = *offset_x, offset_y* (int, int) <br>
 > textbox.front.anim = *anim_no* (int)<br>
 > textbox.front.spr = *spr_group, spr_no* (int, int)  <br>
@@ -166,14 +180,14 @@ fadeout.anim = -1
 > textbox.front.displaytime = *time* (int)<br>
 >> Textbox `front` background options support all of the usual background options - offset (from `textbox.pos`), animation, sprite, scaling, and displaytime.
 > The `front` element is displayed in front of the `bg` element.
->
+
 > textbox.portrait.source = *source* (string) <br>
 > textbox.portrait.offset = *offset_x, offset_y* (int, int) <br>
 > textbox.portrait.spr = *spr_group, spr_no* (int, int)  <br>
 > textbox.portrait.window = *x1*, *y1*, *x2*,*y2* (int, int, int, int)<br>
 > textbox.portrait.scale = *scale_x, scale_y* (int, int) <br>
 > textbox.portrait.facing = *facing* (int)<br>
->> Texbox portrait options support specifying an offset from `textbox.pos`, a source for the sprite, the sprite number, a window for the portrait, a scale for the portrait, and facing. 
+>> Textbox portrait options support specifying an offset from `textbox.pos`, a source for the sprite, the sprite number, a window for the portrait, a scale for the portrait, and facing. 
 > The `textbox.portrait.source` option accepts two arguments: `char` or `system`.
 > If `char` is used, the sprite will be pulled from the P1 character.
 > If `system` is used, any sprite from the screenpack can be used as the portrait data.
@@ -231,9 +245,9 @@ textbox.portrait.scale = 0.5, 0.5
 > All trial title options are optional.
 
 > trialtitle.*layout*.pos = *pos_x, pos_y* (int, int) <br>
->> Places origin for trial title elements. *pos_x* and *pos_y* are referefenced from the top left corner of the window.
+>> Places origin for trial title elements. *pos_x* and *pos_y* are referenced from the top left corner of the window.
 > Defaults to `0,0` when unspecified.
->
+
 > trialtitle.*layout*.text.offset = *offset_x, offset_y* (int, int) <br>
 > trialtitle.*layout*.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
 > trialtitle.*layout*.text.text = *string* (string)<br>
@@ -241,7 +255,7 @@ textbox.portrait.scale = 0.5, 0.5
 > trialtitle.*layout*.text.font.height = *font_height* (int)<br>
 >> Trial title text options support specifying an offset from `trialtitle.layout.pos`, a font, a text string to replace the trial name (should it not be provided in the trials definition file), a scale for the font, and a font height. 
 > Notably, the `*.text.text` option allows the user to specify a default trial title string in case the trials definition file does not include a trial name where `%s` returns the trial number.
->
+
 > trialtitle.*layout*.bg.offset = *offset_x, offset_y* (int, int) <br>
 > trialtitle.*layout*.bg.anim = *anim_no* (int)<br>
 > trialtitle.*layout*.bg.spr = *spr_group, spr_no* (int, int)  <br>
@@ -250,7 +264,7 @@ textbox.portrait.scale = 0.5, 0.5
 > trialtitle.*layout*.bg.displaytime = *time* (int)<br>
 >> Trial title background options support all of the usual background options - offset (from `trialtitle.layout.pos`), animation or sprite, scaling, facing, and displaytime.
 > The trial title background element is displayed behind the text.
->
+
 > trialtitle.*layout*.front.offset = *offset_x, offset_y* (int, int) <br>
 > trialtitle.*layout*.front.anim = *anim_no* (int)<br>
 > trialtitle.*layout*.front.spr = *spr_group, spr_no* (int, int)  <br>
@@ -316,10 +330,10 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 > The use of `trialsteps.layout.bg.*` is optional.
 
 > trialsteps.*layout*.pos = *pos_x, pos_y* (int, int) <br>
->> Specifies the origin from which all trial streps are drawn. 
+>> Specifies the origin from which all trial steps are drawn. 
 > *pos_x* and *pos_y* are referenced from the top left corner of the window. 
 > Defaults to `0,0` when unspecified.
->
+
 > trialsteps.*layout*.spacing = *space_x, space_y* (int, int) <br>
 >> Specifies the spacing between trial steps. 
 > For `vertical` layouts, *space_y* is the vertical spacing between trial steps (setting a non-zero *space_x* will result in a staircase, not recommended). 
@@ -327,21 +341,23 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 > The spacing dictates the absolute position of that trial step's displayed information (name, background elements, glyphs, etc.). 
 > Keep this in mind if you are troubleshooting display errors.
 > Defaults to `0,0` when unspecified.
->
-> trialsteps.*layout*.pos = *x1, y1, x2, y2* (int, int, int, int) <br>
->> Specifies a window in which trial steps can be drawn, reference from top left corner of the window.
-> This display window will be used to create automated scrolling or line returns, depending on the trial layout of choice. 
-> For vertical layouts, based the size of each trial step is based on *pos_y*. 
+
+> trialsteps.*layout*.window = *x1, y1, x2, y2* (int, int, int, int) <br>
+> trialsteps.*layout*.window.withtextbox = *x1, y1, x2, y2* (int, int, int, int) <br>
+>> Specifies a window in which trial steps can be drawn, referenced from top left corner of the window.
+> This display window will be used to create automated scrolling or line returns, depending on the trial layout of choice.
+> Two windows can be specified - one that is used without `textbox` displayed, and one with `textbox` displayed. 
+> For vertical layouts, the size of each trial step is based on *pos_y*. 
 > If the number of steps times *pos_y* exceeds the extent of the window, the scrolling logic will be enabled. 
 > For horizontal layouts, the width of each step (tail and head elements, glyphs width, padding, etc.) is accumulated until the value would exceed the extent of the window, at which point a new row is created.
 > Defaults to `0,0,0,0` when unspecified.
->
+
 > trialsteps.horizontal.padding = *pad* (int) <br>
 >> This value is used in horizontal layouts to create padding between the glyphs for the trial step and the edges of the background elements.
 > Used in `horizontal` layouts only. Sets the padding between glyphs and edges of the background element along the x (horizontal) axis. 
 > Can be set to a negative value without resulting in glitches depending on the type of tail and head background element used.
 > Defaults to `0` when unspecified.
->
+
 > trialsteps.*layout*.bg.offset = *offset_x, offset_y* (int, int) <br>
 > trialsteps.*layout*.bg.spr = *spr_group, spr_no* (int, int) <br>
 > trialsteps.*layout*.bg.anim = *anim_no* (int)<br>
@@ -357,6 +373,7 @@ Example:
 trialsteps.vertical.pos = 140,150
 trialsteps.vertical.spacing = 0,25
 trialsteps.vertical.window = 100,175, 1180,550
+trialsteps.vertical.window.withtextbox = 100,175, 1180,550
 ; trialsteps.vertical.bg.offset = 
 ; trialsteps.vertical.bg.spr = 
 ; trialsteps.vertical.bg.anim = 
@@ -368,6 +385,7 @@ trialsteps.vertical.window = 100,175, 1180,550
 trialsteps.horizontal.pos = 140,175
 trialsteps.horizontal.spacing = 10,10
 trialsteps.horizontal.window = 100,175, 1180,550
+trialsteps.horizontal.window.withtextbox = 100,175, 780,550
 trialsteps.horizontal.padding = 10
 ; trialsteps.horizontal.bg.offset = 
 ; trialsteps.horizontal.bg.spr = 
@@ -394,7 +412,7 @@ trialsteps.horizontal.padding = 10
 > *steptype*.vertical.text.scale = *scale_x, scale_y* (int, int)
 >> `upcomingstep`, `currentstep` and `completedstep` text options support specifying an offset, a font, a text string to replace the trial name (should it not be provided in the trials definition file), a scale for the font, and a font height. 
 > They are only displayed for vertical trial layouts.
->
+
 > *steptype*.*layout*.bg.offset = *offset_x, offset_y* (int, int) <br>
 > *steptype*.*layout*.bg.spr = *spr_group, spr_no* (int, int) <br>
 > *steptype*.*layout*.bg.anim = *anim_no* (int)<br>
@@ -403,9 +421,9 @@ trialsteps.horizontal.padding = 10
 > *steptype*.*layout*.bg.displaytime = *time* (int)<br>
 >> `upcomingstep`, `currentstep` and `completedstep` background options support all of the usual background options - offsets from `trialstep.layout.pos`, animation, sprite, scaling, facing, and displaytime. 
 > In `vertical` trial layouts, text and glyphs are displayed on top of this background element. 
-> For `horizontal` trial layouts, the `bg` element is scaled to match the width of the glyphs for that step, plus the paddin specified on either side of the glyphs per `trialsteps.horizontal.padding` - therefore, you should select a background element that looks good when stretched. 
+> For `horizontal` trial layouts, the `bg` element is scaled to match the width of the glyphs for that step, plus the padding specified on either side of the glyphs per `trialsteps.horizontal.padding` - therefore, you should select a background element that looks good when stretched. 
 > For `horizontal` trial layouts, the `bg` element can be bookended by `bg.tail` and `bg.head` elements, as described below.
->
+
 > *steptype*.horizontal.bg.tail.offset = *offset_x, offset_y* (int, int) <br>
 > *steptype*.horizontal.bg.tail.spr = *spr_group, spr_no* (int, int) <br>
 > *steptype*.horizontal.bg.tail.anim = *anim_no* (int)<br>
@@ -420,7 +438,7 @@ trialsteps.horizontal.padding = 10
 > *steptype*.horizontal.bg.head.displaytime = *time* (int)<br>
 >> `upcomingstep`, `currentstep` and `completedstep` horizontal trial layouts support `tail` and `head` background elements to augment the `bg` elements displayed under the glyphs. 
 > The `tail` and `head` background elements do not need to be the same size, nor do they need to be be present for `horizontal` trial layouts to display properly, but they enable shapes like arrows that maintain the desired shape.
->
+
 > *steptype*.*layout*.bg.palfx.color = *color* (int) <br>
 > *steptype*.*layout*.bg.palfx.invertall = *inv* (int)<br>
 > *steptype*.*layout*.bg.palfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
@@ -507,21 +525,21 @@ upcomingstep.horizontal.glyphs.palfx.add = 0, 0, 0
 > glyphs.*layout*.offset = *offset_x, offset_y* (int, int) <br>
 >> The offset for the glyphs is in reference to the absolute position of the trial step, which is computed by adding the values of `trialsteps.layout.pos` and the step number times the appropriate `trialsteps.layout.spacing` value.
 > Defaults to `0,0` if left unspecified.
->
+
 > glyphs.*layout*.scale = *scale_x, scale_y* (int, int) <br>
 >> Specifies scaling for the glyphs.
 > Will be overridden for `vertical` layouts if `scalewithtext` is set to `true` (see below).
 > Defaults to `1,1` if left unspecified.
->
+
 > glyphs.*layout*.spacing = *space_x, space_y* (int, int) <br>
 >> The *space_x* and *space_y* values indicate the spacing between each glyph on a single trial step.
 > Defaults to `0,0` if left unspecified.
->
+
 > glyphs.vertical.align = *align_val* (int) <br>
 >> Valid *align_val* values are `-1`, `0` and `1` for right, center, and left alignment, respectively.
 > Defaults to `1` if left unspecified.
 > Only specifiable for vertical layouts as glyphs are always centered on the background element in horizontal layouts.
->
+
 > glyphs.vertical.scalewithtext = *bool* (bool) <br>
 >> The `scalewithtext` option is only available for vertical layouts and lets the trial mode scale the glyphs according to the selected font height. 
 > Valid values are `true` or `false` - defaults to `false` when unspecified.
@@ -557,23 +575,23 @@ glyphs.horizontal.spacing = 0,0
 > trialcounter.pos = *pos_x, pos_y* (int, int) <br>
 >> *pos_x* and *pos_y* are referenced from the top left corner of the window. 
 > Defaults to `0,0` when unspecified. 
->
+
 > trialcounter.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
 > trialcounter.scale = *scale_x, scale_y* (int, int) <br>
 > trialcounter.font.height = *font_height* (int)<br>
 >> Set font selection and scale.
->
+
 > trialcounter.text = *tc_string* (string)<br>
 >> Sets the string to be displayed by the trial counter.
 > Accepts two modifiers, `%s` (displays current trial number) and `%t` (displays total number of trials).
->
+
 > trialcounter.allclear.text = *tc_ac_string* (string)<br>
 >> Sets the string to be displayed by the trial counter when all trials have been cleared.
->
+
 > trialcounter.notrialsdata.text = *tc_nt_string* (string)<br>
 >> Sets the string to be displayed by the trial counter when no trials data has been found.
 > Only displayed when a character without a valid trials definition file has been loaded into trials mode.
->
+
 > totaltrialtimer.pos = *pos_x, pos_y* (int, int) <br>
 > totaltrialtimer.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
 > totaltrialtimer.scale = *scale_x, scale_y* (int, int) <br>
@@ -581,7 +599,7 @@ glyphs.horizontal.spacing = 0,0
 > totaltrialtimer.text = *ttt_string* (string)<br>
 >> Sets the string to be displayed by the total trial timer.
 > Accepts one modifier, `%s`, which displays the total trial time.
->
+
 > currenttrialtimer.pos = *pos_x, pos_y* (int, int) <br>
 > currenttrialtimer.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
 > currenttrialtimer.scale = *scale_x, scale_y* (int, int) <br>
@@ -626,7 +644,7 @@ currenttrialtimer.text = "Current Trial: %s"
 > success.snd = *snd_group, snd_no* (int, int)<br>
 > allclear.snd = *snd_group, snd_no* (int, int)  <br>
 >> Sets sound to be played when success or allclear is invoked.
->
+
 > success.text.text = *string* (string) <br>
 > success.text.offset = *offset_x, offset_y* (int, int) <br>
 > success.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
@@ -638,7 +656,7 @@ currenttrialtimer.text = "Current Trial: %s"
 > allclear.text.displaytime = *disp_len* (int) <br>
 > allclear.text.scale = *scale_x, scale_y* (int, int) <br>
 >> Specify text element to be displayed when success or allclear is invoked. Note the `displaytime` field, which will determine how long the text should be displayed for, independent of the animation time (if specified).
->
+
 > success.bg.offset = *offset_x, offset_y* (int, int) <br>
 > success.bg.anim = *anim_no* (int)<br>
 > success.bg.spr = *spr_group, spr_no* (int, int) <br>
@@ -653,7 +671,7 @@ currenttrialtimer.text = "Current Trial: %s"
 > allclear.bg.displaytime = *time* (int)<br>
 >> Success and allclear options support all of the usual background options - offset (from `success.pos` or `allclear.pos`, respectively), animation or sprite, scaling, facing, and displaytime.
 > The background element is displayed behind the text.
->
+
 > success.front.offset = *offset_x, offset_y* (int, int) <br>
 > success.front.anim = *anim_no* (int)<br>
 > success.front.spr = *spr_group, spr_no* (int, int) <br>
@@ -719,10 +737,10 @@ allclear.text.scale	= 3,3
 > This section only describes menu options that are unique to Trials mode.
 
 > [!NOTE]
-> For a full description of the Trials mode Pause Menu Options and their functionality, please refer to the corresponding Wiki page.
+> For a full description of the Trials mode Pause Menu options and their functionality, see [Pause Menu Options](Pause-Menu-Options.md).
 
 > menu.valuename.trialslist = ""
-> menu.valuename.trialdvancement.autoadvance = "Auto-Advance"
+> menu.valuename.trialadvancement.autoadvance = "Auto-Advance"
 > menu.valuename.trialadvancement.repeat = "Repeat"
 > menu.valuename.trialresetonsuccess.yes = "Yes"
 > menu.valuename.trialresetonsuccess.no = "No"
@@ -734,7 +752,7 @@ Example:
 ; If not overridden, values used for [Menu Info] are shared with this group.
 ; Trials specific parameters:
 menu.valuename.trialslist = ""
-menu.valuename.trialdvancement.autoadvance = "Auto-Advance"
+menu.valuename.trialadvancement.autoadvance = "Auto-Advance"
 menu.valuename.trialadvancement.repeat = "Repeat"
 menu.valuename.trialresetonsuccess.yes = "Yes"
 menu.valuename.trialresetonsuccess.no = "No"
