@@ -17,11 +17,11 @@ This wiki page provides greater detail on each parameter in that example.
 ## `[Trials Mode]` Options
 
 ### trialslayout 
-Specifies trials layout display default.
-Trials can be displayed with either a vertical or horizontal layout, and the display mode can be changed in-game if the screenpack supports it.
-
-> trialslayout = *layout* (string)<br>
->> Valid values are `vertical` or `horizontal` (default: `vertical`).
+> Specifies trials layout display default.
+> Trials can be displayed with either a vertical or horizontal layout, and the display mode can be changed in-game if the screenpack supports it.
+>> trialslayout = *layout* (string)<br>
+>
+> Valid values are `vertical` or `horizontal` (default: `vertical`).
 > This field affects scrolling logic (vertical or line returns conforming to a window parameter defined later) and the manner in which the trials are displayed. 
 > More information on the attributes of vertical and horizontal trial layouts can be found below in the section covering trialstep options.
 
@@ -31,10 +31,10 @@ trialslayout = vertical
 ```
 
 ### trialsresetonsuccess
-Specifies whether a fade animation and a reset to center stage is triggered when a trial is completed successfully. 
-
-> trialsresetonsuccess = *resetbool* (bool)<br>
->> Valid options are `true` or `false` (default: `false`).
+> Specifies whether a fade animation and a reset to center stage is triggered when a trial is completed successfully. 
+>> trialsresetonsuccess = *resetbool* (bool)<br>
+>
+> Valid options are `true` or `false` (default: `false`).
 > When set to `true`, triggers the `fadeout` animation, resets character positions after each trial success (except the final one), then triggers the `fadein` animation. Can be changed in the pause menu.
 
 Example:
@@ -45,25 +45,29 @@ trialsresetonsuccess = true
 ### selscreenpalfx
 Affects portaits diplayed on the Trials Select Screen. 
 Specifying values here will apply the specified palFX characteristics to character portraits for characters **without** a trials definition file.
-
 > [!TIP]
 > All `selscreenpalfx` settings are optional.
 
 #### selscreenpalfx.color
-> selscreenpalfx.color = *color* (int)<br>
->> *color* affects the color level of the palette (applied before invertall, add and mul) - if value is 0, the palette will be greyscale; if value is 256, there is no change in palette; values in between will have an intermediate effect (default: 256, range 0 to 256).
+>> selscreenpalfx.color = *color* (int)<br>
+>
+> *color* affects the color level of the palette (applied before invertall, add and mul) - if value is 0, the palette will be greyscale; if value is 256, there is no change in palette; values in between will have an intermediate effect (default: 256, range 0 to 256).
 #### selscreenpalfx.invertall
-> selscreenpalfx.invertall = *inv* (int)<br>
->> If *inv* is non-zero, then the colors in the palette will be inverted (applied before effects of add and mul), creating a "film negative" effect (default: 0, range 0 to 256).
+>> selscreenpalfx.invertall = *inv* (int)<br>
+>
+> If *inv* is non-zero, then the colors in the palette will be inverted (applied before effects of add and mul), creating a "film negative" effect (default: 0, range 0 to 256).
 #### selscreenpalfx.sinadd
-> selscreenpalfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
->> *ampl_r, ampl_g, ampl_b,* and *period* create an additional sine-wave palette addition effect (period specifies the period of the sine wave in game ticks, and the amplitude parameters control the amplitude of the sine wave for the respective components) (default: 0,0,0, range 0 to 256).
+>> selscreenpalfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
+>
+> *ampl_r, ampl_g, ampl_b,* and *period* create an additional sine-wave palette addition effect (period specifies the period of the sine wave in game ticks, and the amplitude parameters control the amplitude of the sine wave for the respective components) (default: 0,0,0, range 0 to 256).
 #### selscreenpalfx.mul
-> selscreenpalfx.mul = *mul_r, mul_g, mul_b* (int, int, int)<br>
->> Each add component is added to the appropriate component of the palette, and the result is multiplied by the appropriate mul component divided by 256 (default: 256,256,256, range 0 to 256).
+>> selscreenpalfx.mul = *mul_r, mul_g, mul_b* (int, int, int)<br>
+>
+> Each add component is added to the appropriate component of the palette, and the result is multiplied by the appropriate mul component divided by 256 (default: 256,256,256, range 0 to 256).
 #### selscreenpalfx.add
-> selscreenpalfx.add = *add_r, add_g, add_b* (int, int, int)<br>
->> See *mul* explanation below.
+>> selscreenpalfx.add = *add_r, add_g, add_b* (int, int, int)<br>
+>
+> See *mul* explanation below.
 
 Example:
 ```ini
@@ -84,23 +88,26 @@ These parameters are consistent with all `fadein` and `fadeout` implementations.
 > `fadein.time` and `fadeout.time` must be equal to or greater than 2.
 > This issue may be resolved at a later date.
 
-> fadein.time = *duration* (int)<br>
-> fadeout.time = *duration* (int)<br>
->> *duration* is the length of time (measured in ticks) to fade the screen in, at the start of the scene. 
+>> fadein.time = *duration* (int)<br>
+>> fadeout.time = *duration* (int)<br>
+>
+> *duration* is the length of time (measured in ticks) to fade the screen in, at the start of the scene. 
 > Note that fadein.time does not affect the ending time of the scene.
 > Defaults to `40` when unspecified.
 #### fadein.col and fadeeout.col
-> fadein.col = *r, g, b* (int, int, int)<br>
-> fadeout.col = *r, g, b* (int, int, int)<br>
->> *r, g, b* represents the R,G and B values of the starting fade color. 
+>> fadein.col = *r, g, b* (int, int, int)<br>
+>> fadeout.col = *r, g, b* (int, int, int)<br>
+>
+> *r, g, b* represents the R,G and B values of the starting fade color. 
 > Valid values for duration are from 0 (no fade) to the value of end.time. 
 > Valid values for the *r, g, b* triplet are 0,0,0 (fade from black) and 255,255,255 (fade from white) only. 
 > Other fade colors are currently not supported. 
 > Defaults to `0,0,0` (fade from black) when unspecified.
 #### fadein.anim and fadeeout.anim
-> fadein.anim = *animno* (int)<br>
-> fadeout.anim = *animno* (int)<br>
->> *animno* optionally specifies an animation for the fade, instead of a color fade as specified by *fadein.col*.
+>> fadein.anim = *animno* (int)<br>
+>> fadeout.anim = *animno* (int)<br>
+>
+> *animno* optionally specifies an animation for the fade, instead of a color fade as specified by *fadein.col*.
 
 Example:
 ```ini
@@ -121,64 +128,71 @@ Note that the textbox characteristics are the same whether the `trialslayout` is
 > All `textbox` options are optional - if left unspecified, the trial title will not be displayed.
 
 #### textbox.visible
-Specifies whether textboxes default to visible or not. 
-> textbox.visible = *bool* (bool) <br>
->> Valid arguments are `true` and `false`.
+> Specifies whether textboxes default to visible or not. 
+>> textbox.visible = *bool* (bool) <br>
+>
+> Valid arguments are `true` and `false`.
 > Defaults to `false` when unspecified.
 #### textbox.pos
-Places origin for textbox elements. 
-> textbox.pos = *pos_x, pos_y* (int, int) <br>
->> *pos_x* and *pos_y* are referenced from the top left corner of the window.
+>Places origin for textbox elements. 
+>> textbox.pos = *pos_x, pos_y* (int, int) <br>
+>
+> *pos_x* and *pos_y* are referenced from the top left corner of the window.
 > Defaults to `0,0` when unspecified.
 #### textbox.text
-Specifies all properties for the contents of the textbox.
-> textbox.text.window = *x1*, *y1*, *x2*,*y2* (int, int, int, int)<br>
-> textbox.text.offset = *offset_x, offset_y* (int, int) <br>
-> textbox.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
-> textbox.text.scale = *scale_x, scale_y* (int, int) <br>
-> textbox.text.font.height = *font_height* (int)<br>
-> textbox.text.drawspeed = *speed* (int)<br>
->> The 'window' argument specifies a window in which the text is drawn; the coordinates are drawn from `textbox.pos`.
+> Specifies all properties for the contents of the textbox.
+>> textbox.text.window = *x1*, *y1*, *x2*,*y2* (int, int, int, int)<br>
+>> textbox.text.offset = *offset_x, offset_y* (int, int) <br>
+>> textbox.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
+>> textbox.text.scale = *scale_x, scale_y* (int, int) <br>
+>> textbox.text.font.height = *font_height* (int)<br>
+>> textbox.text.drawspeed = *speed* (int)<br>
+>
+> The 'window' argument specifies a window in which the text is drawn; the coordinates are drawn from `textbox.pos`.
 > Textbox text options support specifying an offset from the top left corner of `textbox.text.window`, a font, a scale for the font, and a font height. 
 > The `textbox.text.drawspeed` option allows for the text to be drawn one character at a time, the *speed* frames between characters.
 #### textbox.title
-Optional title for the textbox that is drawn independent of the textbox contents as specified through `textbox.text`.
-> textbox.title.offset = *offset_x, offset_y* (int, int) <br>
-> textbox.title.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
-> textbox.title.text = *string* (string)<br>
-> textbox.title.scale = *scale_x, scale_y* (int, int) <br>
-> textbox.title.font.height = *font_height* (int)<br>
-> textbox.title.drawspeed = *speed* (int)<br>
->> Textbox title options support specifying an offset from `textbox.pos`, a font, a text string for the textbox title, a scale for the font, and a font height. 
+> Optional title for the textbox that is drawn independent of the textbox contents as specified through `textbox.text`.
+>> textbox.title.offset = *offset_x, offset_y* (int, int) <br>
+>> textbox.title.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
+>> textbox.title.text = *string* (string)<br>
+>> textbox.title.scale = *scale_x, scale_y* (int, int) <br>
+>> textbox.title.font.height = *font_height* (int)<br>
+>> textbox.title.drawspeed = *speed* (int)<br>
+>
+> Textbox title options support specifying an offset from `textbox.pos`, a font, a text string for the textbox title, a scale for the font, and a font height. 
 > The `textbox.title.text` option supports `%s` and `%n` arguments to display the trial number and the trial name, respectively.
 #### textbox.overlay
-Textbox overlay options support drawing a solid color overlay window with an alpha channel, with coordinates offset from `textbox.pos`.
-> textbox.overlay.visible = *bool* (bool)<br>
-> textbox.overlay.window = *x1*, *y1*, *x2*,*y2* (int, int, int, int)<br>
-> textbox.overlay.col = *r, g, b* (int) <br>
-> textbox.overlay.alpha = *source_alpha, dest_alpha* (int, int) <br>
->> Valid arguments for `textbox.overlay.visible` are `true` and `false`.
+> Textbox overlay options support drawing a solid color overlay window with an alpha channel, with coordinates offset from `textbox.pos`.
+>> textbox.overlay.visible = *bool* (bool)<br>
+>> textbox.overlay.window = *x1*, *y1*, *x2*,*y2* (int, int, int, int)<br>
+>> textbox.overlay.col = *r, g, b* (int) <br>
+>> textbox.overlay.alpha = *source_alpha, dest_alpha* (int, int) <br>
+>
+> Valid arguments for `textbox.overlay.visible` are `true` and `false`.
 > The overlay is drawn under all other elements (`bg`, `front`, `portrait`, and of course `text` and `title`).
 #### textbox.bg
-Textbox background element drawn from a specified sprite or animation.
-Drawn behind the textbox contents.
-> textbox.bg.offset = *offset_x, offset_y* (int, int) <br>
-> textbox.bg.anim = *anim_no* (int)<br>
-> textbox.bg.spr = *spr_group, spr_no* (int, int) <br>
-> textbox.bg.scale = *scale_x, scale_y* (int, int) <br>
-> textbox.bg.facing = *facing* (int) <br>
-> textbox.bg.displaytime = *time* (int)<br>
->> Textbox background options support all of the usual background options - offset (from `textbox.pos`), animation, sprite, scaling, and displaytime.
+> Textbox background element drawn from a specified sprite or animation.
+> Drawn behind the textbox contents.
+>> textbox.bg.offset = *offset_x, offset_y* (int, int) <br>
+>> textbox.bg.anim = *anim_no* (int)<br>
+>> textbox.bg.spr = *spr_group, spr_no* (int, int) <br>
+>> textbox.bg.scale = *scale_x, scale_y* (int, int) <br>
+>> textbox.bg.facing = *facing* (int) <br>
+>> textbox.bg.displaytime = *time* (int)<br>
+>
+> Textbox background options support all of the usual background options - offset (from `textbox.pos`), animation, sprite, scaling, and displaytime.
 #### textbox.front
-Textbox background element drawn from a specified sprite or animation.
-Drawn in front of `textbox.bg` and textbox contents.
-> textbox.front.offset = *offset_x, offset_y* (int, int) <br>
-> textbox.front.anim = *anim_no* (int)<br>
-> textbox.front.spr = *spr_group, spr_no* (int, int)  <br>
-> textbox.front.scale = *scale_x, scale_y* (int, int) <br>
-> textbox.front.facing = *facing* (int) <br>
-> textbox.front.displaytime = *time* (int)<br>
->> Textbox `front` background options support all of the usual background options - offset (from `textbox.pos`), animation, sprite, scaling, and displaytime.
+> Textbox background element drawn from a specified sprite or animation.
+> Drawn in front of `textbox.bg` and textbox contents.
+>> textbox.front.offset = *offset_x, offset_y* (int, int) <br>
+>> textbox.front.anim = *anim_no* (int)<br>
+>> textbox.front.spr = *spr_group, spr_no* (int, int)  <br>
+>> textbox.front.scale = *scale_x, scale_y* (int, int) <br>
+>> textbox.front.facing = *facing* (int) <br>
+>> textbox.front.displaytime = *time* (int)<br>
+>
+> Textbox `front` background options support all of the usual background options - offset (from `textbox.pos`), animation, sprite, scaling, and displaytime.
 > The `front` element is displayed in front of the `bg` element.
 #### textbox.portrait
 The `textbox.portrait` allows drawing a portrait to accompany the textbox contents.
@@ -431,38 +445,40 @@ This section gives you full configurability of how trials data is presented to t
 >
 > `upcomingstep`, `currentstep` and `completedstep` text options support specifying an offset, a font, a text string to replace the trial name (should it not be provided in the trials definition file), a scale for the font, and a font height. 
 #### *steptype*.*layout*.bg
-In `vertical` trial layouts, text and glyphs are displayed on top of this background element. 
-For `horizontal` trial layouts, the `bg` element is scaled to match the width of the glyphs for that step, plus the padding specified on either side of the glyphs per `trialsteps.horizontal.padding` - therefore, you should select a background element that looks good when stretched. 
-Additionally, for `horizontal` trial layouts, the `bg` element can be bookended by `bg.tail` and `bg.head` elements, as described in the next section.
-Finally, the `palfx` family of parameters can be specified for any `*steptype*.*layout*.bg`, allowing users to easily create highlights/lowlights using a single sprite or anim set.
-> *steptype*.*layout*.bg.offset = *offset_x, offset_y* (int, int) <br>
-> *steptype*.*layout*.bg.spr = *spr_group, spr_no* (int, int) <br>
-> *steptype*.*layout*.bg.anim = *anim_no* (int)<br>
-> *steptype*.*layout*.bg.scale = *scale_x, scale_y* (int, int) <br>
-> *steptype*.*layout*.bg.facing = *facing* (int) <br>
-> *steptype*.*layout*.bg.displaytime = *time* (int)<br>
-> *steptype*.*layout*.bg.palfx.color = *color* (int) <br>
-> *steptype*.*layout*.bg.palfx.invertall = *inv* (int)<br>
-> *steptype*.*layout*.bg.palfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
-> *steptype*.*layout*.bg.palfx.mul = *add_r, add_g, add_b* (int, int, int)<br>
-> *steptype*.*layout*.bg.palfx.add = *mul_r, mul_g, mul_b* (int, int, int)<br>
->> `upcomingstep`, `currentstep` and `completedstep` background options support all of the usual background options - offsets from `trialstep.layout.pos`, animation, sprite, scaling, facing, and displaytime. 
+> In `vertical` trial layouts, text and glyphs are displayed on top of this background element. 
+> For `horizontal` trial layouts, the `bg` element is scaled to match the width of the glyphs for that step, plus the padding specified on either side of the glyphs per `trialsteps.horizontal.padding` - therefore, you should select a background element that looks good when stretched. 
+> Additionally, for `horizontal` trial layouts, the `bg` element can be bookended by `bg.tail` and `bg.head` elements, as described in the next section.
+> Finally, the `palfx` family of parameters can be specified for any `*steptype*.*layout*.bg`, allowing users to easily create highlights/lowlights using a single sprite or anim set.
+>> *steptype*.*layout*.bg.offset = *offset_x, offset_y* (int, int) <br>
+>> *steptype*.*layout*.bg.spr = *spr_group, spr_no* (int, int) <br>
+>> *steptype*.*layout*.bg.anim = *anim_no* (int)<br>
+>> *steptype*.*layout*.bg.scale = *scale_x, scale_y* (int, int) <br>
+>> *steptype*.*layout*.bg.facing = *facing* (int) <br>
+>> *steptype*.*layout*.bg.displaytime = *time* (int)<br>
+>> *steptype*.*layout*.bg.palfx.color = *color* (int) <br>
+>> *steptype*.*layout*.bg.palfx.invertall = *inv* (int)<br>
+>> *steptype*.*layout*.bg.palfx.sinadd = *ampl_r, ampl_g, ampl_b, period* (int, int, int, int)<br>
+>> *steptype*.*layout*.bg.palfx.mul = *add_r, add_g, add_b* (int, int, int)<br>
+>> *steptype*.*layout*.bg.palfx.add = *mul_r, mul_g, mul_b* (int, int, int)<br>
+>
+> `upcomingstep`, `currentstep` and `completedstep` background options support all of the usual background options - offsets from `trialstep.layout.pos`, animation, sprite, scaling, facing, and displaytime. 
 #### *steptype*.horizontal.bg.tail / > *steptype*.horizontal.bg.head
-These background elements are drawn left (tail) and right (head) of the `bg` element specified in the section above.
-These elements are optional but can be used to draw arrows, for instance, while allowing the main `bg` element to be specified in a way that it is easily stretchable.
-> *steptype*.horizontal.bg.tail.offset = *offset_x, offset_y* (int, int) <br>
-> *steptype*.horizontal.bg.tail.spr = *spr_group, spr_no* (int, int) <br>
-> *steptype*.horizontal.bg.tail.anim = *anim_no* (int)<br>
-> *steptype*.horizontal.bg.tail.scale = *scale_x, scale_y* (int, int) <br>
-> *steptype*.horizontal.bg.tail.facing = *facing* (int) <br>
-> *steptype*.horizontal.bg.tail.displaytime = *time* (int)<br>
-> *steptype*.horizontal.bg.head.offset = *offset_x, offset_y* (int, int) <br>
-> *steptype*.horizontal.bg.head.spr = *spr_group, spr_no* (int, int) <br>
-> *steptype*.horizontal.bg.head.anim = *anim_no* (int)<br>
-> *steptype*.horizontal.bg.head.scale = *scale_x, scale_y* (int, int) <br>
-> *steptype*.horizontal.bg.head.facing = *facing* (int) <br>
-> *steptype*.horizontal.bg.head.displaytime = *time* (int)<br>
->> `upcomingstep`, `currentstep` and `completedstep` horizontal trial layouts support `tail` and `head` background elements to augment the `bg` elements displayed under the glyphs. 
+> These background elements are drawn left (tail) and right (head) of the `bg` element specified in the section above.
+> These elements are optional but can be used to draw arrows, for instance, while allowing the main `bg` element to be specified in a way that it is easily stretchable.
+>> *steptype*.horizontal.bg.tail.offset = *offset_x, offset_y* (int, int) <br>
+>> *steptype*.horizontal.bg.tail.spr = *spr_group, spr_no* (int, int) <br>
+>> *steptype*.horizontal.bg.tail.anim = *anim_no* (int)<br>
+>> *steptype*.horizontal.bg.tail.scale = *scale_x, scale_y* (int, int) <br>
+>> *steptype*.horizontal.bg.tail.facing = *facing* (int) <br>
+>> *steptype*.horizontal.bg.tail.displaytime = *time* (int)<br>
+>> *steptype*.horizontal.bg.head.offset = *offset_x, offset_y* (int, int) <br>
+>> *steptype*.horizontal.bg.head.spr = *spr_group, spr_no* (int, int) <br>
+>> *steptype*.horizontal.bg.head.anim = *anim_no* (int)<br>
+>> *steptype*.horizontal.bg.head.scale = *scale_x, scale_y* (int, int) <br>
+>> *steptype*.horizontal.bg.head.facing = *facing* (int) <br>
+>> *steptype*.horizontal.bg.head.displaytime = *time* (int)<br>
+>
+> `upcomingstep`, `currentstep` and `completedstep` horizontal trial layouts support `tail` and `head` background elements to augment the `bg` elements displayed under the glyphs. 
 > The `tail` and `head` background elements do not need to be the same size, nor do they need to be be present for `horizontal` trial layouts to display properly, but they enable shapes like arrows that maintain the desired shape.
 #### *steptype*.*layout*.glyphs.palfx
 Allows the user to leverage the `palfx` family of parameters to highlight or lowlight the glyphs.
