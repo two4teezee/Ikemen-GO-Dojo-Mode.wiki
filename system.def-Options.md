@@ -241,10 +241,9 @@ The `trialtitle` option allows a title for the currently active title to be disp
 > In all following trialtitle options, *layout* is either *vertical* or *horizontal*.
 > Trial title options can be separately specified for vertical and horizontal layouts. 
 > Options between vertical and horizontal layouts are identical.
-
+> Consult the examples section if you find this nomenclature confusing.
 > [!TIP]
 > All `trialtitle` options are optional - if left unspecified, the trial title will not be displayed.
-
 #### trialtitle.*layout*.pos
 Places origin for trial title elements.
 > trialtitle.*layout*.pos = *pos_x, pos_y* (int, int) <br>
@@ -329,10 +328,9 @@ trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
 These options are set universally for all trialsteps.
 Think of it as a single place where positioning will be referenced to for trial steps being drawn on-screen.
 They are set for both vertical and horizontal layouts, and affect placement, spacing, and scrolling of all trial steps as described in the next section.
-
 > [!IMPORTANT]
 > In all following trialsteps options, *layout* is either *vertical* or *horizontal*
-
+> Consult the examples section if you find this nomenclature confusing.
 > [!TIP]
 > The use of `trialsteps.layout.bg` is optional.
 #### trialsteps.*layout*.pos
@@ -340,31 +338,33 @@ Specifies the origin from which all trial steps are drawn.
 > trialsteps.*layout*.pos = *pos_x, pos_y* (int, int) <br>
 >> *pos_x* and *pos_y* are referenced from the top left corner of the window. 
 > Defaults to `0,0` when unspecified.
-
+#### trialsteps.*layout*.spacing
+Specifies the spacing between trial steps. 
 > trialsteps.*layout*.spacing = *space_x, space_y* (int, int) <br>
->> Specifies the spacing between trial steps. 
-> For `vertical` layouts, *space_y* is the vertical spacing between trial steps (setting a non-zero *space_x* will result in a staircase, not recommended). 
+>> For `vertical` layouts, *space_y* is the vertical spacing between trial steps (setting a non-zero *space_x* will result in a staircase, not recommended). 
 > For `horizontal` layouts, *space_x* is the spacing between the steps horizontally, while *space_y* is the spacing between rows of steps.
 > The spacing dictates the absolute position of that trial step's displayed information (name, background elements, glyphs, etc.). 
 > Keep this in mind if you are troubleshooting display errors.
 > Defaults to `0,0` when unspecified.
-
+#### trialsteps.*layout*.window
+This display window will be used to create automated scrolling or line returns, depending on the trial layout of choice.
+Two windows can be specified - one that is used without `textbox` displayed, and one with `textbox` displayed. 
 > trialsteps.*layout*.window = *x1, y1, x2, y2* (int, int, int, int) <br>
 > trialsteps.*layout*.window.withtextbox = *x1, y1, x2, y2* (int, int, int, int) <br>
 >> Specifies a window in which trial steps can be drawn, referenced from top left corner of the window.
-> This display window will be used to create automated scrolling or line returns, depending on the trial layout of choice.
-> Two windows can be specified - one that is used without `textbox` displayed, and one with `textbox` displayed. 
-> For vertical layouts, the size of each trial step is based on *pos_y*. 
+>> For vertical layouts, the size of each trial step is based on *pos_y*. 
 > If the number of steps times *pos_y* exceeds the extent of the window, the scrolling logic will be enabled. 
 > For horizontal layouts, the width of each step (tail and head elements, glyphs width, padding, etc.) is accumulated until the value would exceed the extent of the window, at which point a new row is created.
 > Defaults to `0,0,0,0` when unspecified.
-
+#### trialsteps.horizontal.padding
+This value is used in horizontal layouts to create padding between the glyphs for the trial step and the edges of the background elements.
+Used in `horizontal` layouts only.
 > trialsteps.horizontal.padding = *pad* (int) <br>
->> This value is used in horizontal layouts to create padding between the glyphs for the trial step and the edges of the background elements.
-> Used in `horizontal` layouts only. Sets the padding between glyphs and edges of the background element along the x (horizontal) axis. 
-> Can be set to a negative value without resulting in glitches depending on the type of tail and head background element used.
+>> Can be set to a negative value without resulting in glitches depending on the type of tail and head background element used.
 > Defaults to `0` when unspecified.
-
+#### trialsteps.*layout*.bg
+Optional background element drawn from a specified sprite or animation behind all trial steps.
+Useful if you want to make it appear as through the trial steps are being drawn in a box, for instance.
 > trialsteps.*layout*.bg.offset = *offset_x, offset_y* (int, int) <br>
 > trialsteps.*layout*.bg.spr = *spr_group, spr_no* (int, int) <br>
 > trialsteps.*layout*.bg.anim = *anim_no* (int)<br>
@@ -409,9 +409,11 @@ trialsteps.horizontal.padding = 10
 
 > [!IMPORTANT]
 > In all following trialsteps options, *steptype* is either *upcomingstep*, *currentstep*, or *completedstep*.
+> Consult the examples section if you find this nomenclature confusing.
 
 > [!IMPORTANT]
 > In all following trialsteps options, *layout* is either *vertical* or *horizontal*.
+> Consult the examples section if you find this nomenclature confusing.
 
 > *steptype*.vertical.text.offset = *pos_x*, *pos_y* (int, int) <br>
 > *steptype*.vertical.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
