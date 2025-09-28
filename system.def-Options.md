@@ -422,13 +422,13 @@ This section gives you full configurability of how trials data is presented to t
 > Consult the examples section if you find this nomenclature confusing.
 
 #### *steptype*.vertical.text
-Responsible for drawing the per-step trial text specified in a trials definition file (`trialstep.X.text`). 
-Note that text is only drawn for vertical layouts.
-> *steptype*.vertical.text.offset = *pos_x*, *pos_y* (int, int) <br>
-> *steptype*.vertical.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
-> *steptype*.vertical.text.font.height = *font_height* (int)<br>
-> *steptype*.vertical.text.scale = *scale_x, scale_y* (int, int)
->> `upcomingstep`, `currentstep` and `completedstep` text options support specifying an offset, a font, a text string to replace the trial name (should it not be provided in the trials definition file), a scale for the font, and a font height. 
+> Responsible for drawing the per-step trial text specified in a trials definition file (`trialstep.X.text`). 
+> Note that text is only drawn for vertical layouts.
+>> *steptype*.vertical.text.offset = *pos_x*, *pos_y* (int, int) <br>
+>> *steptype*.vertical.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
+>> *steptype*.vertical.text.font.height = *font_height* (int)<br>
+>> *steptype*.vertical.text.scale = *scale_x, scale_y* (int, int)
+> `upcomingstep`, `currentstep` and `completedstep` text options support specifying an offset, a font, a text string to replace the trial name (should it not be provided in the trials definition file), a scale for the font, and a font height. 
 #### *steptype*.*layout*.bg
 In `vertical` trial layouts, text and glyphs are displayed on top of this background element. 
 For `horizontal` trial layouts, the `bg` element is scaled to match the width of the glyphs for that step, plus the padding specified on either side of the glyphs per `trialsteps.horizontal.padding` - therefore, you should select a background element that looks good when stretched. 
