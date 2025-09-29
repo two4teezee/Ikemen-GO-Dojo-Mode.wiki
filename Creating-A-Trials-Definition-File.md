@@ -68,7 +68,7 @@ trialstep.1.glyphs = _DSB^LP
 trialstep.1.stateno = 1610
 ```
 
-### Trials Textbox
+#### trial.textbox
 > Optionally specified field for textbox to be displayed for the trial.
 > Textboxes can be toggled on and off in the pause menu, or in the screenpack definition file.
 > You can use these textboxes to give the player hints, or teach them about the trial they are performing.
@@ -88,7 +88,7 @@ Example:
 trial.textbox = 'This is KFM's first trial. Good luck!'
 ```
 
-### Variable-Value Pairs
+#### trial.validforvarvalpairs
 
 > [!WARNING]
 > The Variable-Value Pairs functionality is advanced.
@@ -107,13 +107,16 @@ With this function, you can create a single trials file for your multi-mode char
 > The trials definition file is parsed after round start.
 > Trials which do not meet the desired variable-value pair are parsed out after round start, and will not be accessible until the trials session is restarted. 
 
-> trial.validforvarvalpairs = *var_1*, *val_1*, *val_2*, *var_2*, ... *var_n*, *val_n* (int, int) <br>
->> Will show the trial only if any number of variables are set to the corresponding value.
->> *var_n* is the variable number, while *val_n* is the value of the variable for which the trial should be displayed.
->> Note the order in which variable-value pairs are specified.
->>
->> Optionally, multiple values can be specified for a single variable, acting as an "OR" statement.
->> Values should be separated by the "|" character, as demonstrated below.
+> Use this option to show a trial only when specific variable values are met.
+> Used for characters with grooves or multiple modes selected before the start of a match.
+>> trial.validforvarvalpairs = *var_1*, *val_1*, *val_2*, *var_2*, ... *var_n*, *val_n* (int, int) <br>
+>
+> Will show the trial only if any number of variables are set to the corresponding value.
+> *var_n* is the variable number, while *val_n* is the value of the variable for which the trial should be displayed.
+> Note the order in which variable-value pairs are specified.
+>
+> Optionally, multiple valid values can be specified for a single variable, acting as an "OR" statement.
+> Values should be separated by the "|" character, as demonstrated below.
 
 Example:
 
@@ -123,7 +126,7 @@ Example:
 trial.showforvarvalpairs = 12, 0
 
 trialstep.1.text 		= Shinkuu Hadoken
-trialstep.1.glyphs 	    = _QCF_QCF_+^P
+trialstep.1.glyphs 	    = _QCF_QCF^P
 trialstep.1.stateno 	= 7300
 trialstep.1.isproj      = true
 
@@ -132,46 +135,67 @@ trialstep.1.isproj      = true
 trial.showforvarvalpairs = 12, 0, 20, 0|2|4|5|6
 
 trialstep.1.text = Shin Shoryuken (Close)
-trialstep.1.glyphs = _QCF_QCF_+^K^K
+trialstep.1.glyphs = _QCF_QCF^K
 trialstep.1.stateno = 3500, 3501
 ```
-### `trialstep` Options and a Discussion on `trialstep`
-
+### `trialstep` Options
 Trial steps are the lifeblood of a trials definition.
 They define each step that must be fulfilled for the trial to be completed successfully.
 There is a wide gamut of trial step options that allow users to cover just about every scenario for a trial; of course, if you use the trials mode for your custome game, it is possible that you would need to implement additional functionality not captured in these options.
-Please consult the following section carefully and take a look at the examples, which provide ideas on how each field can be used to achieve your objectives.
+Please consult this section carefully and take a look at the examples, which provide ideas on how each field can be used to achieve your objectives.
+The table below provides a simple cheat sheet on the different trialstep options.
+
+| Option Name                       | Description                                              | Mandatory? | Microsteps? | 'OR' Operand? | Default Value |
+| --------------------------------- | -------------------------------------------------------- | ---------- | ----------- | ------------- | ------------- |
+| `trialstep.X.text`                | Trial step description                                   | No         | N/A         | No            | ""            |
+| `trialstep.X.glyphs`              | Glyphs for trial step                                    | Yes        | N/A         | No            | N/A           |
+| `trialstep.X.stateno`             | State number(s) to be checked to pass trial step         | Yes        | Yes         | Yes           | N/A           |
+| `trialstep.X.animno`              | Animation number(s) to be checked to pass trial step     | No         | Yes         | Yes           | `nil`         |
+| `trialstep.X.hitcount`            | Hit count to pass trial step. Can be set to 0            | No         | Yes         | No            | `1`           |
+| `trialstep.X.isthrow`             | Flags whether the trial step is a throw                  | No         | Yes         | No            | `false`       |
+| `trialstep.X.iscounterhit`        | Flags whether the trial step is a counter hit            | No         | Yes         | No            | `false`       |
+| `trialstep.X.ishelper`            | Flags whether the trial step is a hit from a helper      | No         | Yes         | No            | `false`       |
+| `trialstep.X.isproj`              | Flags whether the trial step is a projectile             | No         | Yes         | No            | `false`       |
+| `trialstep.X.validforvalvarpairs` | Checks variable/value pairs to pass trial step           | No         | No          | Yes           | `nil`         |
+| `trialstep.X.validfortickcount`   | Retains trial step validity for the specified tick count | No         | Yes         | No            | `nil`         |
 
 > [!TIP]
-> In nearly every field option, you will see that you can specify a single value, or a set of comma-separated values.
-> This capability is called "microsteps" and allows you to specify multiple states, animation numbers, etc. in a single trial step. 
+> Most trialstep options are not mandatory, meaning they don't have to be specified.
+> If they are not specified, the default will be used by Trials Mode for that trial step.
+
+> [!TIP]
+> For options that support Microsteps, you can specify a single value, or a set of comma-separated values.
+> This capability allows you to specify a sequence of states, animation numbers, etc. in a single trial step. 
 > This can be useful for chains, target combos, or multi-hit/multi-part moves that you would prefer to be considered in a single step.
 > Note that using this capability will require all other specified comma-separable fields for that trial step to also use comma-separated values.
 > It might sound a little weird here, but check out the examples and it will all make sense!
 
+> [!TIP]
+> For some trialsteps options, the 'OR' operand (specified using the `|` character) can be used to allow a trialstep to be met by multiple different values.
+> This capability is useful for normal moves that have different state or animation numbers based on the strength of the button used, but where trial success is not dependent on that button strength.
+> Examples will be provided throughout.
 
-#### `trialstep.X.text` and `trialstep.X.glyphs`
-
-> [!IMPORTANT]
-> It is highly recommended that the `trialstep.X.text` and `trialstep.X.glyphs` fields be included with each `trialstep` to maximize compatibility.
-> However, they are technically optional fields.
-> Note that `trialstep.X.glyphs` is **mandatory** for horizontal layouts.
-
-> trialstep.X.text = *trialstep_name* (string) <br>
->> Optionally specified field for text to be displayed for the trial step.
-> Only displayed in vertical trials layout.
+#### `trialstep.X.text`
+> Optional field for text to be displayed for the trial step.
+>> trialstep.X.text = *trialstep_name* (string) <br>
 >
-> trialstep.X.glyphs = *glyph_string* (string) <br>
->> Same syntax as movelist glyphs. 
+> Only displayed in vertical trials layout.
+
+#### `trialstep.X.glyphs`
+> **Mandatory** field for glyphs associated with the trial step.
+>> trialstep.X.glyphs = *glyph_string* (string) <br>
+>
+> Same syntax as movelist glyphs. 
 > Glyphs are displayed in vertical and horizontal trials layouts.
 > See Ikemen-GO's [glyph documentation](https://github.com/ikemen-engine/Ikemen-GO/wiki/Miscellaneous-info#movelists) for syntax.
 
 #### `trialstep.X.stateno` 
-
-> trialstep.X.stateno = *stateno* (integer or comma-separated integers) <br>
->> **Mandatory** field which specifies the state the player, projectile, or helper is in during the trialstep.
->> The state number is the primary verification vehicle for each trialstep, and is therefore a mandatory field.
->> All other options presented from here on out can be thought of as "modifiers" to this monitored state.
+> **Mandatory** field specifying a state that has to be met for the trial step to be passed.
+>> trialstep.X.stateno = *stateno* (integer or comma-separated integers) <br>
+>
+> Specifies the state the player, projectile, or helper is in during the trialstep.
+> The state number is the primary verification vehicle for each trialstep, and is therefore a mandatory field.
+> All other options presented from here on out can be thought of as "modifiers" to this monitored state.
 
 Example:
 
@@ -184,17 +208,13 @@ trialstep.1.stateno = 200
 [TrialDef, Standing Punch Chain]
 trialstep.1.text = Standing Light to Strong Punch Chain		
 trialstep.1.glyphs = ^X_-^Y			
-trialstep.1.stateno = 200, 210
+trialstep.1.stateno = 200, 210 ;Microstep example
 
 [TrialDef, Shoryuken]
 trialstep.1.text = Shoryuken
 trialstep.1.glyphs = _DSF^P		
-trialstep.1.stateno = 1200
+trialstep.1.stateno = 1200|1210|1220 ;'OR' operand example
 ```
-
-> [!NOTE]
-> The syntax for `trialstep` options is to include the `trialstep.` lead-in followed by the trial step number, then the option.
-> The options specified for that trialstep are only valid for that trialstep.
 
 #### `trialstep.X.animno`
 
