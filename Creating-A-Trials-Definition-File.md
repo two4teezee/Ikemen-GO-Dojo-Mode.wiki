@@ -117,38 +117,49 @@ Using this feature, you can create branching trials for a character, all in a si
 The `trials.def` provided for Warusaki3's CVS Ryu, as an example, has the following branching structure:
 ```mermaid
 flowchart TD
-id1[Hadoken] --> id2[Shakunetsu Hadoken];
-id2 --> id3[Tatsumaki Senpuu Kyaku];
-id3 --> id4[Shoryuken];
-id4 -- Ryu --> id5[Shinkuu Hadoken];
-id4 -- Evil Ryu --> id6[Ashura Senku];
-id5 --> id7[Shinkuu Tatsumaki Senpuu Kyaku];
-id7 -- C, P, N, K and EX-Groove --> id8[Close Shin Shoryuken];
-id7 -- S-Groove --> id27[Close Shin Shoryuken]
-id27 --> id14
-id6 --> id9[Shinkuu Hadoken];
-id9 --> id10[Metsu Goshoryu];
-id10 -- C, P, N, K and EX-Groove --> id11[Denjin Hadoken]
-id10 -- S-Groove --> id25[Denjin Hadoken]
-id25 --> id26[Shun Goku Satsu]
-id11 --> id12[Shun Goku Satsu]
-id12 --> id13[Evil Ryu Target Combo]
-id26 --> id13
-id10 -- A-Groove --> id13
-id13 --> id14[Crouching Links Into Hadoken]
-id7 -- A-Groove --> id14
-id8 --> id14
-id14 --> id15[Crouching Light to Heavy Punch Link]
-id15 -- Ryu --> id16[Crouching LK Confirm]
-id15 -- Evil Ryu --> id17[Crouching LK Confirm]
-id17 --> id24[Air Tatsu Combo]
-id16 --> id18[Crouching Links Into Shinkuu Hadoken]
-id18 --> id19[Cross-Up Combo Into Shoryuken]
-id24 --> id19
-id19 -- Ryu, C-Groove --> id20[C-Groove Level 2 Shinkuu Hadoken Cancel]
-id19 -- Ryu, A-Groove --> id21[A-Groove Normal Ryu Ground Starter Custom]
-id19 -- Ryu, P-Groove --> id22[P-Groove Super Cancel Combo]
-id22 --> id23[P-Groove Super Cancel Corner Combo]
+id0[Hadoken] --> id1[Shakunetsu Hadoken]
+id1 --> id2[Tatsumaki Senpuu Kyaku]
+id2 --> id3[Shoryuken]
+
+id3 -- Ryu --> id0.1[Shinkuu Hadoken]
+id0.1 --> id0.2[Shinkuu Tatsumaki Senpuu Kyaku]
+id0.2 -- C, P, N, K and EX-Groove --> id0.2.1[Close Shin Shoryuken]
+id0.2 -- S-Groove --> id0.2.2[Close Shin Shoryuken]
+id0.2.1 --> id0.3.1[Crouching Links Into Hadoken]
+id0.2.2 --> id0.3.1[Crouching Links Into Hadoken]
+id0.3.1 --> id0.3.2[Crouching Light to Heavy Punch Link]
+id0.3.2 -- Ryu, C-Groove --> id0.4.1[C-Groove Level 2 Shinkuu Hadoken Cancel]
+id0.3.2 -- Ryu, A-Groove --> id0.4.2[A-Groove Normal Ryu Ground Starter Custom]
+id0.3.2 -- Ryu, P-Groove --> id0.4.3[P-Groove Super Cancel Combo]
+id0.3.2 -- Ryu, S-Groove --> id0.4.4[S-Groove Combo]
+id0.3.2 -- Ryu, N-Groove --> id0.4.5[N-Groove Combo]
+id0.3.2 -- Ryu, K-Groove --> id0.4.6[K-Groove Combo]
+id0.3.2 -- Ryu, EX-Groove --> id0.4.7[EX-Groove Combo]
+id0.4.3 --> id0.5.3[P-Groove Super Cancel Corner Combo]
+id0.5.3 --> id0.5.4[stuff]
+
+
+id3 -- Evil Ryu --> id10.1[Ashura Senku];
+id10.1 --> id10.2[Shinkuu Hadoken];
+id10.2 --> id10.3[Metsu Goshoryu];
+id10.3 -- C, P, N, K and EX-Groove --> id10.4.1[Denjin Hadoken]
+id10.3 -- S-Groove --> id10.4.2[Denjin Hadoken]
+id10.4.1 --> id10.5.1[Shun Goku Satsu]
+id10.4.2 --> id10.5.2[Shun Goku Satsu]
+id10.5.1 --> id10.6[Evil Ryu Target Combo]
+id10.5.2 --> id10.6
+id10.3 -- A-Groove --> id10.6
+id10.6 --> id10.7[Crouching Light to Heavy Punch Link]
+id10.7 --> id10.8[Crouching LK Confirm]
+id10.8 --> id10.9[Air Tatsu Combo]
+
+id10.9 -- Evil Ryu, C-Groove --> id10.10.1[C-Groove Level 2 Shinkuu Hadoken Cancel]
+id10.9 -- Evil Ryu, A-Groove --> id10.11.1[A-Groove Normal Ryu Ground Starter Custom]
+id10.9 -- Evil Ryu, P-Groove --> id10.12.1[P-Groove Super Cancel Combo]
+id10.9 -- Evil Ryu, S-Groove --> id10.13.1[S-Groove Combo]
+id10.9 -- Evil Ryu, N-Groove --> id10.14.1[N-Groove Combo]
+id10.9 -- Evil Ryu, K-Groove --> id10.15.1
+id10.9 -- Evil Ryu, EX-Groove --> id10.16.1
 ```
 With this function, you can create a single trials file for your multi-mode character.
 
