@@ -115,7 +115,41 @@ trial.p1life = 100
 Variable-Value Pairs is an **optional** feature that is useful for characters that use grooves or have alternate selectable modes.
 Using this feature, you can create branching trials for a character, all in a single file.
 The `trials.def` provided for Warusaki3's CVS Ryu, as an example, has the following branching structure:
-![image](https://github.com/user-attachments/assets/4a0f843d-9102-446a-af56-3b2c63d99a5a) <br>
+```mermaid
+flowchart TD
+id1[Hadoken] --> id2[Shakunetsu Hadoken];
+id2 --> id3[Tatsumaki Senpuu Kyaku];
+id3 --> id4[Shoryuken];
+id4 -- Ryu --> id5[Shinkuu Hadoken];
+id4 -- Evil Ryu --> id6[Ashura Senku];
+id5 --> id7[Shinkuu Tatsumaki Senpuu Kyaku];
+id7 -- C, P, N, K and EX-Groove --> id8[Close Shin Shoryuken];
+id7 -- S-Groove --> id27[Close Shin Shoryuken]
+id27 --> id14
+id6 --> id9[Shinkuu Hadoken];
+id9 --> id10[Metsu Goshoryu];
+id10 -- C, P, N, K and EX-Groove --> id11[Denjin Hadoken]
+id10 -- S-Groove --> id25[Denjin Hadoken]
+id25 --> id26[Shun Goku Satsu]
+id11 --> id12[Shun Goku Satsu]
+id12 --> id13[Evil Ryu Target Combo]
+id26 --> id13
+id10 -- A-Groove --> id13
+id13 --> id14[Crouching Links Into Hadoken]
+id7 -- A-Groove --> id14
+id8 --> id14
+id14 --> id15[Crouching Light to Heavy Punch Link]
+id15 -- Ryu --> id16[Crouching LK Confirm]
+id15 -- Evil Ryu --> id17[Crouching LK Confirm]
+id17 --> id24[Air Tatsu Combo]
+id16 --> id18[Crouching Links Into Shinkuu Hadoken]
+id18 --> id19[Cross-Up Combo Into Shoryuken]
+id24 --> id19
+id19 -- Ryu, C-Groove --> id20[C-Groove Level 2 Shinkuu Hadoken Cancel]
+id19 -- Ryu, A-Groove --> id21[A-Groove Normal Ryu Ground Starter Custom]
+id19 -- Ryu, P-Groove --> id22[P-Groove Super Cancel Combo]
+id22 --> id23[P-Groove Super Cancel Corner Combo]
+```
 With this function, you can create a single trials file for your multi-mode character.
 
 > [!NOTE]
