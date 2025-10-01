@@ -88,6 +88,21 @@ Example:
 trial.textbox = 'This is KFM's first trial. Good luck!'
 ```
 
+#### trial.p1life and trial.p2life
+> Optionally specified field to set P1 and/or P2's life to a desired value for that trial.
+> This is particularly useful for characters that have access to special moves or features with low life totals, or to demonstrate the damage potential of certain combos.
+>> trial.p1life = *p1_life_value* (integer)
+> trial.p2life = *p2_life_value* (integer)
+>
+> *p1_life_value* and *p2_life_value* are integer values for the life points that should be set.
+> This is an absolute value, not a percentage.
+> When these optional fields are not specified, P1 and P2 are set to their max life values.
+
+```ini
+[TrialDef, KFM's Critical Life Super]
+trial.p1life = 100
+```
+
 #### trial.validforvarvalpairs
 
 > [!WARNING]
@@ -138,6 +153,7 @@ trialstep.1.text = Shin Shoryuken (Close)
 trialstep.1.glyphs = _QCF_QCF^K
 trialstep.1.stateno = 3500, 3501
 ```
+
 ### `trialstep` Options
 Trial steps are the lifeblood of a trials definition.
 They define each step that must be fulfilled for the trial to be completed successfully.
@@ -177,9 +193,14 @@ The table below provides a simple cheat sheet on the different trialstep options
 
 #### `trialstep.X.text`
 > Optional field for text to be displayed for the trial step.
->> trialstep.X.text = *trialstep_name* (string) <br>
+> Note that `trialstep.X.text` has optional multilingual support.
+>> trialstep.X.text = *trialstep_text* (string) <br>
+> trialste.X.text.*language_code* = *trialstep_lang_text* (string) <br>
 >
 > Only displayed in vertical trials layout.
+> *language_code* uses [ISO 639 language codes](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) such as `en` for English, `ja` for Japanese and `es` for Spanish.
+> If a language is specified in the config for Ikemen GO, or if the language is changed through the Options Menu, Trials Mode will look for a `trialstep.X.text.*language_code*` that matches the selected language.
+> If a match cannot be found, it will default to `trialstep.X.text.en`, if found, or `trialstep.X.text`, if found.
 
 #### `trialstep.X.glyphs`
 > **Mandatory** field for glyphs associated with the trial step.
@@ -211,17 +232,18 @@ trialstep.1.glyphs = ^X_-^Y
 trialstep.1.stateno = 200, 210 ;Microstep example
 
 [TrialDef, Shoryuken]
-trialstep.1.text = Shoryuken
+trialstep.1.text.en = Shoryuken ;English text
+trialstep.1.text.ja = 昇龍拳 ;Japanese text
 trialstep.1.glyphs = _DSF^P		
 trialstep.1.stateno = 1200|1210|1220 ;'OR' operand example
 ```
 
 #### `trialstep.X.animno`
-
-> trialstep.X.animno = *animno* (integer or comma-separated integers) <br>
->> **Optional** field which specifies the animation the player, projectile, or helper is in during the trialstep.
->> Specifying the animation of the trial step can help differentiate for moves of varying strengths as they generally share state numbers.
->> If unspecified, the animation number is not checked for trial validity.
+> **Optional** field which specifies the animation the player, projectile, or helper is in during the trialstep.
+>> trialstep.X.animno = *animno* (integer or comma-separated integers) <br>
+>
+> Specifying the animation of the trial step can help differentiate for moves of varying strengths as they generally share state numbers.
+> If unspecified, the animation number is not checked for trial validity.
 
 Example: 
 
@@ -240,38 +262,34 @@ trialstep.1.animno = 1120
 ```
 
 #### `trialstep.X.hitcount`
-
-> trialstep.X.hitcount = *numofhits* (integer or comma-separated integers) <br>
->> **Optional** field which specifies the number of hits for the trial step.
->> An important feature if you want to guarantee that a trial step only is valid if a *minimum* number of hits is met.
->> Can also be set to `0` for moves that do not hit, such as taunts, teleports, etc.
->> If unspecified, assumes that the trialstep or each microstep has a hitcount of 1.
+> **Optional** field which specifies the number of hits for the trial step.
+> Can be set to `0` for moves that do not hit, such as taunts, teleports, etc.
+>> trialstep.X.hitcount = *numofhits* (integer or comma-separated integers) <br>
+>
+> An important feature if you want to guarantee that a trial step only is valid if a *minimum* number of hits is met.
+> Can also be set to `0` for moves that do not hit, such as taunts, teleports, etc.
+> If unspecified, assumes that the trialstep or each microstep has a hitcount of 1.
 
 Example: 
 
 ```ini
 [TrialDef, Ashura Senku]
+trial.showforvarvalpairs = 12, 10
+
 trialstep.1.text = Ashura Senku
 trialstep.1.glyphs = _DSF_+^P^P
 trialstep.1.stateno = 1401
 trialstep.1.hitcount = 0
-
-[TrialDef, Close Shin Shoryuken]
-trial.showforvarvalpairs = 12, 0, 20, 0|2|4|5|6
-
-trialstep.1.text = Shin Shoryuken (Close)
-trialstep.1.glyphs = _QCF_QCF_+^K^K
-trialstep.1.stateno = 3500, 3501
-trialstep.1.hitcount = 1, 3
 ```
 
 #### `trialstep.X.isthrow`
-
-> trialstep.X.isthrow = *throw_bool* (boolean or comma-separated booleans) <br>
->> **Optional** field which specifies whether the trialstep is a throw.
->> Valid options are `true` and `false`.
->> Technicaly equivalent to setting `hitcount` to `0` - setting `isthrow` to `true` sets `hitcount` to `0`, but this flag was retained to improve readability and continued support of legacy trials definition files.
->> If unspecified, defaults to `false`.
+> **Optional** field which specifies whether the trialstep is a throw.
+> Note that trialsteps involving a throw will likely not register if this is not set to `true`.
+>> trialstep.X.isthrow = *throw_bool* (boolean or comma-separated booleans) <br>
+>
+> Valid options are `true` and `false`.
+> Technicaly equivalent to setting `hitcount` to `0` - setting `isthrow` to `true` sets `hitcount` to `0`, but this flag was retained to improve readability and continued support of legacy trials definition files.
+> If unspecified, defaults to `false`.
 
 Example: 
 
@@ -283,17 +301,16 @@ trialstep.1.text = Shun Goku Satsu
 trialstep.1.glyphs = ^LP^LP_F^LK^HP
 trialstep.1.stateno = 3301
 trialstep.1.isthrow = true
-
 ```
 
 #### `trialstep.X.iscounterhit`
-
-> trialstep.X.iscounterhit = *throw_bool* (boolean or comma-separated booleans) <br>
->> **Optional** field which specifies whether the trialstep is a counter hit.
->> Valid options are `true` and `false`.
->> Will only validate the trial step or microstep if the movehit registered as a counter hit.
->> Obviously will not work if `hitcount` is set to `0`.
->> If unspecified, defaults to `false`.
+> **Optional** field which specifies whether the trialstep is a counter hit.
+>> trialstep.X.iscounterhit = *counter_bool* (boolean or comma-separated booleans) <br>
+>
+> Valid options are `true` and `false`.
+> Will only validate the trial step or microstep if the movehit registered as a counter hit.
+> Obviously will not work if `hitcount` is set to `0`.
+> If unspecified, defaults to `false`.
 
 Example: 
 
@@ -313,13 +330,13 @@ trialstep.2.isproj = true
 ```
 
 #### `trialstep.X.ishelper`
-
-> trialstep.X.ishelper = *throw_bool* (boolean or comma-separated booleans) <br>
->> **Optional** field which specifies whether the trialstep is actually a helper hitting the trials dummy.
->> Valid options are `true` and `false`.
->> Using this flag is necessary if the trial step is a movehit inflicted on the dummy by a helper.
->> When `ishelper` is set to true, the state number and animation number (if specified) checked for trial validity should be that of the helper, not of the player.
->> If unspecified, defaults to `false`.
+> **Optional** field which specifies whether the trialstep is actually a helper hitting the trials dummy.
+> Using this flag is **mandatory** if the trial step is a movehit inflicted on the dummy by a helper.
+>> trialstep.X.ishelper = *helper_bool* (boolean or comma-separated booleans) <br>
+>
+> Valid options are `true` and `false`.
+> When `ishelper` is set to true, the state number and animation number (if specified) checked for trial validity should be that of the helper, not of the player.
+> If unspecified, defaults to `false`.
 
 Example: 
 
@@ -337,13 +354,13 @@ trialstep.1.ishelper    = true
 > Monitor the terminal window - it'll give you a read out of the helper state and animation number on movehit!
 
 #### `trialstep.X.isproj`
-
-> trialstep.X.isproj = *throw_bool* (boolean or comma-separated booleans) <br>
->> **Optional** field which specifies whether the trialstep is actually a projectile hitting the trials dummy.
->> Valid options are `true` and `false`.
->> Using this flag is necessary if the trial step is a movehit inflicted on the dummy by a projectile.
->> When `isproj` is set to true, the state number and animation number (if specified) checked for trial validity should be that of the projectile, not of the player.
->> If unspecified, defaults to `false`.
+> **Optional** field which specifies whether the trialstep is actually a projectile hitting the trials dummy.
+> Using this flag is **mandatory** if the trial step is a movehit inflicted on the dummy by a projectile.
+>> trialstep.X.isproj = *throw_bool* (boolean or comma-separated booleans) <br>
+>
+> Valid options are `true` and `false`.
+> When `isproj` is set to true, the state number and animation number (if specified) checked for trial validity should be that of the projectile, not of the player.
+> If unspecified, defaults to `false`.
 
 Example: 
 
@@ -364,14 +381,14 @@ trialstep.1.isproj = true
 > Monitor the terminal window - it'll give you a read out of the helper state and animation number on movehit!
 
 #### `trialstep.X.validforvalvarpairs`
-
-> trialstep.X.validforvalvarpairs = *var_1*, *val_1*, *val_2*, *var_2*, ... *var_n*, *val_n* (int, int) <br>
->> **Optional** field which specifies a check against whether certain variable-value pairs are being met at the time of trialstep validity.
->> *var_n* is the variable number, while *val_n* is the value of the variable for which the trialstep would be valid.
->> Note the order in which variable-value pairs are specified.
->> Additionally, these variable-value pairs will be checked for validity for all microsteps that make up a trialstep.
->> While this functionality is similar to `trial.showforvarvalpairs`, it differs in that it does not support the "|" operand.
->> Defaults to *nil* if unspecified (not checked).
+> **Optional** field which specifies a check against whether certain variable-value pairs are being met at the time of trialstep validity.
+>> trialstep.X.validforvalvarpairs = *var_1*, *val_1*, *val_2*, *var_2*, ... *var_n*, *val_n* (int, int) <br>
+>
+> *var_n* is the variable number, while *val_n* is the value of the variable for which the trialstep would be valid.
+> Note the order in which variable-value pairs are specified.
+> Additionally, these variable-value pairs will be checked for validity for all microsteps that make up a trialstep.
+> While this functionality is similar to `trial.showforvarvalpairs`, it differs in that it does not support the "|" operand.
+> Defaults to *nil* if unspecified (not checked).
 
 Example: 
 
@@ -421,11 +438,11 @@ trialstep.6.stateno 	        = 3100
 > For instance, verifying that the character is in a Custom Combo state.
 
 #### `trialstep.X.validfortickcount`
-
-> trialstep.X.validforvalvarpairs = *ticks* (int) <br>
->> **Optional** field which specifies a grace period from the time the trial step validity is met until the next trial step can be performed.
->> *ticks* is an integer specifying the number of ticks for which the trials mode will keep the current trial step validity state "alive".
->> This validity period ends when either a number of ticks greater than *ticks* has elapsed, a movehit was caused by a move state other than the one being checked for the next trial step, or the player has successfully moved on to the next trial step.
+> **Optional** field which specifies a grace period from the time the trial step validity is met until the next trial step can be performed.
+>> trialstep.X.validforvalvarpairs = *ticks* (int) <br>
+>
+> *ticks* is an integer specifying the number of ticks for which the trials mode will keep the current trial step validity state "alive".
+> This validity period ends when either a number of ticks greater than *ticks* has elapsed, a movehit was caused by a move state other than the one being checked for the next trial step, or the player has successfully moved on to the next trial step.
 
 Example: 
 
