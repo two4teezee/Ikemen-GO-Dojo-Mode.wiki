@@ -88,19 +88,41 @@ Example:
 trial.textbox = 'This is KFM's first trial. Good luck!'
 ```
 
-#### trial.p1life and trial.p2life
-> Optionally specified field to set P1 and/or P2's life to a desired value for that trial.
+#### trial.playerlife and trial.dummylife
+> Optionally specified field to set the player's and/or dummy's life to a desired value for that trial.
 > This is particularly useful for characters that have access to special moves or features with low life totals, or to demonstrate the damage potential of certain combos.
->> trial.p1life = *p1_life_value* (integer)
-> trial.p2life = *p2_life_value* (integer)
+>> trial.playerlife = *player_life_value* (integer)
+> trial.dummylife = *dummy_life_value* (integer)
 >
-> *p1_life_value* and *p2_life_value* are integer values for the life points that should be set.
+> *player_life_value* and *dummy_life_value* are integer values for the life points that should be set.
 > This is an absolute value, not a percentage.
-> When these optional fields are not specified, P1 and P2 are set to their max life values.
+> When these optional fields are not specified, player and dummy life are set to their max life values.
+
+Example:
 
 ```ini
 [TrialDef, KFM's Critical Life Super]
-trial.p1life = 100
+trial.playerlife = 100
+trial.dummylife = 250
+```
+
+#### trial.playerpos and trial.dummypos
+> Optionally specified field to set player's and/or dummy's position respective to the stage (and each other) to a desired value for that trial.
+> This is particularly useful for trials that have specific conditions for success, such as starting from a corner.
+> Note that the player can also hit `d` and `w` at the same time to reset the trial to the specified position (or back to center stage).
+>> trial.playerpos = *player_pos* (string)
+> trial.dummypos = *dummy_pos* (string)
+>
+> Valid values for *player_pos* and *dummy_pos* are `left-corner`, `right-corner`, `far`, `medium`, and `close`.
+> One or both of *player_pos* and *dummy_pos* can be specified.
+> For instance, setting *dummy_pos* to `far` but not specifying *player_pos* will move the player and dummy to center stage and set them far apart.
+> If one of *player_pos* or *dummy_pos* are specified as `left-corner`, `right-corner` but the other is left blank, it will default to `medium`.
+
+Example:
+
+```ini
+[TrialDef, KFM's Corner Combo]
+trial.dummypos = right-corner
 ```
 
 #### trial.validforvarvalpairs

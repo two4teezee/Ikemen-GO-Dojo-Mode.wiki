@@ -619,7 +619,7 @@ glyphs.horizontal.scale = 0.4, 0.4
 glyphs.horizontal.spacing = 0,0
 ```
 
-### Trial Counter and Timer
+### Trial Counter and Trial Timers
 Trial mode provides a variety of counters and timers that can be displayed to augment the player's experience. 
 The `trialcounter` can be used to display which trial the player is on, and two timers are made available: `currenttrialtimer` and `totaltrialtimer`. 
 The purpose of `currenttrialtimer` is to track the time spent on a single trial and it therefore resets every time a new trial is attempted.
@@ -696,8 +696,33 @@ currenttrialtimer.scale = 2,2
 currenttrialtimer.text = "Current Trial: %s"
 ```
 
+### Trial Reset Enable and Trial Reset Reminder
+Trials Mode allows the user to reset the position of the player and dummy at will by hitting the d and w keys simultaneously, as long as this feature is enabled.
+Additionally, trials definition files can specify player and/or dummy position, and resetting the trial position will place the player and dummy with respect to the trial's specification, if provided in the trials definition file.
+
+> [!TIP]
+> The player can reset the position of the player and the dummy by hitting d and w simultaneously!
+> Additionally, if the trials definition file specifies positions for the player and/or dummy, hitting d and w simultaneously will move the player and dummy to the desired position as a way of easily resetting the trial.
+
+#### trialresetenabled
+> Sets whether the user can reset the trial position by hitting the d and w keys simultaneously.
+>> trialresetenalbed = *reset_bool* (bool) <br>
+>
+> *reset_bool* is either `true` or `false`.
+> Defaults to `true` when unspecified.
+#### trialresetreminder
+> Sets the string to be displayed to remind the player they can reset trial position with some key input.
+>> trialresetreminder.pos = *pos_x, pos_y* (int, int) <br>
+>> trialresetreminder.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
+>> trialresetreminder.scale = *scale_x, scale_y* (int, int) <br>
+>> trialresetreminder.font.height = *font_height* (int)<br>
+>> trialresetreminder.text = *trr_string* (string)<br>
+>
+> Only displayed when `trialresetenabled` is set to `true`.
+> Can be left unspecified if not needed.
+
 ### Trial "Success" and "All Clear" Banner
-Trial mode allows the specification of animations and/or text when a trial is completed, and when all trials are cleared. 
+Trials Mode allows the specification of animations and/or text when a trial is completed, and when all trials are cleared. 
 The Success and All Clear banners are used for vertical and horizontal layouts.
 
 #### success.pos / allclear.pos
@@ -837,6 +862,7 @@ menu.valuename.trialstextboxes.hide = "Hide"
 ; menu.itemname.menutrials.trialadvancement = "Trials Advancement"
 ; menu.itemname.menutrials.trialresetonsuccess = "Reset to Center on Success"
 ; menu.itemname.menutrials.trialslayout = "Trials Layout"
+; menu.itemname.menutrials.trialstextboxes = "Trials Textboxes"
 ; menu.itemname.menutrials.back = "Back"
 ; menu.itemname.menuinput = "Button Config"
 ; menu.itemname.menuinput.keyboard = "Key Config"
