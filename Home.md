@@ -1,8 +1,8 @@
 
 <img width="322" height="254" alt="trials_logo" src="https://github.com/user-attachments/assets/ea1096cf-088f-4fa5-ad0d-205e439026ff" />
 
-<img width="320" height="240" alt="trials_logo_2" src="https://github.com/user-attachments/assets/e44b27a4-9f09-422d-b0b7-990491d60482" />
 
+<img width="320" height="240" alt="trials_logo_2" src="https://github.com/user-attachments/assets/4b640260-f51d-4598-a56b-a8f3b0b15b7e" />
 
 Welcome to the Ikemen-GO Universal Trials Mode Wiki!
 
