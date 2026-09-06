@@ -1,3 +1,7 @@
+
+<img width="322" height="254" alt="trials_logo" src="https://github.com/user-attachments/assets/ea1096cf-088f-4fa5-ad0d-205e439026ff" />
+
+
 Welcome to the Ikemen-GO Universal Trials Mode Wiki!
 
 The Ikemen-GO Universal Trials Mode is a fully self-contained game mode that provides new screenpack features and engine features so that creators can create trials for their character creations, and fully customize the way the trials are presented. 
