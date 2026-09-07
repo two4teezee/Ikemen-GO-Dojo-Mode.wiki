@@ -1,33 +1,48 @@
 ## Overview
 
-Using this external module allows full customization of the trials mode in system.def, with sprites in `system.sff` or in `trials.sff`, if so desired. 
-If you are using `trials.sff`, make sure you point to it in the system.def's [Files] section as `trialsbgdef = trials.sff`.
+The Trials Mode module ships with its own `system.def`, located at `external/mods/trials/system.def`.
+It is loaded directly by `trials.lua` - it is not part of the screenpack's `system.def`, and it is not the file that holds the pause menu (that lives in the screenpack's `system.def`, merged from the module's `+system.def` - see [Pause Menu Options](Pause-Menu-Options.md)).
+
+Everything under the module `system.def`'s `[Trials Mode]` section is what this page documents: title text, layout, the Trial Select menu, glyph and anim wiring, textbox styling, banners, counters and timers.
+
+### Layouts
 
 The universal trials mode supports **vertical** trials readouts, and **horizontal** readouts as seen in KOF XIV, among other games. 
-The sample `system.def` included in this file can be configured to support either layout, but as shown, it is configured to work exclusively with default assets (only uses fonts and stock glyphs, for instance). 
-Below you'll find a brief summary of screenpack features supported by trials mode. 
-For more detail, please consult the example `system.def` templates provided in this file for both vertical and horizontal layouts.
-
-You can make the trials mode look as fancy or as basic as you want. 
-The `system.def` trials mode example included in the readme only leverages "stock" Ikemen fonts and sprites in the most minimal way possible.
-
-For a complete reference implementation, refer to [readme.md](https://github.com/two4teezee/Ikemen-GO-Trials-Mode/blob/main/README.md). 
-This wiki page provides greater detail on each parameter in that example.
+The `system.def` shipped with the module is configured to support both layouts "out of the box" with the [`ikemen1` screenpack](https://github.com/ikemen-engine/Ikemen_GO-Elecbyte-Screenpack) at 1280x720. 
+Below you'll find a reference for each parameter; for a working starting point, consult the shipped `external/mods/trials/system.def`, or the [readme.md](https://github.com/two4teezee/Ikemen-GO-Trials-Mode/blob/main/README.md).
 
 ## `[Trials Mode]` Options
 
-### trialslayout 
-> Specifies trials layout display default.
-> Trials can be displayed with either a vertical or horizontal layout, and the display mode can be changed in-game if the screenpack supports it.
->> trialslayout = *layout* (string)<br>
+
+### trialslocalcoord
+> Sets the localcoord (authoring canvas) for every Trials Mode element.
+>> trialslocalcoord = *width, height* (int, int)<br>
 >
-> Valid values are `vertical` or `horizontal` (default: `vertical`).
-> This field affects scrolling logic (vertical or line returns conforming to a window parameter defined later) and the manner in which the trials are displayed. 
-> More information on the attributes of vertical and horizontal trial layouts can be found below in the section covering trialstep options.
+> Every position, offset and window on in this `system.def` is authored in this coordinate space.
+> Defaults to `320,240` when unspecified.
 
 Example:
 ```ini
-trialslayout = vertical
+trialslocalcoord = 1280,720
+```
+
+### trialslistdisplay
+> Decides when, if ever, the player is asked which trial to start from.
+>> trialslistdisplay = *mode* (string)<br>
+>
+> Valid values are `select`, `start`, and `off` (default: `start`).
+> - `select` shows the [Trial Select](#trial-select-menu-trialsmenu-options) menu between stage select and the fight loading.
+> - `start` shows it once the match is up, over the frozen pair.
+> - `off` never asks and starts on the first trial.
+>
+> The pause menu's **Trials List** works the same regardless of this setting.
+
+> [!NOTE]
+> `select` falls back to the `start` menu for any character whose trials use [`trial.showforvarvalpairs`](Creating-A-Trials-Definition-File.md#trialshowforvarvalpairs). Those trials are chosen by the player's groove or mode, and the variables holding it do not exist until the match is up, so asking before the fight would list every groove's trials.
+
+Example:
+```ini
+trialslistdisplay = select
 ```
 
 ### trialsresetonsuccess
@@ -133,6 +148,15 @@ Note that the textbox characteristics are the same whether the `trialslayout` is
 >
 > Valid arguments are `true` and `false`.
 > Defaults to `false` when unspecified.
+
+> [!NOTE]
+> Whether textboxes are shown is also a player preference (`Trials.Textboxes` = `show` / `hide` in `config.ini`), toggled from the pause menu, and that choice wins over `textbox.visible` on the next launch.
+> 
+#### textbox.anchor
+> Which screen edge the textbox keeps its distance from at non-canvas aspects.
+>> textbox.anchor = *anchor* (string) <br>
+>
+> `left`, `center` or `right`. Pinning it to `right` is what keeps its authored relationship to the step window when the stage is not 16:9 - `trialsteps.horizontal.window.withtextbox` stops against it on that side. See [Element Anchors](#element-anchors).
 #### textbox.pos
 >Places origin for textbox elements. 
 >> textbox.pos = *pos_x, pos_y* (int, int) <br>
@@ -262,6 +286,14 @@ The `trialtitle` option allows a title for the currently active title to be disp
 > [!TIP]
 > All `trialtitle` options are optional - if left unspecified, the trial title will not be displayed.
 
+> [!TIP]
+> `trialtitle.`*layout* accepts an [`anchor`](#element-anchors), and every `bg` / `front` element on this page accepts a [`layerno`](#background-element-layers). Both are shown in the examples throughout.
+
+#### trialtitle.*layout*.anchor
+> Which screen edge the trial title keeps its distance from at non-canvas aspects.
+>> trialtitle.*layout*.anchor = *anchor* (string) <br>
+>
+> `left`, `center` or `right`. See [Element Anchors](#element-anchors). Inferred from `pos` when omitted.
 #### trialtitle.*layout*.pos
 > Places origin for trial title elements.
 >> trialtitle.*layout*.pos = *pos_x, pos_y* (int, int) <br>
@@ -306,10 +338,12 @@ The `trialtitle` option allows a title for the currently active title to be disp
 Example:
 ```ini
 ; TRIALTITLE VERTICAL
+trialtitle.vertical.anchor = left
 trialtitle.vertical.pos = 140,140
 trialtitle.vertical.text.offset = 0,-17
 trialtitle.vertical.text.font = 2,0,1, 255, 200, 100
 ; trialtitle.vertical.text.text = "Trial: %s"
+; trialtitle.vertical.bg.layerno = 0
 ; trialtitle.vertical.text.scale = 
 ; trialtitle.vertical.text.font.height =
 ; trialtitle.vertical.bg.offset = 
@@ -326,6 +360,7 @@ trialtitle.vertical.text.font = 2,0,1, 255, 200, 100
 ; trialtitle.vertical.front.displaytime = 
 
 ; TRIALTITLE HORIZONTAL
+trialtitle.horizontal.anchor = left
 trialtitle.horizontal.pos = 140,140
 trialtitle.horizontal.text.offset = 0,-17
 trialtitle.horizontal.text.font = 2,0,1, 255, 200, 100
@@ -375,11 +410,12 @@ They are set for both vertical and horizontal layouts, and affect placement, spa
 > Defaults to `0,0` when unspecified.
 #### trialsteps.*layout*.window
 > This display window will be used to create automated scrolling or line returns, depending on the trial layout of choice.
-> Two windows can be specified - one that is used without `textbox` displayed, and one with `textbox` displayed. 
->> trialsteps.*layout*.window = *x1, y1, x2, y2* (int, int, int, int) <br>
+> Two windows can be specified - one used when no `textbox` is displayed, and one used with `textbox` displayed. 
+>> trialsteps.*layout*.window.withouttextbox = *x1, y1, x2, y2* (int, int, int, int) <br>
 >> trialsteps.*layout*.window.withtextbox = *x1, y1, x2, y2* (int, int, int, int) <br>
 >
 > Specifies a window in which trial steps can be drawn, referenced from top left corner of the window.
+> These windows are authored in canvas space and are **not** anchored - each edge follows its own side of the screen (see [Element Anchors](#element-anchors)).
 > For vertical layouts, the size of each trial step is based on *pos_y*. 
 > If the number of steps times *pos_y* exceeds the extent of the window, the scrolling logic will be enabled. 
 > For horizontal layouts, the width of each step (tail and head elements, glyphs width, padding, etc.) is accumulated until the value would exceed the extent of the window, at which point a new row is created.
@@ -407,11 +443,13 @@ They are set for both vertical and horizontal layouts, and affect placement, spa
 Example:
 ```ini
 ; TRIALSTEPS VERTICAL 
+trialsteps.vertical.anchor = left
 trialsteps.vertical.pos = 140,150
 trialsteps.vertical.spacing = 0,25
-trialsteps.vertical.window = 100,175, 1180,550
+trialsteps.vertical.window.withouttextbox = 100,175, 1180,550
 trialsteps.vertical.window.withtextbox = 100,175, 1180,550
 ; trialsteps.vertical.bg.offset = 
+; trialsteps.vertical.bg.layerno = 0
 ; trialsteps.vertical.bg.spr = 
 ; trialsteps.vertical.bg.anim = 
 ; trialsteps.vertical.bg.scale = 
@@ -419,9 +457,10 @@ trialsteps.vertical.window.withtextbox = 100,175, 1180,550
 ; trialsteps.vertical.bg.displaytime =   
 
 ; TRIALSTEPS HORIZONTAL 
+trialsteps.horizontal.anchor = left
 trialsteps.horizontal.pos = 140,175
 trialsteps.horizontal.spacing = 10,10
-trialsteps.horizontal.window = 100,175, 1180,550
+trialsteps.horizontal.window.withouttextbox = 100,175, 1180,550
 trialsteps.horizontal.window.withtextbox = 100,175, 780,550
 trialsteps.horizontal.padding = 10
 ; trialsteps.horizontal.bg.offset = 
@@ -589,13 +628,20 @@ Each trial step has a glyph line associated with it, and these parameters dictat
 >
 > The *space_x* and *space_y* values indicate the spacing between each glyph on a single trial step.
 > Defaults to `0,0` if left unspecified.
-#### glyphs.vertical.align
+#### glyphs.*layout*.layerno
+> Which trials layer the glyphs sit on.
+>> glyphs.*layout*.layerno = *layer* (int) <br>
+>
+> Glyphs are the engine's own motif glyph anims, shared with the movelist, so the layer is set explicitly every frame rather than inherited from whatever last used them.
+> Keep it **below** `trialsmenu.layerno`, or glyphs will draw over the Trial Select menu.
+> See [Background Element Layers](#background-element-layers). Defaults to `0`.
+#### glyphs.vertical.align / glyphs.horizontal.align
 > Specifies alignment of the glyphs with respect to the offset position.
-> Only specifiable for vertical layouts as glyphs are always centered on the background element in horizontal layouts.
->> glyphs.vertical.align = *align_val* (int) <br>
+>> glyphs.*layout*.align = *align_val* (int) <br>
 >
 > Valid *align_val* values are `-1`, `0` and `1` for right, center, and left alignment, respectively.
-> Defaults to `1` if left unspecified.
+> For `vertical` layouts, defaults to `1` (left) if left unspecified.
+> For `horizontal` layouts, glyphs are laid against the background element; `0` (center) is the usual choice.
 #### glyphs.vertical.scalewithtext
 > When enabled, Trials Mode with automatically scale the glyphs according to the selected font height. 
 > The `scalewithtext` option is only available for vertical layouts.
@@ -610,13 +656,16 @@ Example:
 glyphs.vertical.offset = 244,3
 glyphs.vertical.scale = 0.3125,0.3125
 glyphs.vertical.spacing = 0,0
+glyphs.vertical.layerno = 1
 glyphs.vertical.align = -1
 glyphs.vertical.scalewithtext = false
 
 ; GLYPHS HORIZONTAL
-glyphs.horizontal.offset = 0,-3
-glyphs.horizontal.scale = 0.4, 0.4
+glyphs.horizontal.offset = 0,25
+glyphs.horizontal.scale = 0.3,0.3
 glyphs.horizontal.spacing = 0,0
+glyphs.horizontal.layerno = 1
+glyphs.horizontal.align = 0
 ```
 
 ### Trial Counter and Trial Timers
@@ -628,6 +677,12 @@ Therefore, it is blanked for the remainder of the trial mode session if the curr
 
 > [!TIP]
 > The use of `trialcounter`, `currenttrialtimer` and `totaltrialtimer` is optional.
+
+> [!NOTE]
+> Whether the two timers are drawn at all is also a player preference. `Trials.TotalTimer` and `Trials.TrialTimer` in `external/mods/trials/config.ini` (`true` / `false`) gate `totaltrialtimer` and `currenttrialtimer` respectively, and win over whatever is authored here. See [Pause Menu Options](Pause-Menu-Options.md#player-preferences-and-configini).
+
+> [!TIP]
+> `trialcounter`, `totaltrialtimer`, `currenttrialtimer` and `trialreset.text` each accept an [`anchor`](#element-anchors).
 
 #### trialcounter.pos
 > Specifies the origin coordinates for `trialcounter`.
@@ -689,6 +744,7 @@ totaltrialtimer.font = 1,0,-1
 totaltrialtimer.scale = 2,2
 ; totaltrialtimer.font.height =
 totaltrialtimer.text = "Trial Timer: %s"
+currenttrialtimer.anchor = right
 currenttrialtimer.pos = 1270,710
 currenttrialtimer.font = 1,0,-1
 currenttrialtimer.scale = 2,2
@@ -697,29 +753,48 @@ currenttrialtimer.text = "Current Trial: %s"
 ```
 
 ### Trial Reset Enable and Trial Reset Reminder
-Trials Mode allows the user to reset the position of the player and dummy at will by hitting the d and w keys simultaneously, as long as this feature is enabled.
+Trials Mode allows the user to reset the position of the player and dummy at will with a configurable key combination, as long as this feature is enabled.
 Additionally, trials definition files can specify player and/or dummy position, and resetting the trial position will place the player and dummy with respect to the trial's specification, if provided in the trials definition file.
 
 > [!TIP]
-> The player can reset the position of the player and the dummy by hitting d and w simultaneously!
-> Additionally, if the trials definition file specifies positions for the player and/or dummy, hitting d and w simultaneously will move the player and dummy to the desired position as a way of easily resetting the trial.
+> The player can reset the position of the player and the dummy with the reset key combination (`d + w` by default)!
+> Additionally, if the trials definition file specifies positions for the player and/or dummy, the reset combination will move the player and dummy to the desired position as a way of easily resetting the trial.
 
-#### trialresetenabled
-> Sets whether the user can reset the trial position by hitting the d and w keys simultaneously.
->> trialresetenalbed = *reset_bool* (bool) <br>
+#### trialreset.enabled
+> Sets whether the user can reset the trial position.
+>> trialreset.enabled = *reset_bool* (bool) <br>
 >
 > *reset_bool* is either `true` or `false`.
 > Defaults to `true` when unspecified.
-#### trialresetreminder
-> Sets the string to be displayed to remind the player they can reset trial position with some key input.
->> trialresetreminder.pos = *pos_x, pos_y* (int, int) <br>
->> trialresetreminder.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
->> trialresetreminder.scale = *scale_x, scale_y* (int, int) <br>
->> trialresetreminder.font.height = *font_height* (int)<br>
->> trialresetreminder.text = *trr_string* (string)<br>
+#### trialreset.buttonpress
+> Sets the key combination that resets the trial position.
+>> trialreset.buttonpress = *combo* (string) <br>
 >
-> Only displayed when `trialresetenabled` is set to `true`.
+> Buttons are joined with `&` for a simultaneous press - e.g. `d&w`.
+> Defaults to `d&w` when unspecified.
+#### trialreset.text
+> Sets the string to be displayed to remind the player they can reset trial position with the key input.
+>> trialreset.text.anchor = *anchor* (string) <br>
+>> trialreset.text.pos = *pos_x, pos_y* (int, int) <br>
+>> trialreset.text.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
+>> trialreset.text.scale = *scale_x, scale_y* (int, int) <br>
+>> trialreset.text.font.height = *font_height* (int)<br>
+>> trialreset.text.text = *trr_string* (string)<br>
+>
+> Only displayed when `trialreset.enabled` is set to `true`.
 > Can be left unspecified if not needed.
+
+Example:
+```ini
+trialreset.enabled = true
+trialreset.buttonpress = d&w
+trialreset.text.anchor = left
+trialreset.text.pos = 10,710
+trialreset.text.font = 1,0,1
+trialreset.text.scale = 2,2
+trialreset.text.font.height = -1
+trialreset.text.text = "Hit d + w to reset position"
+```
 
 ### Trial "Success" and "All Clear" Banner
 Trials Mode allows the specification of animations and/or text when a trial is completed, and when all trials are cleared. 
@@ -787,9 +862,14 @@ The Success and All Clear banners are used for vertical and horizontal layouts.
 > Success and allclear options support all of the usual background options - offset (from `success.pos` or `allclear.pos`, respectively), animation, sprite, scaling, and displaytime.
 > The `front` element is displayed in front of the `bg` element.
 
+> [!TIP]
+> `success` and `allclear` each accept an [`anchor`](#element-anchors) (`center` is usual for a mid-screen banner), and every `bg` / `front` element accepts a [`layerno`](#background-element-layers).
+> `success.snd` and `allclear.snd` resolve from `trials.snd` when the module ships one, otherwise from the screenpack's `system.snd` (see [Overview](#where-sprites-and-sounds-come-from)).
+
 Example:
 ```ini
 ; TRIAL SUCCESS BANNER 
+success.anchor = center
 success.pos	= 640,360
 success.snd	= 600,0 
 success.text.text = "SUCCESS"
@@ -810,6 +890,7 @@ success.text.scale = 3,3
 ; success.front.displaytime	= 
 
 ; TRIALS ALL CLEAR BANNER
+allclear.anchor = center
 allclear.pos = 640,360
 allclear.snd = 900,0
 allclear.text.text = "ALL CLEAR"
@@ -830,49 +911,223 @@ allclear.text.scale	= 3,3
 ; allclear.front.displaytime = 
 ```
 
-## `[Trial_Info]` Options
-The `[Trial_Info]` options are used to specify menu options such as font, background color, transparency, etc.
-All of the "standard" Ikemen menu options are supported; for a complete description of these options, please refer to Ikemen GO's [`system.base.def`](https://github.com/ikemen-engine/Ikemen-GO/blob/develop/data/system.base.def), specifically the `[Menu Info]` section.
-This section only describes menu options that are unique to Trials mode.
 
-> [!NOTE]
-> For a full description of the Trials mode Pause Menu options and their functionality, see [Pause Menu Options](Pause-Menu-Options.md).
+### Element Anchors
+Every element on this page is authored on the [`trialslocalcoord`](#trialslocalcoord) canvas, but the screen it lands on is whatever aspect the match is running at (with the aspect ratio option set to `stage`, every stage can bring its own). The module keeps the authored scale - text and sprites are the same size at every aspect - and moves each element to the edge it was authored against.
+
+> [!IMPORTANT]
+> The `anchor` key sets which edge an element keeps its distance from.
+
+>> *element*.anchor = *anchor* (string)<br>
+>
+> Valid values are:
+> - `left` - keeps its distance from the left edge (the default for anything authored on the left).
+> - `center` - stays the same fraction across.
+> - `right` - keeps its distance from the right edge.
+>
+> The elements that take `anchor` are `trialtitle.`*layout*, `trialsteps.`*layout*, `trialcounter`, `totaltrialtimer`, `currenttrialtimer`, `trialreset.text`, `textbox`, `success`, `allclear`, and `trialsmenu`.
+> Leave it out and the module infers one from where the element sits on the canvas - correct for the usual corner-pinned HUD, but only a guess, so state it outright if the element matters.
+>
+> The two windows authored in canvas space - `trialsteps.`*layout*`.window.*` and `trialsmenu.overlay.window` - are **not** anchored: each edge follows its own side of the screen, so they keep their authored margins and stretch or narrow with the aspect.
+>
+> None of this does anything when the stage's aspect matches the canvas - every number is then used exactly as authored.
 
 Example:
 ```ini
-; If not overridden, values used for [Menu Info] are shared with this group.
-; Trials specific parameters:
-menu.valuename.trialslist = ""
-menu.valuename.trialadvancement.autoadvance = "Auto-Advance"
-menu.valuename.trialadvancement.repeat = "Repeat"
-menu.valuename.trialresetonsuccess.yes = "Yes"
-menu.valuename.trialresetonsuccess.no = "No"
-menu.valuename.trialslayout.vertical = "Vertical"
-menu.valuename.trialslayout.horizontal = "Horizontal"
-menu.valuename.trialstextboxes.show = "Show"
-menu.valuename.trialstextboxes.hide = "Hide"
-
-; https://github.com/ikemen-engine/Ikemen-GO/wiki/Screenpack-features#submenus
-; If custom menu is not declared, following menu is loaded by default:
-; menu.itemname.back = "Continue"
-; menu.itemname.nexttrial = "Next Trial"
-; menu.itemname.previoustrial = "Previous Trial"
-; menu.itemname.menutrials = "Trials Menu"
-; menu.itemname.menutrials.trialslist = "Trials List"
-; menu.itemname.menutrials.trialadvancement = "Trials Advancement"
-; menu.itemname.menutrials.trialresetonsuccess = "Reset to Center on Success"
-; menu.itemname.menutrials.trialslayout = "Trials Layout"
-; menu.itemname.menutrials.trialstextboxes = "Trials Textboxes"
-; menu.itemname.menutrials.back = "Back"
-; menu.itemname.menuinput = "Button Config"
-; menu.itemname.menuinput.keyboard = "Key Config"
-; menu.itemname.menuinput.gamepad = "Joystick Config"
-; menu.itemname.menuinput.empty = ""
-; menu.itemname.menuinput.inputdefault = "Default"
-; menu.itemname.menuinput.back = "Back"
-; menu.itemname.commandlist = "Command List"
-; menu.itemname.characterchange = "Character Change"
-; menu.itemname.exit = "Exit"
+trialcounter.anchor = left
+totaltrialtimer.anchor = right
+success.anchor = center
 ```
 
-## `[TrialsBgDef]` Options
+### Background Element Layers
+Every `bg` and `front` element on this page (including the horizontal layout's `bg.tail` and `bg.head`) accepts a `layerno` parameter, as does `glyphs.`*layout*`.layerno` and every element of the [Trial Select menu](#trial-select-menu-trialsmenu-options).
+
+>> *element*.layerno = *layer* (int)<br>
+>
+> Valid values are `-1`, `0`, `1` and `2`; anything higher is clamped to `2`. Defaults to `0`, which is where every trials element used to be drawn.
+> All of these layers are drawn **on top of** the stage and the characters - `layerno` only orders trials elements against each other.
+> Elements sharing a layer keep their usual draw order (`trialsteps` bg, trial title, textbox, then the individual steps and their glyphs), so raising an element's `layerno` is how you pull it in front of something that would normally be drawn after it.
+
+### Trial Select Menu (`trialsmenu` options)
+The Trial Select menu is the character's list of trials, drawn by the module. It is shown when the match loads (per [`trialslistdisplay`](#trialslistdisplay)) and again whenever the player picks **Trials List** from the pause menu. Because the module draws it, everything about it is configured here rather than in the screenpack's `[Trials Pause Menu]` section.
+
+Rows are laid out from `trialsmenu.pos`, `trialsmenu.spacing` apart, `trialsmenu.visibleitems` at a time. A row is one of three kinds, each with its own text and background:
+- **header** - the difficulty filter, shown only when the character has more than one to cycle
+- **item** - a trial. Uses `.active` when the cursor is on it, `.selected` for the trial in play
+- the section's own tail items (**Back** among them) are drawn as plain items
+
+Every `bg` / `front` / `cursor` / `status` element takes the usual `spr`, `anim`, `offset`, `scale`, `facing`, `displaytime` and `layerno` parameters. Leave `spr` empty and `anim` at `-1` to draw nothing.
+
+> [!TIP]
+> When no trial in the character's `trials.def` declares a [`trial.difficulty`](Creating-A-Trials-Definition-File.md#trialdifficulty), there is nothing to filter by - the header is hidden and the list is flat and in def order.
+
+#### trialsmenu.layerno / trialsmenu.anchor
+>> trialsmenu.layerno = *layer* (int)<br>
+>> trialsmenu.anchor = *anchor* (string)<br>
+>
+> `trialsmenu.layerno` is the layer every element in this block sits on unless it names its own. The menu covers a live match, so it defaults to `2` rather than sharing layer `0` with the HUD.
+> `trialsmenu.anchor` moves the whole menu as one unit (see [Element Anchors](#element-anchors)); `center` is usual for a centred block.
+#### trialsmenu.pos / trialsmenu.spacing / trialsmenu.visibleitems / trialsmenu.window
+>> trialsmenu.pos = *pos_x, pos_y* (int, int)<br>
+>> trialsmenu.spacing = *space_x, space_y* (int, int)<br>
+>> trialsmenu.visibleitems = *count* (int)<br>
+>> trialsmenu.window = *x1, y1, x2, y2* (int, int, int, int)<br>
+>
+> `trialsmenu.window` clips every row's text to this rectangle. Leave it unset for no clipping.
+#### trialsmenu.bg / trialsmenu.front / trialsmenu.overlay
+>> trialsmenu.bg.offset / .spr / .anim / .scale / .facing / .displaytime / .layerno<br>
+>> trialsmenu.front.offset / .spr / .anim / .scale / .facing / .displaytime / .layerno<br>
+>> trialsmenu.overlay.visible = *bool* (bool)<br>
+>> trialsmenu.overlay.window = *x1, y1, x2, y2* (int, int, int, int)<br>
+>> trialsmenu.overlay.col = *r, g, b* (int, int, int)<br>
+>> trialsmenu.overlay.alpha = *source_alpha, dest_alpha* (int, int)<br>
+>> trialsmenu.overlay.layerno = *layer* (int)<br>
+>
+> `trialsmenu.overlay` dims whatever is behind the menu. Set `visible` to `false` to leave the match visible. `alpha` is source,destination, as with every other overlay in the engine: `0,128` halves what is behind it; raising the first number adds `col` to the picture rather than dimming it.
+> The overlay `window` is authored in canvas space and is **not** anchored (see [Element Anchors](#element-anchors)).
+#### trialsmenu.title
+>> trialsmenu.title.offset = *offset_x, offset_y* (int, int)<br>
+>> trialsmenu.title.font = *font_no, bank, align, r, g, b* (int, int, int, int, int, int)<br>
+>> trialsmenu.title.scale = *scale_x, scale_y* (int, int)<br>
+>> trialsmenu.title.font.height = *font_height* (int)<br>
+>> trialsmenu.title.text = *string* (string)<br>
+#### trialsmenu.headerdisplay
+> Picks the shape of the difficulty filter header.
+>> trialsmenu.headerdisplay = *shape* (string)<br>
+>
+> - `default` - one banner, naming the filter on show. Arrows mark that there are others.
+> - `sidebyside` - every filter laid out `trialsmenu.header.spacing` apart, the one on show wearing the `trialsmenu.header.active` elements.
+>
+> Defaults to `default`.
+#### trialsmenu.header
+> The difficulty filter the player cycles with left and right, and how many of it are cleared. It is pinned: `trialsmenu.header.offset` places it relative to `trialsmenu.pos` and it stays there while the rows scroll underneath.
+>> trialsmenu.header.offset = *offset_x, offset_y* (int, int)<br>
+>> trialsmenu.header.spacing = *space_x, space_y* (int, int)<br>
+>> trialsmenu.header.text.offset / .font / .scale / .font.height<br>
+>> trialsmenu.header.value.offset / .font / .scale / .font.height<br>
+>> trialsmenu.header.value.text = *string* (string)<br>
+>> trialsmenu.header.active.text.* / .value.*<br>
+>> trialsmenu.header.bg.offset / .spr / .anim / .scale / .facing / .displaytime / .layerno<br>
+>
+> `trialsmenu.header.value.text` formats the cleared tally; `""` leaves it off (which `sidebyside` often wants once six filters are on one line).
+> `trialsmenu.header.active.*` styles the filter on show; it inherits from the plain header elements, so declare only what should differ.
+#### trialsmenu.item
+>> trialsmenu.item.text.offset / .font / .scale / .font.height<br>
+>> trialsmenu.item.bg.offset / .spr / .anim / .scale / .facing / .displaytime / .layerno<br>
+>> trialsmenu.item.active.text.* / .active.bg.*<br>
+>> trialsmenu.item.selected.text.*<br>
+>> trialsmenu.item.active.overlay.visible / .window / .col / .alpha / .layerno<br>
+>
+> `.active` is the row the cursor is on; `.selected` is the trial currently in play, whether or not the cursor is on it.
+> `trialsmenu.item.active.overlay` is a rect drawn under the row the cursor is on - the highlight bar that follows it down the list. It works like `trialsmenu.overlay`, except its `window` is `x1,y1,x2,y2` taken from that row's origin rather than from the screen, so it travels with the cursor: `y1` is how far above the row's baseline the bar starts, `y2` how far below it ends. Give the window no area, or set `visible` to `false`, to highlight the row by text colour alone.
+#### Per-category overrides
+> Any of the row and banner elements above can be respecified for a single difficulty category by putting the category name straight after `item` or `header`:
+>
+>> trialsmenu.item.*category*.text.* - a trial of that difficulty, at rest<br>
+>> trialsmenu.item.*category*.active.text.* - ...under the cursor<br>
+>> trialsmenu.item.*category*.selected.text.* - ...when it is the trial in play<br>
+>> trialsmenu.item.*category*.bg.* / .active.bg.* / .active.overlay.*<br>
+>> trialsmenu.header.*category*.text.* / .value.* / .bg.*<br>
+>
+> Categories for a row are `beginner`, `intermediate`, `advanced`, `expert` and `other` (`other` being the trials whose def declares no `trial.difficulty`). The banner adds `all`, the unfiltered view.
+> Declare only what differs: anything a category leaves out is inherited from the shared element it overrides. Offsets are relative to the row, so a category can sit somewhere else on the line.
+
+Example:
+```ini
+; Make Expert trials red, shift them right, give the Expert banner its own sprite:
+trialsmenu.item.expert.text.font = 1,0,1, 255, 90, 90
+trialsmenu.item.expert.text.offset = 12,0
+trialsmenu.item.expert.active.text.font = 1,0,1, 255, 160, 160
+trialsmenu.header.expert.bg.spr = 6550,0
+```
+#### trialsmenu.cursor
+> Drawn on the active row, under its text.
+>> trialsmenu.cursor.offset / .spr / .anim / .scale / .facing / .displaytime / .layerno<br>
+#### trialsmenu.status (clear marker)
+> Whether a trial has been cleared, shown at `trialsmenu.status.offset` from the row's origin.
+>> trialsmenu.status.offset = *offset_x, offset_y* (int, int)<br>
+>> trialsmenu.status.cleared.offset / .spr / .anim / .scale / .facing / .displaytime / .layerno<br>
+>> trialsmenu.status.cleared.text = *string* (string)<br>
+>> trialsmenu.status.cleared.font / .font.height<br>
+>> trialsmenu.status.uncleared.offset / .spr / .anim / .scale / .facing / .displaytime / .layerno<br>
+>> trialsmenu.status.uncleared.text = *string* (string)<br>
+>> trialsmenu.status.uncleared.font / .font.height<br>
+>
+> Name a sprite or an anim and it is drawn there; leave both unset and the `.text` label is drawn instead. That is the swap: point `status.cleared.spr` at your own sprite and it replaces the `"CLEAR"` text. Set a state's `text` to `""` and leave its art unset to show nothing for that state. Only one of the two is ever drawn, so `.scale` applies to whichever it is.
+#### trialsmenu.besttime
+> The best clear time for a cleared trial.
+>> trialsmenu.besttime.offset / .font / .scale / .font.height<br>
+>> trialsmenu.besttime.text = *string* (string)<br>
+>
+> `%s` is the best clear time. Set `text` to `""` to leave times off the menu entirely.
+#### trialsmenu.arrow.up / trialsmenu.arrow.down
+> Shown when the list runs past `trialsmenu.visibleitems` in that direction. Offsets are relative to `trialsmenu.pos`.
+>> trialsmenu.arrow.*dir*.offset / .spr / .anim / .scale / .facing / .displaytime / .layerno<br>
+>> trialsmenu.arrow.*dir*.text = *string* (string)<br>
+>> trialsmenu.arrow.*dir*.font / .font.height<br>
+>
+> Like the clear marker, each arrow takes either art or a label: name a sprite or an anim and it is drawn, leave both unset and `.text` is drawn instead. Set `.text` to `""` with no art to hide an arrow.
+
+Example:
+```ini
+; TRIAL SELECT MENU
+trialsmenu.layerno = 2
+trialsmenu.anchor = center
+trialsmenu.pos = 320,240
+trialsmenu.spacing = 0,26
+trialsmenu.visibleitems = 9
+trialsmenu.window = 
+trialsmenu.overlay.visible = true
+trialsmenu.overlay.window = 0,0,1280,720
+trialsmenu.overlay.col = 0,0,0
+trialsmenu.overlay.alpha = 0,64
+trialsmenu.overlay.layerno = 0
+
+trialsmenu.title.offset = 320,-52
+trialsmenu.title.font = 1,0,0, 255, 255, 255
+trialsmenu.title.scale = 2,2
+trialsmenu.title.font.height = -1
+trialsmenu.title.text = "Trial Selection"
+
+trialsmenu.headerdisplay = default
+trialsmenu.header.offset = 0, -26
+trialsmenu.header.spacing = 150,0
+trialsmenu.header.text.offset = 0,0
+trialsmenu.header.text.font = 1,0,1, 255, 220, 120
+trialsmenu.header.text.scale = 2,2
+trialsmenu.header.value.offset = 640,0
+trialsmenu.header.value.font = 1,0,-1, 255, 220, 120
+trialsmenu.header.value.scale = 2,2
+trialsmenu.header.value.text = "%s"
+trialsmenu.header.active.text.font = 1,0,1, 255, 255, 255
+trialsmenu.header.active.value.font = 1,0,-1, 255, 255, 255
+
+trialsmenu.item.text.offset = 0,0
+trialsmenu.item.text.font = 1,0,1, 190, 190, 190
+trialsmenu.item.text.scale = 2,2
+trialsmenu.item.active.overlay.visible = true
+trialsmenu.item.active.overlay.window = -12,-15, 652,10
+trialsmenu.item.active.overlay.col = 255,255,255
+trialsmenu.item.active.overlay.alpha = 48,255
+trialsmenu.item.active.overlay.layerno = 2
+trialsmenu.item.selected.text.font = 1,0,1, 120, 255, 160
+trialsmenu.item.active.text.font = 1,0,1, 255, 255, 255
+
+trialsmenu.status.offset = 500,0
+trialsmenu.status.cleared.text = "CLEAR"
+trialsmenu.status.cleared.font = 1,0,1, 120, 255, 160
+trialsmenu.status.cleared.scale = 2,2
+trialsmenu.status.uncleared.text = "----"
+trialsmenu.status.uncleared.font = 1,0,1, 130, 130, 130
+trialsmenu.status.uncleared.scale = 2,2
+
+trialsmenu.besttime.offset = 640,0
+trialsmenu.besttime.font = 1,0,-1, 190, 190, 190
+trialsmenu.besttime.scale = 2,2
+trialsmenu.besttime.text = "%s"
+
+trialsmenu.arrow.up.offset = 660, 0
+trialsmenu.arrow.up.anim = 65510
+trialsmenu.arrow.down.offset = 660,210
+trialsmenu.arrow.down.anim = 65511
+```

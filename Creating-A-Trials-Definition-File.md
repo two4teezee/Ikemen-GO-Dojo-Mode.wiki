@@ -4,9 +4,21 @@ For the purposes of this tutorial, I name this file `trials.def`, but you can ca
 As mentioned before, each character gets its own `trials.def`. 
 You can specify as many trials as you want, in any order you want.
 
-A sample `trials.def` for kfmZ is provided as part of the [readme.md](https://github.com/two4teezee/Ikemen-GO-Trials-Mode/blob/main/README.md#creating-a-characters-trials-definition-file). 
-The trials are presented to the player in the order in which they are listed in `trials.def`. 
+A sample `trials.def` for `kfm_zss` is provided as part of the [readme.md](https://github.com/two4teezee/Ikemen-GO-Trials-Mode/blob/main/README.md#kfm_zss-sample-trial-definition-file). 
+The trials are presented to the player in the order in which they are listed in `trials.def`, unless the file uses difficulty tiers (see [Trial Difficulty](#trialdifficulty) below). 
 Detailed information for each configurable parameter can be found in this template.
+
+## Editing the Character's `.def` File
+
+First, modify the character's definition file so that Ikemen knows to read the trials data for that character. 
+In the character's `.def` file (e.g. `kfm_zss.def` for `kfm_zss`), under `[Files]`, add the line `trials = trials.def`.
+
+```ini
+[Files]
+trials = trials.def        ;Ikemen feature: Trials mode data
+```
+
+The filename after `trials =` must match whatever you named your trials definition file.
 
 ## `[TrialDef]` Options
 
@@ -34,17 +46,38 @@ The following options are set for the current trial only, but are true for every
 > [!TIP]
 > Unless you plan on having the dummy do anything specific, you can leave these fields unspecified in the trial definition!
 
+#### trial.difficulty
+> Sorts the trial into a difficulty tier.
+>> trial.difficulty = *difficulty* (string) <br>
+>
+> Valid options for *difficulty* are `Beginner`, `Intermediate`, `Advanced`, and `Expert` (case-insensitive).
+> When at least one trial in the file declares a difficulty, the [Trial Select](system.def-Options.md#trial-select-menu-trialsmenu-options) screen presents the trials behind a difficulty filter that the player cycles with left and right, and each filter keeps its own "cleared" tally.
+> Trials that do not declare a difficulty are collected under the **Other** filter.
+> If **no** trial in the file declares a difficulty, there is nothing to filter by: the list stays flat and in def order, exactly as it did before this feature existed.
+> An unrecognised value is ignored (the trial is treated as uncategorised) and a warning is printed to the console.
+> Defaults to uncategorised ("Other") if unspecified.
+
+Example:
+
+```ini
+[TrialDef, KFM's First Trial]
+trial.difficulty = Beginner
+trialstep.1.text = Strong Kung Fu Palm
+trialstep.1.glyphs = _QDF^Y
+trialstep.1.stateno = 1010
+```
+
 #### trial.dummymode
 > Sets the dummy's stance or jump.
 >> trial.dummymode = *dummymode* (string) <br>
 >
-> Valid options for *dummymode* are `stand`, `crouch`, `jump`.
+> Valid options for *dummymode* are `stand`, `crouch`, `jump`, and `wjump`.
 > Defaults to `stand` if unspecified.
 #### trial.guardmode
 > Sets the dummy's guard mode.
 >> trial.guardmode = *guardmode* (string) <br>
 >
-> Valid options for *guardmode* are `none`, `auto`, and `random`.
+> Valid options for *guardmode* are `none` and `auto`.
 > Defaults to `none` if unspecified.
 #### trial.dummybuttonjam
 > Sets the dummy's repeated button press. 
@@ -188,6 +221,7 @@ With this function, you can create a single trials file for your multi-mode char
 > [!NOTE]
 > The trials definition file is parsed after round start.
 > Trials which do not meet the desired variable-value pair are parsed out after round start, and will not be accessible until the trials session is restarted. 
+> Because the variables that hold a character's groove or mode do not exist until the match is up, a character with **any** trial using `trial.showforvarvalpairs` always uses the "start" [Trial Select](system.def-Options.md#trialslistdisplay) view (shown over the frozen pair), even when the screenpack requests the pre-fight "select" view.
 
 > Use this option to show a trial only when specific variable values are met.
 > Used for characters with grooves or multiple modes selected before the start of a match.
@@ -232,15 +266,19 @@ The table below provides a simple cheat sheet on the different trialstep options
 | --------------------------------- | -------------------------------------------------------- | ---------- | ----------- | ------------- | ------------- |
 | `trialstep.X.text`                | Trial step description                                   | No         | N/A         | No            | ""            |
 | `trialstep.X.glyphs`              | Glyphs for trial step                                    | Yes        | N/A         | No            | N/A           |
-| `trialstep.X.stateno`             | State number(s) to be checked to pass trial step         | Yes        | Yes         | Yes           | N/A           |
+| `trialstep.X.stateno`             | State number(s) to be checked to pass trial step         | Yes\*      | Yes         | Yes           | N/A           |
 | `trialstep.X.animno`              | Animation number(s) to be checked to pass trial step     | No         | Yes         | Yes           | `nil`         |
+| `trialstep.X.projid`              | Projectile ID(s) to be checked to pass trial step        | No         | Yes         | Yes           | `nil`         |
 | `trialstep.X.hitcount`            | Hit count to pass trial step. Can be set to 0            | No         | Yes         | No            | `1`           |
 | `trialstep.X.isthrow`             | Flags whether the trial step is a throw                  | No         | Yes         | No            | `false`       |
 | `trialstep.X.iscounterhit`        | Flags whether the trial step is a counter hit            | No         | Yes         | No            | `false`       |
 | `trialstep.X.ishelper`            | Flags whether the trial step is a hit from a helper      | No         | Yes         | No            | `false`       |
 | `trialstep.X.isproj`              | Flags whether the trial step is a projectile             | No         | Yes         | No            | `false`       |
-| `trialstep.X.validforvalvarpairs` | Checks variable/value pairs to pass trial step           | No         | No          | Yes           | `nil`         |
+| `trialstep.X.validforvarvalpairs` | Checks variable/value pairs to pass trial step           | No         | No          | Yes           | `nil`         |
 | `trialstep.X.validfortickcount`   | Retains trial step validity for the specified tick count | No         | Yes         | No            | `nil`         |
+
+> [!NOTE]
+> \* `trialstep.X.stateno` is mandatory **except** on a step whose `trialstep.X.projid` already identifies the projectile on its own - see [`trialstep.X.projid`](#trialstepxprojid) and [How to Handle Projectiles](#how-to-handle-projectiles).
 
 > [!TIP]
 > Most trialstep options are not mandatory, meaning they don't have to be specified.
@@ -262,7 +300,7 @@ The table below provides a simple cheat sheet on the different trialstep options
 > Optional field for text to be displayed for the trial step.
 > Note that `trialstep.X.text` has optional multilingual support.
 >> trialstep.X.text = *trialstep_text* (string) <br>
-> trialste.X.text.*language_code* = *trialstep_lang_text* (string) <br>
+>> trialstep.X.text.*language_code* = *trialstep_lang_text* (string) <br>
 >
 > Only displayed in vertical trials layout.
 > *language_code* uses [ISO 639 language codes](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) such as `en` for English, `ja` for Japanese and `es` for Spanish.
@@ -279,11 +317,15 @@ The table below provides a simple cheat sheet on the different trialstep options
 
 #### `trialstep.X.stateno` 
 > **Mandatory** field specifying a state that has to be met for the trial step to be passed.
->> trialstep.X.stateno = *stateno* (integer or comma-separated integers) <br>
+> The one exception is a step whose [`trialstep.X.projid`](#trialstepxprojid) already identifies the projectile: there, `stateno` may be safely omitted.
+>> trialstep.X.stateno = *stateno* (integer, comma-separated integers, or integers separated by `|`) <br>
 >
 > Specifies the state the player, projectile, or helper is in during the trialstep.
-> The state number is the primary verification vehicle for each trialstep, and is therefore a mandatory field.
+> The state number is the primary verification vehicle for each trialstep, and is therefore a mandatory field in the general case.
 > All other options presented from here on out can be thought of as "modifiers" to this monitored state.
+>
+> On a **projectile** step, `stateno` means the state the projectile was **fired from** - the module records this when the projectile spawns.
+> For a projectile fired by way of a helper, this is the **root's** move state (for example, `1000` for a Hadoken thrown by a helper out of state `1000`), not the helper's own state number.
 
 Example:
 
@@ -326,6 +368,35 @@ trialstep.1.text = Hard Shoryuken
 trialstep.1.glyphs = _DSF^HP		
 trialstep.1.stateno = 1100
 trialstep.1.animno = 1120
+```
+
+#### `trialstep.X.projid`
+> **Optional** field which specifies the ID given to a projectile by the character's `Projectile` sctrl.
+>> trialstep.X.projid = *projid* (integer, comma-separated integers, or integers separated by `|`) <br>
+>
+> Character authors spell the ID parameter `ProjID`, `projid`, or plain `id` in the `Projectile` sctrl; whichever they use, that value is what goes here.
+> The step passes on the frame a projectile carrying that ID connects with the dummy.
+> A `projid` is enough on its own to mark a step as a projectile step - [`trialstep.X.isproj`](#trialstepxisproj) is not needed alongside it (setting both is harmless).
+> Use `|` where a character fires more than one projectile for the same move, or where the ID is an expression - for example `projid = 3005|3006` for a `Projectile` sctrl with `ID = 3005 + (var(5) = 2)`.
+> `projid` has no effect when `hitcount` is `0`.
+> See [How to Handle Projectiles](#how-to-handle-projectiles) for the full picture.
+> Defaults to `nil` (not checked) if unspecified.
+
+Example:
+
+```ini
+[TrialDef, Hadoken]
+trialstep.1.text = Hadoken
+trialstep.1.glyphs = _QCF_+^P
+trialstep.1.stateno = 7000
+trialstep.1.projid = 7000
+
+[TrialDef, Heavy Tiger Shot]
+; CvS Sagat reuses ProjID 1000 across states 1000/1050/1070 - stateno isolates the heavy version.
+trialstep.1.text = Heavy Tiger Shot
+trialstep.1.glyphs = _QCF^HP
+trialstep.1.stateno = 1070
+trialstep.1.projid = 1000
 ```
 
 #### `trialstep.X.hitcount`
@@ -409,7 +480,7 @@ Example:
 
 ```ini
 [TrialDef, Volatile Doll]
-trialstep.1.name 		= Volatile Doll
+trialstep.1.text 		= Volatile Doll
 trialstep.1.glyphs 	    = ^HP
 trialstep.1.stateno     = 602
 trialstep.1.ishelper    = true
@@ -421,12 +492,12 @@ trialstep.1.ishelper    = true
 > Monitor the terminal window - it'll give you a read out of the helper state and animation number on movehit!
 
 #### `trialstep.X.isproj`
-> **Optional** field which specifies whether the trialstep is actually a projectile hitting the trials dummy.
-> Using this flag is **mandatory** if the trial step is a movehit inflicted on the dummy by a projectile.
->> trialstep.X.isproj = *throw_bool* (boolean or comma-separated booleans) <br>
+> **Optional** field which specifies whether the trialstep is a projectile hitting the trials dummy.
+>> trialstep.X.isproj = *proj_bool* (boolean or comma-separated booleans) <br>
 >
 > Valid options are `true` and `false`.
-> When `isproj` is set to true, the state number and animation number (if specified) checked for trial validity should be that of the projectile, not of the player.
+> When `isproj` is set to true, the step passes only when the projectile actually **connects** with the dummy, not when it is fired, and the state number checked for validity is the state the projectile was fired from (see [`trialstep.X.stateno`](#trialstepxstateno)).
+> This flag is **not needed** alongside a [`trialstep.X.projid`](#trialstepxprojid), which already identifies the step as a projectile step - it is only required when the projectile is identified by `stateno` instead. Setting both is harmless.
 > If unspecified, defaults to `false`.
 
 Example: 
@@ -439,17 +510,12 @@ trialstep.1.stateno = 7000
 trialstep.1.isproj = true
 ```
 
-> [!WARNING]
-> Because projectiles often use the same state and animation number for projectiles of varying strengths, creating a trial for a specific strength projectile can be either difficult or simply impossible with the functionality currently included in trials mode.
-
 > [!TIP]
-> If you're having a hard time identifying the helper's state and/or animation number during the desired movehit, open `trials.lua` and search for `print`. 
-> You should find a block of three print statements commented out - uncomment those, then boot up Ikemen using a terminal window, and go in trials mode with the desired character.
-> Monitor the terminal window - it'll give you a read out of the helper state and animation number on movehit!
+> Because projectiles often reuse the same state and animation number across strengths, `stateno` alone cannot always tell two projectiles apart. Use [`trialstep.X.projid`](#trialstepxprojid) - and where a single ID is reused across moves, pair `projid` with `stateno` to narrow it down.
 
-#### `trialstep.X.validforvalvarpairs`
+#### `trialstep.X.validforvarvalpairs`
 > **Optional** field which specifies a check against whether certain variable-value pairs are being met at the time of trialstep validity.
->> trialstep.X.validforvalvarpairs = *var_1*, *val_1*, *val_2*, *var_2*, ... *var_n*, *val_n* (int, int) <br>
+>> trialstep.X.validforvarvalpairs = *var_1*, *val_1*, *val_2*, *var_2*, ... *var_n*, *val_n* (int, int) <br>
 >
 > *var_n* is the variable number, while *val_n* is the value of the variable for which the trialstep would be valid.
 > Note the order in which variable-value pairs are specified.
@@ -506,7 +572,7 @@ trialstep.6.stateno 	        = 3100
 
 #### `trialstep.X.validfortickcount`
 > **Optional** field which specifies a grace period from the time the trial step validity is met until the next trial step can be performed.
->> trialstep.X.validforvalvarpairs = *ticks* (int) <br>
+>> trialstep.X.validfortickcount = *ticks* (integer or comma-separated integers) <br>
 >
 > *ticks* is an integer specifying the number of ticks for which the trials mode will keep the current trial step validity state "alive".
 > This validity period ends when either a number of ticks greater than *ticks* has elapsed, a movehit was caused by a move state other than the one being checked for the next trial step, or the player has successfully moved on to the next trial step.
@@ -557,3 +623,55 @@ trialstep.6.stateno 	        = 3100
 > This functionality is useful if you want to inject a trial step which uses a move that does not hit in its trial sequence.
 > For instance, you may elect the first step of a trial to be a taunt, or a Custom Combo activation which has a `hitcount` of `0`.
 > Using `validfortickcount` would specify a window of time during which the next trial step validity check window remains active.
+
+## How to Handle Projectiles
+
+A projectile step passes only when the projectile actually connects with the dummy - not when it is fired. There are two ways to identify the projectile:
+
+- **By `projid`** - the ID given to the projectile in the character's `Projectile` sctrl (`ProjID`, `projid`, or `id`). A `projid` alone marks the step as a projectile step; [`isproj`](#trialstepxisproj) is not needed alongside it.
+- **By `stateno` + `isproj = true`** - the state the projectile was **fired from**. This is the legacy approach and is still fully supported.
+
+Rules of thumb:
+
+- Use `|` where a character fires more than one projectile for the same move, or where the ID is an expression - e.g. `projid = 3005|3006` for `ID = 3005 + (var(5) = 2)`.
+- Add `stateno` alongside `projid` when a character reuses one ID across several moves. For example, CvS Sagat reuses ProjID `1000` across states `1000` / `1050` / `1070`; `projid = 1000` with `stateno = 1070` isolates the heavy Tiger Shot.
+- If the `Projectile` sctrl declares no ID, it defaults to `0`, so `projid = 0` matches every ID-less projectile - pair it with `stateno` to narrow it down.
+- A step with `isproj = true` and no `projid` matches on `stateno` alone and still requires a connect.
+- `projid` has no effect when `hitcount = 0`.
+- For a projectile fired **by way of a helper**, the `stateno` to check is the **root's** move state, not the helper's own state number.
+
+```ini
+[TrialDef, Shinku Hadoken]
+trialstep.1.text = Shinku Hadoken
+trialstep.1.glyphs = _QCF_QCF^P
+trialstep.1.stateno = 7300
+trialstep.1.projid = 7300
+
+[TrialDef, EX Hadoken]
+; ID = 7000 + (var(5) = 2) -> either 7000 or 7001
+trialstep.1.text = EX Hadoken
+trialstep.1.glyphs = _QCF^P^P
+trialstep.1.projid = 7000|7001
+```
+
+## How to Handle Helpers
+
+If a trial step is a movehit the dummy takes from one of the player's **helpers** (rather than from the player directly), the step **must** set [`trialstep.X.ishelper = true`](#trialstepxishelper). Otherwise the hit will not register.
+
+When `ishelper` is set:
+
+- `trialstep.X.stateno` (and `animno`, if used) refer to the **helper's** state and animation numbers, not the player's.
+- A helper that fires a projectile is handled as a projectile step, not a helper step - see [How to Handle Projectiles](#how-to-handle-projectiles). In that case `stateno` is the root's move state.
+
+> [!TIP]
+> If you are having a hard time identifying the helper's state and/or animation number during the desired movehit, open `external/mods/trials/trials.lua` and search for `print`.
+> You should find a block of `print` statements commented out - uncomment those, then boot Ikemen from a terminal window and enter Trials Mode with the character.
+> The terminal will read out the helper (and projectile) state and animation number on each movehit.
+
+## Tips and Tricks When Writing Your `trials.def` File
+
+- **Non-hitting steps** (taunts, teleports, stance changes, Custom Combo activations) need `trialstep.X.hitcount = 0`. Pair with `trialstep.X.validfortickcount` to hold the checking window open until the following step lands.
+- **Condensed steps vs. the `|` operand.** Use comma-separated (condensed) values when every listed state must be passed **in sequence** within one step - magic series, target combos, multi-part moves. Use `|` when **any one** of several values should satisfy a single check - typically a normal whose state number changes with button strength but where strength does not matter.
+- **Difficulty tiering.** Decide up front whether a file uses `trial.difficulty` at all. If any trial declares one, undeclared trials fall under **Other**; if none do, the list stays flat. Mixing a handful of tiered trials with mostly-untiered ones tends to read worse than committing to one approach.
+- **Groove / mode branching.** `trial.showforvarvalpairs` lets a single file carry every groove's or mode's trials; only the trials whose variable-value pairs match the player's selection survive parsing after round start.
+- **Start from the `kfm_zss` sample** in the readme before reaching for `showforvarvalpairs` or projectile IDs - it exercises most of the common patterns.
