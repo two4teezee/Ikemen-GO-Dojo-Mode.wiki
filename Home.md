@@ -1,4 +1,4 @@
-<img width="271" height="116" alt="pure_logo" src="https://github.com/user-attachments/assets/bfb7bdda-f66d-40dc-98b1-77a4979bdbbe" />
+<center> <img width="271" height="116" alt="pure_logo" src="https://github.com/user-attachments/assets/bfb7bdda-f66d-40dc-98b1-77a4979bdbbe" /> </center>
 
 Welcome to the Ikemen-GO Universal Trials Mode Wiki!
 
