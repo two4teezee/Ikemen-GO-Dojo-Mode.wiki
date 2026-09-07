@@ -18,6 +18,8 @@ Here is yet another example of the Trials Mode in action when leveraging the adv
 
 https://github.com/user-attachments/assets/45422137-2b38-46f4-8799-862c273dec77
 
+https://github.com/user-attachments/assets/8ab9e7fd-04cc-4d6a-b2b3-372022469591
+
 ## Wiki Pages
 
 - **[Installation](Installation.md)** - how to add the module to your Ikemen GO install.
