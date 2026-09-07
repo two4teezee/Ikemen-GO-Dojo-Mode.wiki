@@ -12,13 +12,11 @@ Trials can optionally be sorted into **difficulty tiers** (Beginner, Intermediat
 
 Here is an example of the Trials Mode in action, using the templates provided in `readme.md` when using Ikemen-GO with the [Ikemen GO base assets](https://github.com/ikemen-engine/Ikemen_GO-Elecbyte-Screenpack).
 
-https://github.com/user-attachments/assets/7ec36b29-8057-4d67-8519-562d9e75330f
+https://github.com/user-attachments/assets/c0d08e4e-ea2b-4c0e-bd4c-ca88552f112c
 
 Here is yet another example of the Trials Mode in action when leveraging the advanced customization options it provides.
 
 https://github.com/user-attachments/assets/45422137-2b38-46f4-8799-862c273dec77
-
-https://github.com/user-attachments/assets/c0d08e4e-ea2b-4c0e-bd4c-ca88552f112c
 
 ## Wiki Pages
 
