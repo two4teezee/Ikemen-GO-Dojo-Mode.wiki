@@ -18,7 +18,7 @@ Here is yet another example of the Trials Mode in action when leveraging the adv
 
 https://github.com/user-attachments/assets/45422137-2b38-46f4-8799-862c273dec77
 
-https://github.com/user-attachments/assets/8ab9e7fd-04cc-4d6a-b2b3-372022469591
+https://github.com/user-attachments/assets/c0d08e4e-ea2b-4c0e-bd4c-ca88552f112c
 
 ## Wiki Pages
 
