@@ -19,7 +19,7 @@ The default menu shipped in `+system.def`:
 | Item name | Label | Purpose |
 |---|---|---|
 | `back` | Continue | Close the menu and resume. |
-| `trialslist` | Trials List | Open the drawn [Trial Select](system.def-Options.md#trial-select-menu-trialsmenu-options) menu. Selecting a trial jumps to it, starts its progress over, and recenters the pair. `trialslist.back` returns. |
+| `trialslist` | Trials List | Open the drawn [Trial Select](trialsmode.def-Options.md#trial-select-menu-trialsmenu-options) menu. Selecting a trial jumps to it, starts its progress over, and recenters the pair. `trialslist.back` returns. |
 | `trialsopts` | Trials Mode Options | Submenu, below. |
 | `trialsopts.trialsspeedrun` | Speedrun Mode | On / Off. See [Speedrun](#speedrun). The character's best run time is shown beside this item once they have one. |
 | `trialsopts.nexttrial` | *(Next Trial)* | Advance to the next trial. **Supported but commented out** in the default menu - uncomment in `+system.def` to use it. |
@@ -76,11 +76,15 @@ menu.valuename.trialsdifficulty_none = Other
 
 **Advancement**, **Layout**, **Reset on Success** and **Textboxes** - plus the two timer toggles - are **player preferences** but you can set them as a set default configuration, if you so wish:
 
-- `system.def` provides the screenpack's authored default.
+- The module's `trialsmode.def` provides the authored default.
 - The moment the player changes one in the pause menu, the choice is written to `external/mods/trials/config.ini`.
 - That file wins on the next launch.
 
 ```ini
+[Config]
+TrialsChar  =
+TrialsStage =
+
 [Options]
 Trials.Advancement    = autoadvance   ; autoadvance | repeat
 Trials.Layout         = vertical      ; vertical | horizontal
@@ -92,12 +96,13 @@ Trials.TrialTimer     = true          ; true | false - show the current trial's 
 
 > [!NOTE]
 > The module **rewrites** `config.ini` whenever a preference changes, so any comments you add to it are lost.
+> The `[Config]` keys (`TrialsChar`, `TrialsStage`) are never changed by the pause menu, and their values are kept when the file is rewritten. See [Default Character and Stage](Installation.md#default-character-and-stage).
 
 **Speedrun is the exception** - it is never written to `config.ini`. See below.
 
 ## Trial Position Reset
 
-During a match the player can recenter the player and dummy - or snap them to the trial's specified positions - with the reset key combination (`d + w` by default). This is configured in the mode's `system.def` via `trialreset.enabled` and `trialreset.buttonpress`; see [system.def Options](system.def-Options.md#trial-reset-enable-and-trial-reset-reminder).
+During a match the player can recenter the player and dummy - or snap them to the trial's specified positions - with the reset key combination (`d + w` by default). This is configured in the mode's `trialsmode.def` via `trialreset.enabled` and `trialreset.buttonpress`; see [trialsmode.def Options](trialsmode.def-Options.md#trial-reset-enable-and-trial-reset-reminder).
 
 ## Speedrun
 

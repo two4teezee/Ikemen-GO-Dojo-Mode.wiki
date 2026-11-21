@@ -1,15 +1,15 @@
 ## Overview
 
-The Trials Mode module ships with its own `system.def`, located at `external/mods/trials/system.def`.
+The Trials Mode module ships with its own UI definition file, `trialsmode.def`, located at `external/mods/trials/trialsmode.def`.
 It is loaded directly by `trials.lua` - it is not part of the screenpack's `system.def`, and it is not the file that holds the pause menu (that lives in the screenpack's `system.def`, merged from the module's `+system.def` - see [Pause Menu Options](Pause-Menu-Options.md)).
 
-Everything under the module `system.def`'s `[Trials Mode]` section is what this page documents: title text, layout, the Trial Select menu, glyph and anim wiring, textbox styling, banners, counters and timers.
+Everything under the module `trialsmode.def`'s `[Trials Mode]` section is what this page documents: title text, layout, the Trial Select menu, glyph and anim wiring, textbox styling, banners, counters and timers.
 
 ### Layouts
 
 The universal trials mode supports **vertical** trials readouts, and **horizontal** readouts as seen in KOF XIV, among other games. 
-The `system.def` shipped with the module is configured to support both layouts "out of the box" with the [`ikemen1` screenpack](https://github.com/ikemen-engine/Ikemen_GO-Elecbyte-Screenpack) at 1280x720. 
-Below you'll find a reference for each parameter; for a working starting point, consult the shipped `external/mods/trials/system.def`, or the [readme.md](https://github.com/two4teezee/Ikemen-GO-Trials-Mode/blob/main/README.md).
+The `trialsmode.def` shipped with the module is configured to support both layouts "out of the box" with the [`ikemen1` screenpack](https://github.com/ikemen-engine/Ikemen_GO-Elecbyte-Screenpack) at 1280x720. 
+Below you'll find a reference for each parameter; for a working starting point, consult the shipped `external/mods/trials/trialsmode.def`, or the [readme.md](https://github.com/two4teezee/Ikemen-GO-Trials-Mode/blob/main/README.md).
 
 ## `[Trials Mode]` Options
 
@@ -18,7 +18,7 @@ Below you'll find a reference for each parameter; for a working starting point, 
 > Sets the localcoord (authoring canvas) for every Trials Mode element.
 >> trialslocalcoord = *width, height* (int, int)<br>
 >
-> Every position, offset and window on in this `system.def` is authored in this coordinate space.
+> Every position, offset and window on in this `trialsmode.def` is authored in this coordinate space.
 > Defaults to `320,240` when unspecified.
 
 Example:
@@ -31,7 +31,7 @@ trialslocalcoord = 1280,720
 >> trialslistdisplay = *mode* (string)<br>
 >
 > Valid values are `select`, `start`, and `off` (default: `start`).
-> - `select` shows the [Trial Select](#trial-select-menu-trialsmenu-options) menu between stage select and the fight loading.
+> - `select` shows the [Trial Select](#trial-select-menu-trialsmenu-options) menu between stage select and the fight loading. Pressing menu/cancel on this pre-fight list goes back one step: to stage select, or to P2's character pick when the stage is fixed by [`TrialsStage`](Installation.md#default-character-and-stage).
 > - `start` shows it once the match is up, over the frozen pair.
 > - `off` never asks and starts on the first trial.
 >

@@ -4,7 +4,7 @@ Welcome to the Ikemen-GO Universal Trials Mode Wiki!
 
 The Ikemen-GO Universal Trials Mode is a fully self-contained game mode that provides new screenpack features and engine features so that creators can create trials for their character creations, and fully customize the way the trials are presented. 
 
-The mode ships as a drop-in module that lives entirely in `external/mods/trials/`. Ikemen GO automatically loads any module in that folder, so once the archive is extracted there is nothing to wire into `save/config.ini` - `trials.lua` registers itself, loads its own `system.def`, and adds `trials.zss` to the common states on its own.
+The mode ships as a drop-in module that lives entirely in `external/mods/trials/`. Ikemen GO automatically loads any module in that folder, so once the archive is extracted there is nothing to wire into `save/config.ini` - `trials.lua` registers itself, loads its own `trialsmode.def`, and adds `trials.zss` to the common states on its own.
 
 The Trials Mode ships with several options for display of trials data inside the game mode, several ways of defining trials for characters, a variety of pause menu options to navigate the trials for each character, and the ability to apply palfx to character portraits in the Select Screen to easily convey which characters have valid Trials definition files.
 
@@ -20,8 +20,8 @@ https://github.com/user-attachments/assets/45422137-2b38-46f4-8799-862c273dec77
 
 ## Wiki Pages
 
-- **[Installation](Installation.md)** - how to add the module to your Ikemen GO install.
+- **[Installation](Installation.md)** - how to add the module to your Ikemen GO install, set a default dummy and stage, and upgrade from 1.0.
 - **[Creating A Trials Definition File](Creating-A-Trials-Definition-File.md)** - the `trials.def` authoring reference: trial and trial-step parameters, condensed steps, the `|` operand, projectiles, helpers, and variable-value pairs.
-- **[system.def Options](system.def-Options.md)** - every UI parameter in the module's `system.def`, including the Trial Select menu.
+- **[trialsmode.def Options](trialsmode.def-Options.md)** - every UI parameter in the module's `trialsmode.def` (formerly `system.def`), including the Trial Select menu.
 - **[Pause Menu Options](Pause-Menu-Options.md)** - the in-match pause menu, player preferences, Speedrun, and Progress.
 

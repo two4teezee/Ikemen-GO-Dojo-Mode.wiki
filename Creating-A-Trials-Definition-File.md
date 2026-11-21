@@ -51,7 +51,7 @@ The following options are set for the current trial only, but are true for every
 >> trial.difficulty = *difficulty* (string) <br>
 >
 > Valid options for *difficulty* are `Beginner`, `Intermediate`, `Advanced`, and `Expert` (case-insensitive).
-> When at least one trial in the file declares a difficulty, the [Trial Select](system.def-Options.md#trial-select-menu-trialsmenu-options) screen presents the trials behind a difficulty filter that the player cycles with left and right, and each filter keeps its own "cleared" tally.
+> When at least one trial in the file declares a difficulty, the [Trial Select](trialsmode.def-Options.md#trial-select-menu-trialsmenu-options) screen presents the trials behind a difficulty filter that the player cycles with left and right, and each filter keeps its own "cleared" tally.
 > Trials that do not declare a difficulty are collected under the **Other** filter.
 > If **no** trial in the file declares a difficulty, there is nothing to filter by: the list stays flat and in def order, exactly as it did before this feature existed.
 > An unrecognised value is ignored (the trial is treated as uncategorised) and a warning is printed to the console.
@@ -71,8 +71,13 @@ trialstep.1.stateno = 1010
 > Sets the dummy's stance or jump.
 >> trial.dummymode = *dummymode* (string) <br>
 >
-> Valid options for *dummymode* are `stand`, `crouch`, `jump`, and `wjump`.
+> Valid options for *dummymode* are `stand`, `crouch`, `jump`, `wjump`, `fjump`, `bjump`, `fwjump`, and `bwjump`.
 > Defaults to `stand` if unspecified.
+>
+> - `jump` jumps straight up; `fjump` and `bjump` jump forward and backward, relative to the way the dummy is facing.
+> - `wjump` adds the extra mid-air jump; `fwjump` and `bwjump` are its forward and backward versions.
+>
+> In the jump modes the dummy keeps jumping for the whole trial. See [`trial.dummyjumpdelay`](#trialdummyjumpdelay) to space the jumps out, and [`trial.dummybuttonjam`](#trialdummybuttonjam) to make each jump a jump attack.
 #### trial.guardmode
 > Sets the dummy's guard mode.
 >> trial.guardmode = *guardmode* (string) <br>
@@ -86,6 +91,23 @@ trialstep.1.stateno = 1010
 >
 > Valid options for *dummybuttonjam* are `none`, `a`, `b`, `c`, `x`, `y`, `z`, `start`, `d` and `w`.
 > Defaults to `none` if unspecified.
+>
+> In `stand` and `crouch` the button is pressed repeatedly, every [`trial.dummybuttondelay`](#trialdummybuttondelay) frames.
+> With a jump [`trial.dummymode`](#trialdummymode), the dummy instead presses the button **once per jump**, in the air, which makes it a jump attack.
+
+#### trial.dummybuttondelay
+> Sets the timing of the dummy's button press. Has no effect unless [`trial.dummybuttonjam`](#trialdummybuttonjam) is set.
+>> trial.dummybuttondelay = *frames* (integer) <br>
+>
+> In `stand` and `crouch`, *frames* is the number of frames between presses. Defaults to `11`.
+> In the jump modes, *frames* is the number of frames after takeoff before the jump attack is pressed. Defaults to `0`.
+
+#### trial.dummyjumpdelay
+> Sets how long the dummy waits after landing before it jumps again.
+>> trial.dummyjumpdelay = *frames* (integer) <br>
+>
+> Defaults to `0`. It only applies to the jump modes, and has no effect in `stand` or `crouch`.
+> The extra mid-air jump of the `wjump`, `fwjump` and `bwjump` modes is not delayed.
 
 Example:
 
@@ -99,6 +121,19 @@ trial.dummybuttonjam = c
 trialstep.1.text = Kongoshin (Low)
 trialstep.1.glyphs = _DSB^LP
 trialstep.1.stateno = 1610
+```
+
+Example of a jump attack:
+
+```ini
+[TrialDef, Anti-Air]
+; Dummy jumps forward and presses y 8 frames after takeoff,
+; then waits 30 frames after landing before the next jump
+trial.dummymode = fjump
+trial.dummybuttonjam = y
+trial.dummybuttondelay = 8
+trial.dummyjumpdelay = 30
+trial.dummypos = far
 ```
 
 #### trial.textbox
@@ -150,6 +185,8 @@ trial.dummylife = 250
 > One or both of *player_pos* and *dummy_pos* can be specified.
 > For instance, setting *dummy_pos* to `far` but not specifying *player_pos* will move the player and dummy to center stage and set them far apart.
 > If one of *player_pos* or *dummy_pos* are specified as `left-corner`, `right-corner` but the other is left blank, it will default to `medium`.
+>
+> When *dummy_pos* is `close`, `medium` or `far` and the dummy has something to do (a jump [`trial.dummymode`](#trialdummymode) or a [`trial.dummybuttonjam`](#trialdummybuttonjam)), the dummy walks back to that distance before each action. A `stand` or `crouch` dummy with no button jam is never moved.
 
 Example:
 
@@ -221,7 +258,7 @@ With this function, you can create a single trials file for your multi-mode char
 > [!NOTE]
 > The trials definition file is parsed after round start.
 > Trials which do not meet the desired variable-value pair are parsed out after round start, and will not be accessible until the trials session is restarted. 
-> Because the variables that hold a character's groove or mode do not exist until the match is up, a character with **any** trial using `trial.showforvarvalpairs` always uses the "start" [Trial Select](system.def-Options.md#trialslistdisplay) view (shown over the frozen pair), even when the screenpack requests the pre-fight "select" view.
+> Because the variables that hold a character's groove or mode do not exist until the match is up, a character with **any** trial using `trial.showforvarvalpairs` always uses the "start" [Trial Select](trialsmode.def-Options.md#trialslistdisplay) view (shown over the frozen pair), even when the screenpack requests the pre-fight "select" view.
 
 > Use this option to show a trial only when specific variable values are met.
 > Used for characters with grooves or multiple modes selected before the start of a match.
