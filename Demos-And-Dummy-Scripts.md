@@ -1,14 +1,17 @@
-The Dojo can drive a character from a script of inputs.
+The Dojo can drive a character from a script of inputs, which are included in the trials or tutorials definition file.
+This is especially useful to demonstrate trials or tutorials to the player, but it can also be used to drive a complex set of inputs for the dummy.
 The same notation powers three features:
 
 - **Demos** (`demoscript`) - the CPU performs a trial or lesson for the player, from the pause menu's **Watch Demo**.
 - **Dummy scripts** (`dummyscript`) - the dummy performs a routine the [simple dummy options](Writing-Trials-And-Lessons.md#dummy-behaviour) can't express, such as mixups, specials, throws or pressure strings.
 - **Demonstrations-only tutorials** - a whole tutorial mode the player watches rather than plays.
 
-You don't have to write scripts by hand: the Dojo can **record** both demos and dummy scripts while you play.
+Importantly, you don't have to write scripts by hand: the Dojo can **record** both demos and dummy scripts in the Trials or Tutorials modes when recording is enabled in `config.ini`.
 
 ## Contents
+- [Contents](#contents)
 - [Input Scripts](#input-scripts)
+  - [Dummy Script Options](#dummy-script-options)
 - [Watch Demo](#watch-demo)
 - [Recording a Demo](#recording-a-demo)
 - [Recording a Dummy Script](#recording-a-dummy-script)

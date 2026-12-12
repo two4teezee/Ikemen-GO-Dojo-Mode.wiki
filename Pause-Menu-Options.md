@@ -1,15 +1,18 @@
-Pausing during a Dojo match opens the mode's own pause menu: **Trials** opens `[Trials Pause Menu]`, and the **Game Tutorial**, **Character Guides** and **Combined Tutorial** open `[Tutorial Pause Menu]`.
-Both menus offer every feature in every mode; they differ only in their itemnames and labels ("Trial" or "Lesson").
+Pausing during a match in any of the Dojo modes opens the mode's own pause menu: **Trials** opens `[Trials Pause Menu]`, and the **Game Tutorial**, **Character Guides** and **Combined Tutorial** open `[Tutorial Pause Menu]`.
+Both menus offer every feature in every mode, so the different modes' pause menus can be configured differently.
 
 https://github.com/user-attachments/assets/eb6d62d2-ecfe-4d47-b597-8a0f40c46978
 
 https://github.com/user-attachments/assets/140c4ef1-34a6-43d8-95eb-02000f9ebaa7
 
 ## Contents
+- [Contents](#contents)
 - [How the Pause Menus Are Registered](#how-the-pause-menus-are-registered)
 - [Menu Items](#menu-items)
-- [The Shipped Menus](#the-shipped-menus)
+  - [Rows That Hide Themselves](#rows-that-hide-themselves)
+- [The Shipped Menus Structure](#the-shipped-menus-structure)
 - [Value Labels](#value-labels)
+  - [Chapter Labels](#chapter-labels)
 - [Player Preferences and `config.ini`](#player-preferences-and-configini)
 - [Position Reset](#position-reset)
 - [Speedrun](#speedrun)
@@ -17,15 +20,17 @@ https://github.com/user-attachments/assets/140c4ef1-34a6-43d8-95eb-02000f9ebaa7
 
 ## How the Pause Menus Are Registered
 
-The Dojo's pause menus are **engine-native**. The engine turns any `system.def` section whose name matches `*pause*menu` into a pause menu, and opens the one named for the current game mode - `trials` or `tutorial` - so the `[Trials Pause Menu]` and `[Tutorial Pause Menu]` sections are the whole of the registration.
+The module defines both pause menus in `external/mods/dojo/+system.def`. 
+A screenpack customizes either menu by declaring the same section in its **own** `system.def` (copy it from `+system.def` and edit). 
+There is nothing to change in `dojo.lua` or `dojo.def` to visually affect pause menu.
 
-The module ships both sections in `external/mods/dojo/+system.def`. A screenpack customizes either menu by declaring the same section in its **own** `system.def` (copy it from `+system.def` and edit). There is nothing to change in `dojo.lua`.
-
-Standard Ikemen menu styling (`menu.window`, `menu.item.font`, `menu.boxbg`, cursor sounds, etc.) is shared with the screenpack's `[Pause Menu]` / `[Menu Info]` unless overridden in the Dojo's sections. Cursor and confirm sounds always play from the screenpack's `system.snd`.
+Standard Ikemen menu styling (`menu.window`, `menu.item.font`, `menu.boxbg`, cursor sounds, etc.) is shared with the screenpack's `[Pause Menu]` / `[Menu Info]` unless overridden in the Dojo's sections. 
+Cursor and confirm sounds always play from the screenpack's `system.snd`.
 
 ## Menu Items
 
-Each section uses its own mode's itemnames: `trials*` ones in `[Trials Pause Menu]` (Trials Mode 1.x's, where a row already had one), `tutorial*` ones in `[Tutorial Pause Menu]`. `[Trials Pause Menu]` also accepts the `tutorial*` names.
+Each section uses its own mode's itemnames: `trials*` ones in `[Trials Pause Menu]` (Trials Mode 1.x's, where a row already had one), `tutorial*` ones in `[Tutorial Pause Menu]`. 
+`[Trials Pause Menu]` also accepts the `tutorial*` names.
 
 | Trials itemname | Tutorial itemname | Label (Trials / tutorials) | What it does |
 |---|---|---|---|
@@ -65,7 +70,7 @@ A row that would do nothing for the entry being played is left out of the menu a
 - **Record Demo** and **Record Dummy** only appear with [`RecordDemo = true`](Configuration.md#recorddemo), and never in a demonstrations-only mode.
 - **Speedrun Mode** does nothing in a demonstrations-only mode, nor in a Game Tutorial whose lessons use different players or dummies.
 
-## The Shipped Menus
+## The Shipped Menus Structure
 
 The shipped `[Trials Pause Menu]`:
 
@@ -92,7 +97,8 @@ The shipped `[Trials Pause Menu]`:
 | `characterchange` | Character Change |
 | `exit` | Exit |
 
-The shipped `[Tutorial Pause Menu]` follows the same layout with the `tutorial*` itemnames, labelled **Lesson List**, **Tutorial Options** and **Clear Tutorial Progress**. Its **Speedrun Mode** row is commented out by default.
+The shipped `[Tutorial Pause Menu]` follows the same layout with the `tutorial*` itemnames, labelled **Lesson List**, **Tutorial Options** and **Clear Tutorial Progress**. 
+Its **Speedrun Mode** row is commented out by default.
 
 Uncomment any of the commented rows in `+system.def` (or your screenpack's copy) to use them.
 

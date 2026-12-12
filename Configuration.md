@@ -11,7 +11,6 @@ The look of the modes is set elsewhere, in [`dojo.def`](dojo.def-Options.md), an
 - [`[Config]`](#config)
 - [`[Gating]`](#gating)
 - [`[Options]`](#options)
-- [The Shipped File](#the-shipped-file)
 
 ## `[Modes]`
 
@@ -125,7 +124,8 @@ SystemTutorial = external/mods/dojo/gametutorial.def, data/tutorial/advanced.def
 
 ## `[Gating]`
 
-Opens a source's files one entry at a time: each entry is locked until the one before it, from the same file, has been cleared. See [Gating](The-Dojo-Modes.md#gating).
+Gating specifies whether trials or tutorials can be freely accessed, or whether the reach the next entry requires clearing the previous. 
+See [Gating](The-Dojo-Modes.md#gating).
 `on` or `off` per source; a source left out is `off`.
 
 | Key | Files it applies to | Shipped |
@@ -138,7 +138,8 @@ The Combined Tutorial follows the setting of the file each lesson came from.
 
 ## `[Options]`
 
-The **player preferences**. Each is prefixed `Trials.` (for Trials) or `Tutorial.` (for every tutorial mode), so the two families keep their own.
+The **player preferences**. 
+Each is prefixed `Trials.` (for Trials) or `Tutorial.` (for every tutorial mode), so the two families keep their own.
 The values shipped are the defaults; edit them to set your game's defaults. The moment the player changes one in the pause menu, the choice is written back here, and that value wins on the next launch.
 
 | Key | Values | Description |
@@ -153,46 +154,3 @@ The values shipped are the defaults; edit them to set your game's defaults. The 
 | `LessonTimer` | `true`, `false` | Tutorials: show the current lesson's timer. |
 
 **Speedrun is never saved** - see [Speedrun](Pause-Menu-Options.md#speedrun).
-
-## The Shipped File
-
-```ini
-[Modes]
-Trials = on
-SystemTutorial = on
-CharacterGuides = on
-CombinedTutorial = off
-
-[Config]
-TrialsDummy =
-TrialsStage =
-TutorialPlayerChar = kfm_zss
-TutorialDummy = kfm_zss
-TutorialStage = stages/stage0.def
-SystemTutorial = external/mods/dojo/gametutorial.def
-GameTutorialDemonstrationsOnly = false
-CharacterGuidesDemonstrationsOnly = false
-RecordDemo = false
-
-[Gating]
-Trials = off
-SystemTutorial = on
-CharacterGuides = off
-
-[Options]
-Trials.Advancement = autoadvance
-Trials.Layout = vertical
-Trials.ResetOnSuccess = false
-Trials.Textboxes = show
-Trials.Hints = true
-Trials.TotalTimer = true
-Trials.TrialTimer = true
-
-Tutorial.Advancement = autoadvance
-Tutorial.Layout = vertical
-Tutorial.ResetOnSuccess = false
-Tutorial.Textboxes = show
-Tutorial.Hints = true
-Tutorial.TotalTimer = true
-Tutorial.LessonTimer = true
-```
