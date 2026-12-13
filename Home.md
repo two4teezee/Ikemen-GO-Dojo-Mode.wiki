@@ -36,7 +36,9 @@ Here is yet another example of Trials in action when leveraging the advanced cus
 
 https://github.com/user-attachments/assets/45422137-2b38-46f4-8799-862c273dec77
 
-> [!NOTE] AI Use Disclosure
+## AI Use Disclosure
+
+> [!NOTE]
 > This project was completely handwritten prior to version 0.99.5.
 > From the next version on, AI tools were used extensively to refactor code, maintain and improve documentation, and implement new features.
 > AI was also used in the generation of the Ikemen GO Dojo Mode logo.
