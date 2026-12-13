@@ -1,4 +1,4 @@
-<center> <img width="271" height="116" alt="pure_logo" src="https://github.com/user-attachments/assets/bfb7bdda-f66d-40dc-98b1-77a4979bdbbe" /> </center>
+<center> <img width="271" height="116" alt="pure_logo" src="https://private-user-images.githubusercontent.com/76234389/739994453-abab26bf-0c8c-4e59-b6cf-ae59262cebb4.webp?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTcxMjY0MTQsIm5iZiI6MTc5NzEyNjExNCwicGF0aCI6Ii83NjIzNDM4OS83Mzk5OTQ0NTMtYWJhYjI2YmYtMGM4Yy00ZTU5LWI2Y2YtYWU1OTI2MmNlYmI0LndlYnA_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMjEzJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTIxM1QwMTQxNTRaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT02ZjE5NDJlZTc5NGNiYjNmNTgyZTk5Y2FiMTA1ZTQwZjVkMGZmOTJiYmEzYTE2MjJkOTE0ODI4YjhkNzBkOTVjJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZ3ZWJwIn0.VSfUv5Z6IRlE1FRqstomJNZa-CN7GWWmUlR2nNOu4JU" /> </center>
 
 Welcome to the Ikemen GO Dojo Mode Wiki!
 
@@ -35,6 +35,11 @@ https://github.com/user-attachments/assets/c0d08e4e-ea2b-4c0e-bd4c-ca88552f112c
 Here is yet another example of Trials in action when leveraging the advanced customization options the Dojo provides.
 
 https://github.com/user-attachments/assets/45422137-2b38-46f4-8799-862c273dec77
+
+> [!NOTE] AI Use Disclosure
+> This project was completely handwritten prior to version 0.99.5.
+> From the next version on, AI tools were used extensively to refactor code, maintain and improve documentation, and implement new features.
+> AI was also used in the generation of the Ikemen GO Dojo Mode logo.
 
 ## Wiki Pages
 
